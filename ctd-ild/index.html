@@ -104,10 +104,35 @@
   footer { background: var(--blå); color: rgba(255,255,255,0.75); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
   footer a { color: rgba(255,255,255,0.9); }
 
+  /* ERS/ATS TOPPBANNER */
+  .ers-banner { background: #0c2340; border-bottom: 4px solid #2563a8; width: 100%; padding: 0; margin: 0; }
+  .ers-banner-inner { max-width: 960px; margin: 0 auto; padding: 1.4rem 1.5rem 1.2rem; }
+  .ers-banner-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .ers-banner-title { color: white; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.25rem; }
+  .ers-banner-sub { color: rgba(255,255,255,0.65); font-size: 0.82rem; }
+  .ers-banner-link { color: #93c5fd; text-decoration: none; }
+  .ers-banner-link:hover { text-decoration: underline; }
+  .ers-banner-pill { background: #2563a8; color: white; border-radius: 999px; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.9rem; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  .bip-highlight { background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color: white; border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 1rem; }
+  .bip-highlight-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+  .bip-highlight-text strong { display: block; font-size: 0.98rem; margin-bottom: 0.4rem; }
+  .bip-highlight-text p { font-size: 0.85rem; opacity: 0.92; margin: 0; }
+  .ers-changes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+  .ers-change { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.8rem 1rem; }
+  .ers-change.bip-card { background: rgba(124,58,237,0.3); border-color: rgba(167,139,250,0.4); }
+  .ers-change-num { color: rgba(255,255,255,0.5); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+  .ers-change-title { color: white; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.3rem; }
+  .ers-change-desc { color: rgba(255,255,255,0.78); font-size: 0.8rem; line-height: 1.4; }
+
   @media (max-width:600px) {
     header h1 { font-size: 1.25rem; }
     nav a { padding: 0.5rem 0.6rem; font-size: 0.78rem; }
     .kortgrid { grid-template-columns: 1fr; }
+    .ers-banner-header { flex-direction: column; gap: 0.5rem; }
+    .ers-changes { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width:420px) {
+    .ers-changes { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -137,6 +162,48 @@
     <span class="badge">Oppdatert des 2026</span>
   </div>
 </header>
+
+<!-- ERS/ATS 2025 NØKKELENDRINGER — TOPPBANNER -->
+<div class="ers-banner">
+  <div class="ers-banner-inner">
+    <div class="ers-banner-header">
+      <div>
+        <div class="ers-banner-title">📋 ERS/ATS 2025: Ny klassifikasjon av interstitielle pneumonier</div>
+        <div class="ers-banner-sub">ATS/ERS statement — Eur Respir J 2025 | <a href="https://doi.org/10.1183/13993003.00158-2025" target="_blank" class="ers-banner-link">DOI: 10.1183/13993003.00158-2025 ↗</a></div>
+      </div>
+      <span class="ers-banner-pill">Nøkkelendringer</span>
+    </div>
+    <div class="bip-highlight">
+      <div class="bip-highlight-icon">⚡</div>
+      <div class="bip-highlight-text">
+        <strong>HP-mønster (hypersensitivitetspneumonitt-mønster) er erstattet av BIP — bronchiolocentrisk interstitiell pneumoni</strong>
+        <p>BIP er nå et eget overordnet mønsterbegrep for luftveissentrert patologi/radiologi ved HP, CTD-ILD, aspirasjon og legemiddelindusert ILD. «HP-mønster» brukes ikke lenger som radiologisk eller patologisk beskrivelse — erstattet av «BIP-mønster, forenlig med HP» (eller CTD-ILD, legemidler osv. som differensialdiagnoser).</p>
+      </div>
+    </div>
+    <div class="ers-changes">
+      <div class="ers-change">
+        <div class="ers-change-num">Endring 1</div>
+        <div class="ers-change-title">Utvidet omfang</div>
+        <div class="ers-change-desc">Klassifikasjonen dekker nå både idiopatisk og sekundær ILD (CTD-ILD, HP, legemidler) i ett felles system. Sekundære årsaker listes først — utelukk underliggende sykdom før idiopatisk diagnose.</div>
+      </div>
+      <div class="ers-change bip-card">
+        <div class="ers-change-num">Endring 2 — Viktigst</div>
+        <div class="ers-change-title">BIP erstatter HP-mønster</div>
+        <div class="ers-change-desc">«HP» reserveres for den kliniske MDT-diagnosen. Radiologisk/patologisk mønster heter nå BIP. Idiopatisk BIP innføres som provisorisk diagnose. AIP → DAD (diffuse alveolar damage). DIP → AMP (alveolar macrophage pneumonia).</div>
+      </div>
+      <div class="ers-change">
+        <div class="ers-change-num">Endring 3</div>
+        <div class="ers-change-title">Ny subklassifisering</div>
+        <div class="ers-change-desc">Sykdommer deles i interstitielle og alveolære. Interstitielle videre i fibrotiske og ikke-fibrotiske. Erstatter 2013-skjemaet (kronisk fibroserende, røykerelatert, akutt/subakutt).</div>
+      </div>
+      <div class="ers-change">
+        <div class="ers-change-num">Endring 4</div>
+        <div class="ers-change-title">Diagnostisk sikkerhet</div>
+        <div class="ers-change-desc">Diagnoser graderes: Sikker (≥90 %), Sannsynlig (51–89 %), Uklassifiserbar (ingen ledende diagnose over 50 %). Felles rammeverk for MDT-beslutninger.</div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <nav>
   <a href="#definisjoner">Definisjoner</a>
