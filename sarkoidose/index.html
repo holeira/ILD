@@ -413,6 +413,20 @@
   .pill.gronn { border-color: var(--success); color: var(--success); }
   .pill.blaa { border-color: var(--accent); color: var(--accent); }
 
+  /* DISKREPANS og KILDEHENVISNINGER */
+  em.diskrepans {
+    color: var(--warn);
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.88em;
+    cursor: help;
+  }
+  .ref {
+    color: var(--muted);
+    font-size: 0.82em;
+    font-style: normal;
+  }
+
   .sep { margin: 0.6rem 0; border: none; border-top: 1px solid var(--surface2); }
 </style>
 </head>
@@ -540,6 +554,17 @@
         <span>⚠</span>
         <div><strong>Sarkoidose er en eksklusjonsdiagnose.</strong> Diagnosen er aldri absolutt sikker — krever konsistent klinikk, ikke-kasøse granulomer der indikert, og utelukket alternativ diagnose.</div>
       </div>
+      <div class="alert" style="border-left:3px solid var(--warn); background: rgba(201,168,76,0.07); margin-top:0.75rem">
+        <span style="color:var(--warn)">📋</span>
+        <div><strong style="color:var(--warn)">Sammenlikning med Svensk vårdprogram 2026</strong> — Siden er sammenliknet med <em>Nationellt vårdprogram för sarkoidos</em> (Svenska sällskapet för lung- och allergisjukdomar, september 2026). Tre diskrepanser er identifisert og merket <em class="diskrepans">⚠ Diskrepans</em> i teksten:
+          <ul style="margin:0.4rem 0 0 1.2rem; line-height:1.8; font-size:0.92em">
+            <li><strong>HRCT:</strong> Siden anbefaler HRCT rutinemessig; det svenske programmet formulerer det som «mer sensitiv» uten å gjøre det obligatorisk ved ukomplisert forløp.</li>
+            <li><strong>EBUS-TBNA yield:</strong> Svenske oppgir &gt;90 % (erfarne sentre/ROSE); poolede RCT-data gir ~72 %. Begge er korrekte i kontekst.</li>
+            <li><strong>EBUS-TBMC:</strong> Svenske programmet nevner ikke teknikken — sannsynligvis pga. sen inklusjonsdato (sept. 2026) og manglende spredning i Sverige. Siden anbefaler TBMC som primærvalg der kompetansen finnes, basert på DETECTION-SAR I (RCT 2026).</li>
+          </ul>
+          <div style="margin-top:0.3rem; font-size:0.85em; color:var(--muted)">TBLB-yield (40–60 % vs. svenske «opptil 90 %») og EBB-yield (40–70 % vs. 41–57 %) er i samsvar — tallene gjelder ulike scenarioer og studiekvaliteter. Tolking av BAL CD4/CD8-ratio er sammenfallende.</div>
+        </div>
+      </div>
 
       <hr class="sep">
       <h3>Symptomer</h3>
@@ -586,7 +611,7 @@
       </div>
 
       <h4 style="margin-top:1rem">Bildediagnostikk</h4>
-      <p><strong>Røntgen thorax</strong> er ofte første funn, men HRCT thorax gir vesentlig mer informasjon og bør utføres ved alle med mistenkt sarkoidose.</p>
+      <p><strong>Røntgen thorax</strong> er ofte første funn, men HRCT thorax gir vesentlig mer informasjon og bør utføres ved alle med mistenkt sarkoidose <span class="ref">[ATS 2020]</span>. <em class="diskrepans" title="Diskrepans mot Svensk 2026">⚠ Diskrepans:</em> Det svenske vårdprogrammet (2026) angir at HRCT «er mer sensitiv for subtile parenkymforandringer», men presiserer ikke at den er obligatorisk ved ukompliserte forløp. ATS 2020 og norsk praksis anbefaler HRCT rutinemessig ved all mistanke om sarkoidose <span class="ref">[Svensk 2026, kap. 9]</span>.</p>
 
       <table class="ref-table">
         <thead><tr><th>Stadium</th><th>CT-funn</th><th>Prognose</th></tr></thead>
@@ -626,7 +651,7 @@
       <h4 style="margin-top:0.75rem">Bronchoalveolær lavage (BAL)</h4>
       <p>BAL er ikke diagnostisk alene, men støtter sarkoidose-diagnosen og utelukker infeksjon og malignitet. Utføres rutinemessig ved bronkoskopi.</p>
       <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li><strong>CD4/CD8-ratio &gt; 3,5</strong> — høy spesifisitet for sarkoidose (~94%), men lav sensitivitet (~53%). Negativt funn utelukker ikke diagnosen.</li>
+        <li><strong>CD4/CD8-ratio &gt; 3,5</strong> — høy spesifisitet for sarkoidose (~94%), men lav sensitivitet (~53%). Negativt funn utelukker ikke diagnosen <span class="ref">[ATS 2020]</span>. Det svenske vårdprogrammet (2026, kap. 9) understreker at mange pasienter har normal eller lav kvotient, og at mastceller &gt;10 per synsfelt kan indikere progressiv sykdom <span class="ref">[Svensk 2026]</span>. Tolking er sammenfallende mellom kildene.</li>
         <li>Lymfocytose (> 15–25 %) typisk — ved fibroserende stadium kan cellulitet normaliseres.</li>
         <li>Mikrobiologi (mykobakter-dyrkning, PCR) — alltid ved sarkoidose for å utelukke TB.</li>
         <li>Cytologi — utelukker maligne celler; gir ikke granulomer.</li>
@@ -635,16 +660,16 @@
       <h4>Endobronkial biopsi (EBB — slimhinnebiopsi)</h4>
       <p>Biopsi av synlige slimhinnelesjoner i bronkiene (granulomer i mukosa). Enkel og trygg prosedyre.</p>
       <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li>Yield ~40–70 % ved aktiv sarkoidose, lavere uten synlige lesjoner.</li>
+        <li>Yield ~40–70 % ved aktiv sarkoidose, lavere uten synlige lesjoner. Det svenske vårdprogrammet (kap. 9) oppgir 41–57 % — i samsvar med nedre del av intervallet <span class="ref">[Svensk 2026]</span>.</li>
         <li>Kombineres alltid med andre biopsiteknikker — øker samlet yield.</li>
-        <li>Selv makroskopisk normal slimhinne kan gi granulomer ved sarkoidose (blinde biopsier fra carina og lappebronkier kan vurderes).</li>
+        <li>Selv makroskopisk normal slimhinne kan gi granulomer ved sarkoidose (blinde biopsier fra carina og lappebronkier kan vurderes) <span class="ref">[Svensk 2026, kap. 9]</span>.</li>
       </ul>
 
       <h4>Transbronkial lungebiopsi (TBLB) — tangnål</h4>
       <p>Biopsi av lungevev via bronkoskop med fleksibel tang. Målretter seg mot peribronchovaskulære og subpleurale granulomer.</p>
       <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li>Yield ~40–60 % ved parenkymalt engasjement (stadium II–III).</li>
-        <li>Komplikasjoner: pneumothorax ~1–5 %, mild blødning vanlig.</li>
+        <li>Yield ~40–60 % ved parenkymalt engasjement (stadium II–III). <em class="diskrepans" title="Diskrepans mot Svensk 2026">⚠ Diskrepans:</em> Det svenske vårdprogrammet (kap. 9) oppgir «opptil 90 % med parenkymforandringer, minst 4 biopsier» — dette er optimale forhold ved typisk røntgenstadiering II–III og erfarne operatører. Poolede data fra heterogene studier gir 40–60 %. Begge tall er korrekte i sin kontekst <span class="ref">[Svensk 2026, kap. 9]</span>.</li>
+        <li>Komplikasjoner: pneumothorax ~1–5 %, mild blødning vanlig. Det svenske vårdprogrammet anslår pneumothorax til «ca. 5–10 %» totalt for TBLB/TBLC-kombinasjonen <span class="ref">[Svensk 2026]</span>.</li>
         <li>Fluoroskopi-veiledning anbefales. EBUS-veiledet TBLB gir noe bedre yield.</li>
       </ul>
 
@@ -660,10 +685,10 @@
       <h4>EBUS-TBNA — transbronkial nåleaspirasjons (mediastinalt)</h4>
       <p>Endobronkial ultralyd med aspirasjonsnål mot mediastinale og hilære lymfeknuter. Første valg ved lymfeknuteaffeksjon (stadium I–II).</p>
       <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li>Yield ~72 % (64–78 %) for sarkoidose (nettverksmetaanalyse 2026).</li>
+        <li>Yield ~72 % (64–78 %) for sarkoidose (nettverksmetaanalyse 2026). <em class="diskrepans" title="Diskrepans mot Svensk 2026">⚠ Diskrepans:</em> Det svenske vårdprogrammet (kap. 9) oppgir «sensitivitet over 90 % for stadium I og II hos erfarne undersøkere» — dette er best-case/ekspertsentre med ROSE, og tilsvarer ikke den poolede yield i kontrollerte studier. Nettverksmetaanalysen 2026 (15 studier, 1316 pasienter) gir 72 % som mest valide estimat for norsk kontekst <span class="ref">[Svensk 2026, kap. 9; Deng 2026]</span>.</li>
         <li>Cytologisk preparat — kan vise granulomer, men mangler vevsarkitektur.</li>
         <li>Sikrer materiale for mykobakter-PCR og -dyrkning (viktig for TB-utelukking).</li>
-        <li>Lav komplikasjonsrate; minimalt invasivt. Foretrekkes fremfor mediastinoskopi (ATS 2020, betinget anbefaling).</li>
+        <li>Lav komplikasjonsrate; minimalt invasivt. Foretrekkes fremfor mediastinoskopi (ATS 2020, betinget anbefaling). Det svenske vårdprogrammet angir EBUS som «nå førstevalg ved hilære/mediastinale lymfeknuter» — i samsvar med norsk praksis <span class="ref">[Svensk 2026]</span>.</li>
         <li>Negativ TBNA ved sterk klinisk sannsynlighet → se EBUS-TBMC eller mediastinoskopi.</li>
       </ul>
 
@@ -676,6 +701,7 @@
         <li>Sikkerhetsprofil akseptabel: alvorlig blødning &lt;1%, pneumothorax 0,7–0,8%.</li>
         <li>Krever spesifikt utstyr (1,1 mm kryoprobe) og opplæring — sentraliseres til senter med høyt bronkoskopivolum.</li>
         <li><em>Merk:</em> ERS/ESGE/ESTS 2026-retningslinjen anbefaler ikke TBMC som rutine — søkeslutt april 2025, før DETECTION-SAR I ble publisert. Retningslinjen er ikke oppdatert med RCT-evidens.</li>
+        <li><em class="diskrepans" title="Diskrepans mot Svensk 2026">⚠ Diskrepans mot Svensk 2026:</em> Det svenske vårdprogrammet (september 2026, kap. 9) omtaler ikke EBUS-TBMC som teknikk — kun EBUS-TBNA og EUS. Dette reflekterer sannsynligvis sen inklusjonsdato og manglende norsk/skandinavisk implementering. Siden prioriterer EBUS-TBMC basert på DETECTION-SAR I (RCT 2026) og nettverksmetaanalysen (Deng 2026) <span class="ref">[Svensk 2026; DETECTION-SAR I 2026; Deng 2026]</span>.</li>
       </ul>
     </section>
 
@@ -880,7 +906,8 @@
         </li>
         <li>
           <div class="kilde-tag">Svensk 2026</div>
-          <div>Nationellt vårdprogram för sarkoidos. Svenska sällskapet för lung- och allergisjukdomar. September 2026.</div>
+          <div>Nationellt vårdprogram för sarkoidos. Svenska sällskapet för lung- och allergisjukdomar. September 2026. Kap. 9: Diagnostik – klinisk; kap. 10: Diagnostik – patologi och cytologi.</div>
+          <div style="margin-top:0.3rem;font-size:0.85rem;color:var(--muted)">Referanser i kap. 9 inkluderer ATS Clinical Practice Guideline (Crouser 2020), Kantrow 1997, Olsen 2012 og Karimi 2012 (BAL). EBUS-TBNA angitt som «nå førstevalg» ved hilær/mediastinal adenopati. EBUS-TBMC omtales ikke — sannsynligvis pga. sen inklusjonsdato (sept. 2026) og manglende implementering i Sverige.</div>
           <a href="https://qrora.com/_cms/groups/1a038600-9036-4dd2-92bc-ee19d4214526/pages/3U059sAcIB/files/a628b1bd-4835-4d86-9c6c-2847f193ee77/vp_sarkoidos_261008.pdf" target="_blank" rel="noopener">Åpne PDF ↗</a>
         </li>
         <li>
