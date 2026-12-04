@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Behandling av alvorlig interstitiell lungesykdom (ILD)</title>
+<style>
+  :root {
+    --blå: #1a3a5c;
+    --mellomblå: #2563a8;
+    --lyseblå: #dbeafe;
+    --grønn: #166534;
+    --lysgrønn: #dcfce7;
+    --rød: #991b1b;
+    --lysrød: #fee2e2;
+    --gul: #92400e;
+    --lysgul: #fef3c7;
+    --grå: #374151;
+    --lysgrå: #f3f4f6;
+    --kant: #e5e7eb;
+    --lilla: #5b21b6;
+    --lyslilla: #ede9fe;
+    --teal: #0f766e;
+    --lysteal: #ccfbf1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--grå); background: #f8fafc; line-height: 1.6; }
+
+  /* HEADER */
+  header { background: var(--blå); color: white; padding: 2rem 1.5rem 1.5rem; }
+  .breadcrumb { font-size: 0.82rem; opacity: 0.75; margin-bottom: 0.5rem; }
+  .breadcrumb a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  header h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.4rem; }
+  header .sub { font-size: 0.95rem; opacity: 0.85; }
+  .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; font-size: 0.78rem; padding: 0.2rem 0.75rem; }
+
+  /* KI-VARSEL */
+  .ki-varsel { color:#b42318; background:#fef3f2; border-left:4px solid #d92d20; border-radius:4px; padding:6px 10px; margin:6px 0 10px; font-size:14px; font-weight:600; }
+
+  /* NAV */
+  nav { background: var(--mellomblå); display: flex; flex-wrap: wrap; }
+  nav a { color: white; text-decoration: none; padding: 0.6rem 0.9rem; font-size: 0.83rem; opacity: 0.85; transition: background 0.15s; }
+  nav a:hover { background: rgba(255,255,255,0.15); opacity: 1; }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  section { margin-bottom: 2.5rem; }
+  h2 { font-size: 1.2rem; color: var(--blå); font-weight: 700; border-bottom: 2px solid var(--mellomblå); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+  h3 { font-size: 0.98rem; font-weight: 700; color: var(--blå); margin: 1.1rem 0 0.4rem; }
+  p { margin-bottom: 0.6rem; font-size: 0.93rem; }
+  ul { padding-left: 1.4rem; margin-bottom: 0.6rem; font-size: 0.93rem; }
+  li { margin-bottom: 0.25rem; }
+  a { color: var(--mellomblå); }
+
+  /* BOKSTYPER */
+  .advarsel { background: var(--lysrød); border-left: 4px solid #dc2626; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .info { background: var(--lyseblå); border-left: 4px solid var(--mellomblå); border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .ok { background: var(--lysgrønn); border-left: 4px solid #16a34a; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .obs { background: var(--lysgul); border-left: 4px solid #d97706; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+
+  /* KORTGRID */
+  .kortgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .kort { background: white; border: 1px solid var(--kant); border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-size: 0.91rem; }
+  .kort-tittel { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--kant); padding-bottom: 0.35rem; }
+  .kt-blå .kort-tittel { color: var(--mellomblå); }
+  .kt-grønn .kort-tittel { color: var(--grønn); }
+  .kt-lilla .kort-tittel { color: var(--lilla); }
+  .kt-teal .kort-tittel { color: var(--teal); }
+  .kt-rød .kort-tittel { color: var(--rød); }
+
+  /* SYKDOMSFANER */
+  .fanerekke { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0; border-bottom: 2px solid var(--kant); padding-bottom: 0; }
+  .fane { background: var(--lysgrå); border: 1px solid var(--kant); border-bottom: none; border-radius: 6px 6px 0 0; padding: 0.5rem 1rem; cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--grå); transition: all 0.15s; }
+  .fane.aktiv { background: var(--mellomblå); color: white; border-color: var(--mellomblå); }
+  .faneinnhold { display: none; background: white; border: 1px solid var(--kant); border-top: none; border-radius: 0 0 8px 8px; padding: 1.2rem; margin-bottom: 1rem; }
+  .faneinnhold.aktiv { display: block; }
+
+  /* TABELL */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 1rem; }
+  table { border-collapse: collapse; width: 100%; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.07); font-size: 0.87rem; }
+  th { background: var(--blå); color: white; text-align: left; padding: 0.6rem 0.85rem; }
+  td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--kant); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  .lm { font-weight: 600; color: var(--blå); white-space: nowrap; }
+
+  /* ALGORITME */
+  .algo { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 1rem; }
+  .trinn { display: flex; align-items: stretch; }
+  .tnum { background: var(--mellomblå); color: white; font-weight: 700; min-width: 2.4rem; display: flex; align-items: center; justify-content: center; border-radius: 6px 0 0 6px; font-size: 0.95rem; }
+  .tboks { background: white; border: 1px solid var(--kant); border-left: none; padding: 0.85rem 1rem; flex: 1; border-radius: 0 6px 6px 0; font-size: 0.91rem; }
+  .tboks h3 { margin-top: 0; color: var(--mellomblå); font-size: 0.95rem; }
+  .pil { text-align: center; color: #94a3b8; font-size: 1.1rem; line-height: 1.2; }
+
+  /* SAMMENLIGNINGSTABELL */
+  .sammenlign th:nth-child(2) { background: #1e5799; }
+  .sammenlign th:nth-child(3) { background: #c2410c; }
+  .sammenlign td:first-child { font-weight: 600; }
+
+  /* FOOTER */
+  footer { background: var(--blå); color: rgba(255,255,255,0.75); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+  footer a { color: rgba(255,255,255,0.9); }
+
+  @media (max-width:600px) {
+    header h1 { font-size: 1.25rem; }
+    nav a { padding: 0.5rem 0.6rem; font-size: 0.78rem; }
+    .kortgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="breadcrumb"><a href="../">← ILD-portalen</a></div>
+  <h1>Behandling av alvorlig interstitiell lungesykdom (ILD)</h1>
+  <div class="sub">CTD-ILD · IIM-ILD · RP-ILD · PPF — klinisk referanse for norske lungeleger og revmatologer</div>
+  <div class="badges">
+    <span class="badge">ERS/EULAR 2025</span>
+    <span class="badge">ACR/CHEST 2023</span>
+    <span class="badge">EULAR SSc 2023</span>
+    <span class="badge">Oppdatert des 2026</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#definisjoner">Definisjoner</a>
+  <a href="#per-diagnose">Per diagnose</a>
+  <a href="#rp-ild">RP-ILD algoritme</a>
+  <a href="#legemidler">Legemidler</a>
+  <a href="#pretreatment">Pre-treatment</a>
+  <a href="#monitorering">Monitorering</a>
+  <a href="#retningslinjer">Retningslinjer</a>
+  <a href="#kilder">Kilder</a>
+</nav>
+
+<div class="container">
+
+<p class="ki-varsel" role="note">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p>
+
+<!-- DEFINISJONER -->
+<section id="definisjoner">
+  <h2>Definisjoner og sykdomsformer</h2>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">CTD-ILD</div>
+      ILD ved bindevevssykdom: systemisk sklerose (SSc), revmatoid artritt (RA), inflammatorisk myopati (IIM), blandet bindevevssykdom (MCTD), Sjøgrens sykdom (SjD), SLE.
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">IIM-ILD</div>
+      ILD ved idiopatisk inflammatorisk myopati: dermatomyositt (DM), polymyositt (PM), antisyntetasesyndrom (ASS), immunmediert nekrotiserende myopati (IMNM).
+    </div>
+    <div class="kort kt-rød">
+      <div class="kort-tittel">RP-ILD</div>
+      Raskt progredierende ILD: forverring over <strong>dager til uker</strong>, økt oksygenbehov, radiologisk progresjon på HRCT. Særlig fryktet ved anti-MDA5-DM.
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">PPF — Progressiv pulmonal fibrose</div>
+      Gradvis fibroseprogresjon over måneder–år på tross av behandling. Felles mekanisme uavhengig av underliggende CTD. Nintedanib er aktuelt her (INBUILD-studien).
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">Anti-MDA5-dermatomyositt</div>
+      Høy risiko for livstruende RP-ILD. Ofte klinisk amyopatisk DM. Faresignaler: høyt ferritin, raskt oksygenbehov, utbredte HRCT-funn.
+    </div>
+  </div>
+  <div class="advarsel"><strong>⚠ Viktig:</strong> RP-ILD er en potensielt <strong>livstruende tilstand</strong> som krever rask innleggelse, tverrfaglig tilnærming og umiddelbar behandlingsstart. Infeksjon må alltid utelukkes parallelt.</div>
+</section>
+
+<!-- PER DIAGNOSE -->
+<section id="per-diagnose">
+  <h2>Behandling per diagnose</h2>
+  <div class="fanerekke">
+    <div class="fane aktiv" onclick="byttFane('ssc',this)">SSc-ILD</div>
+    <div class="fane" onclick="byttFane('ra',this)">RA-ILD</div>
+    <div class="fane" onclick="byttFane('iim',this)">IIM-ILD</div>
+    <div class="fane" onclick="byttFane('ppf',this)">PPF</div>
+    <div class="fane" onclick="byttFane('andre',this)">MCTD / SjD / SLE</div>
+  </div>
+
+  <!-- SSC -->
+  <div id="ssc" class="faneinnhold aktiv">
+    <h3>Systemisk sklerose — SSc-ILD</h3>
+    <div class="info"><strong>ERS/EULAR 2025 og EULAR SSc 2023:</strong> Tocilizumab anbefales (sterk). MMF, rituksimab, cyklofosfamid og nintedanib foreslås. Nintedanib + MMF-kombinasjon foreslås ved behov (SENSCIS-studien). <strong>ACR/CHEST 2023: Sterk anbefaling MOT glukokortikoider</strong> ved SSc-ILD som 1. linje.</div>
+    <h3>Første linje</h3>
+    <ul>
+      <li><strong>Mykofenolatmofetil (MMF)</strong> — foretrukket 1. linje (veldokumentert, god toleranse)</li>
+      <li><strong>Tocilizumab</strong> — anbefalt av ERS/EULAR, særlig ved tidlig progressiv SSc-ILD</li>
+      <li><strong>Nintedanib</strong> — godkjent for SSc-ILD (SENSCIS), særlig ved fibrotisk fenotype</li>
+    </ul>
+    <h3>Alternativ / 2. linje</h3>
+    <ul>
+      <li>Rituksimab — ved refraktær eller alvorlig sykdom</li>
+      <li>Cyklofosfamid IV — alvorlige tilfeller, men mer toksisitet enn MMF</li>
+      <li>Nintedanib + MMF-kombinasjon — kan vurderes ved progresjon</li>
+    </ul>
+    <div class="obs"><strong>Glukokortikoider:</strong> ACR/CHEST: sterk anbefaling MOT ved SSc-ILD (risiko for nyrekrise). ERS/EULAR: unngå. Kort kurs kan vurderes ved aktiv alveolitt, men kun med forsiktighet.</div>
+  </div>
+
+  <!-- RA -->
+  <div id="ra" class="faneinnhold">
+    <h3>Revmatoid artritt — RA-ILD</h3>
+    <div class="info"><strong>ACR/CHEST 2023:</strong> MMF, azatioprin og rituksimab som 1. linje. Nintedanib og pirfenidon aktuelt ved PPF-fenotype (UIP-mønster). Glukokortikoider betinget anbefalt kortsiktig.</div>
+    <h3>Første linje</h3>
+    <ul>
+      <li><strong>Mykofenolatmofetil (MMF)</strong></li>
+      <li><strong>Azatioprin</strong></li>
+      <li><strong>Rituksimab</strong> — særlig hvis anti-CCP-positiv, alvorlig sykdom</li>
+      <li>Korte glukokortikoider (betinget anbefalt)</li>
+    </ul>
+    <h3>PPF-fenotype / progresjon</h3>
+    <ul>
+      <li><strong>Nintedanib</strong> — INBUILD-studien: 59–60 % reduksjon i FVC-fall hos RA-ILD med PPF</li>
+      <li><strong>Pirfenidon</strong> — ERS/EULAR foreslår ved RA-ILD med UIP-mønster</li>
+      <li>Tocilizumab, cyklofosfamid som alternativer ved progresjon</li>
+    </ul>
+    <div class="obs"><strong>Metotreksat:</strong> Unngå som ILD-behandling (kan forverre ILD). Vurder å seponere ved nyoppstått eller forverret RA-ILD.</div>
+  </div>
+
+  <!-- IIM -->
+  <div id="iim" class="faneinnhold">
+    <h3>Inflammatorisk myopati — IIM-ILD</h3>
+    <div class="info"><strong>ERS/EULAR 2025 og ACR/CHEST 2023:</strong> Kombinasjonsbehandling med glukokortikoider og immunsuppressiva. Ved RP-ILD: triple therapy betinget anbefalt ved anti-MDA5. JAK-hemmere (tofacitinib) betinget anbefalt ved IIM-ILD.</div>
+    <h3>Stabil / moderat IIM-ILD</h3>
+    <ul>
+      <li>Glukokortikoider + MMF eller azatioprin</li>
+      <li>Rituksimab ved refraktær sykdom</li>
+      <li>Takrolimus særlig ved antisyntetasesyndrom</li>
+      <li>JAK-hemmer (tofacitinib) — betinget anbefalt, særlig ved IIM-ILD</li>
+    </ul>
+    <h3>RP-ILD — se eget avsnitt</h3>
+    <p>→ <a href="#rp-ild">Behandlingsalgoritme for RP-ILD</a></p>
+    <div class="obs"><strong>Nintedanib og pirfenidon:</strong> ACR/CHEST og ERS/EULAR anbefaler <em>mot</em> disse som 1. linje ved IIM-ILD og RP-ILD. Kan vurderes ved PPF-fenotype.</div>
+  </div>
+
+  <!-- PPF -->
+  <div id="ppf" class="faneinnhold">
+    <h3>Progressiv pulmonal fibrose (PPF)</h3>
+    <div class="info"><strong>PPF</strong> er et forløp, ikke en diagnose. Definert som progresjon av fibrose over 12 måneder: ≥10 % FVC-fall, ≥15 % DLCO-fall, symptomforverring + radiologisk progresjon, eller ≥5 % FVC-fall + symptomforverring/radiologisk progresjon.</div>
+    <h3>Antifibrotisk behandling</h3>
+    <ul>
+      <li><strong>Nintedanib</strong> — ERS/EULAR 2025 foreslår ved alle CTD-ILD med PPF-fenotype (INBUILD-studien). Godkjent indikasjon: kronisk fibroserende ILD med progressiv fenotype.</li>
+      <li><strong>Pirfenidon</strong> — ERS/EULAR: foreslår ved RA-ILD med UIP-mønster. Evidens vokser for andre CTD-ILD.</li>
+    </ul>
+    <h3>Kombiner med underliggende sykdomsbehandling</h3>
+    <p>Antifibrotika <em>erstatter ikke</em> immunsuppresjon — de kombineres der begge er indisert. MMF + nintedanib er spesifikt foreslått ved SSc-ILD.</p>
+    <div class="advarsel"><strong>PPF er ikke RP-ILD</strong> — behandles ulikt. Antifibrotika er 1. linje ved PPF, men anbefales <em>mot</em> som 1. linje ved akutt RP-ILD.</div>
+  </div>
+
+  <!-- ANDRE -->
+  <div id="andre" class="faneinnhold">
+    <h3>MCTD, Sjøgrens sykdom (SjD) og SLE-ILD</h3>
+    <div class="info"><strong>ERS/EULAR 2025:</strong> Immunsuppresjon foreslås (betinget). Svakere evidensgrunnlag enn SSc og IIM.</div>
+    <h3>MCTD-ILD</h3>
+    <ul>
+      <li>MMF, azatioprin eller rituksimab som 1. linje</li>
+      <li>IVIG kan vurderes ved progresjon (betinget, ACR/CHEST)</li>
+      <li>JAK-hemmer: ACR/CHEST mot som 1. linje (ikke IIM-ILD)</li>
+    </ul>
+    <h3>SjD-ILD</h3>
+    <ul>
+      <li>MMF eller azatioprin</li>
+      <li>Glukokortikoider betinget anbefalt</li>
+      <li>Tocilizumab: ACR/CHEST betinget mot ved progresjon</li>
+    </ul>
+    <h3>SLE-ILD</h3>
+    <ul>
+      <li>Glukokortikoider + MMF eller azatioprin</li>
+      <li>Rituximab ved refraktær sykdom</li>
+    </ul>
+  </div>
+</section>
+
+<!-- RP-ILD ALGORITME -->
+<section id="rp-ild">
+  <h2>Behandlingsalgoritme — Raskt progredierende ILD (RP-ILD)</h2>
+  <div class="info"><strong>Grunnlag:</strong> ERS/EULAR 2025 (figur 4c) og ACR/CHEST 2023. Kombinasjonsbehandling er standard — monoterapi anbefales ikke.</div>
+
+  <div class="algo">
+    <div class="trinn">
+      <div class="tnum">1</div>
+      <div class="tboks">
+        <h3>Identifiser og innlegg</h3>
+        Rask forverring over dager–uker, økt oksygenbehov, HRCT-progresjon. Innlegg umiddelbart. Vurder intensivbehov. Hent HRCT, blodgass, SpO₂, myosittantistoffer (spesielt anti-MDA5).
+      </div>
+    </div>
+    <div class="pil">▼</div>
+    <div class="trinn">
+      <div class="tnum">2</div>
+      <div class="tboks">
+        <h3>Utredning og risikostratifisering</h3>
+        Full labpakke (se pre-treatment). Utelukk infeksjon (PJP, CMV, bakteriell/viral pneumoni), hjertesvikt, lungeemboli, annen akutt lungeskade. Anti-MDA5, ferritin, CRP, LD er viktige prognostiske markører.
+      </div>
+    </div>
+    <div class="pil">▼</div>
+    <div class="trinn">
+      <div class="tnum">3</div>
+      <div class="tboks">
+        <h3>Induksjonsbehandling — start raskt</h3>
+        <div class="fanerekke" style="margin-top:0.5rem">
+          <div class="fane aktiv" onclick="byttFane2('mda5pos',this)">Anti-MDA5 positiv / mistenkt</div>
+          <div class="fane" onclick="byttFane2('mda5neg',this)">Anti-MDA5 negativ / annen IIM</div>
+        </div>
+        <div id="mda5pos" class="faneinnhold aktiv" style="border-radius:0 8px 8px 8px">
+          <strong>Triple therapy (betinget anbefalt, ACR/CHEST):</strong>
+          <ul>
+            <li>Puls metylprednisolon IV 500–1000 mg/dag × 3 dager</li>
+            <li>+ Takrolimus PO 0,075 mg/kg/dag (mål trough 5–10 ng/ml)</li>
+            <li>+ Rituksimab IV 1000 mg dag 1 og 15 <em>eller</em> cyklofosfamid IV</li>
+          </ul>
+          Vurder JAK-hemmer (tofacitinib 5 mg × 2) ved særlig alvorlig forløp.<br>
+          IVIG 2 g/kg over 2–5 dager ved dysfagi, alvorlig myositt eller høy infeksjonsrisiko.
+        </div>
+        <div id="mda5neg" class="faneinnhold" style="border-radius:0 8px 8px 8px">
+          <strong>Dual eller triple therapy (ACR/CHEST):</strong>
+          <ul>
+            <li>Puls metylprednisolon IV 500–1000 mg/dag × 3 dager</li>
+            <li>+ Rituksimab IV 1000 mg dag 1 og 15 <em>eller</em> cyklofosfamid IV</li>
+            <li>± Takrolimus eller MMF som tredje middel</li>
+          </ul>
+          IVIG ved utvalgte tilfeller.
+        </div>
+      </div>
+    </div>
+    <div class="pil">▼</div>
+    <div class="trinn">
+      <div class="tnum">4</div>
+      <div class="tboks">
+        <h3>Responsvurdering</h3>
+        Oksygenbehov daglig, HRCT ved indikasjon, ferritin/CRP/LD serielt, FVC/DLCO når stabil.<br><br>
+        <strong>Manglende respons:</strong> Revurder infeksjon. Intensiver immunsuppresjon — bytt eller legg til rituksimab, cyklofosfamid, takrolimus, MMF eller JAK-hemmer. <strong>Diskuter tidlig lungetransplantasjonsvurdering.</strong>
+      </div>
+    </div>
+  </div>
+
+  <h3>Legemidler som UNNGÅS som 1. linje ved RP-ILD</h3>
+  <p>ACR/CHEST 2023 anbefaler betinget <em>mot</em> følgende ved akutt RP-ILD:</p>
+  <div class="kortgrid">
+    <div class="kort kt-rød"><div class="kort-tittel">Biologika</div>TNF-hemmere, abatacept, tocilizumab</div>
+    <div class="kort kt-rød"><div class="kort-tittel">Konvensjonelle</div>Metotreksat, azatioprin, leflunomid</div>
+    <div class="kort kt-rød"><div class="kort-tittel">Antifibrotika</div>Nintedanib, pirfenidon (disse er aktuelt ved PPF)</div>
+    <div class="kort kt-rød"><div class="kort-tittel">Plasmaferese</div>Ikke rutinemessig 1. linje (kan vurderes som salvage)</div>
+  </div>
+</section>
+
+<!-- LEGEMIDLER -->
+<section id="legemidler">
+  <h2>Legemiddeloversikt — dosering og administrasjon</h2>
+  <div class="obs"><strong>⚠</strong> Dosene nedenfor er publiserte referanseregimer (ACR/CHEST 2023, ERS/EULAR 2025). Tilpass kroppsvekt, nyre-/leverfunksjon, infeksjonsrisiko og lokal praksis. Dette er ikke en individuell ordinasjon.</div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Legemiddel</th><th>Preparat</th><th>Regime</th><th>Adm.</th><th>Merknader</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="lm">Metylprednisolon</td><td>Solu-Medrol</td>
+          <td>500–1000 mg/dag × 3 dager (puls)</td><td>IV</td>
+          <td>Kun ved RP-ILD og aktiv IIM-ILD. Ikke ved SSc-ILD som 1. linje.</td>
+        </tr>
+        <tr>
+          <td class="lm">Prednisolon</td><td>Prednisolon</td>
+          <td>0,5–1 mg/kg/dag, trappes ned</td><td>PO</td>
+          <td>PJP-profylakse, osteoporoseprofylakse, glukosekontroll. Unngå ved SSc-ILD.</td>
+        </tr>
+        <tr>
+          <td class="lm">Mykofenolatmofetil (MMF)</td><td>CellCept</td>
+          <td>Start 500 mg × 2, opp til 1000–1500 mg × 2</td><td>PO</td>
+          <td>1. linje ved SSc-ILD, RA-ILD. CBC, lever-/nyrefunksjon. Graviditetstest + prevensjon.</td>
+        </tr>
+        <tr>
+          <td class="lm">Rituksimab</td><td>MabThera / Rixathon</td>
+          <td>1000 mg dag 1 og dag 15</td><td>IV</td>
+          <td>Effekt inntrer etter måneder. HBV-screening obligat. Immunglobulinkontroll.</td>
+        </tr>
+        <tr>
+          <td class="lm">Cyklofosfamid</td><td>Sendoxan</td>
+          <td>500–750 mg/m² IV hver 4. uke, typisk 6 mnd</td><td>IV</td>
+          <td>CBC, kreatinin, urinstiks. Mesna + hydrering. Risiko: hemoragisk cystitt, infertilitet, sekundær malignitet.</td>
+        </tr>
+        <tr>
+          <td class="lm">Takrolimus</td><td>Prograf / Adport</td>
+          <td>0,075 mg/kg/dag. Mål trough: 5–10 ng/ml</td><td>PO</td>
+          <td>Hyppig serumkonsentrasjons- og nyrefunksjonsmonitorering. Mange interaksjoner.</td>
+        </tr>
+        <tr>
+          <td class="lm">Tocilizumab</td><td>RoActemra</td>
+          <td>162 mg s.c. ukentlig (godkjent SSc-ILD)</td><td>SC/IV</td>
+          <td>Anbefalt av ERS/EULAR og EULAR SSc ved SSc-ILD. Infeksjonsscreening.</td>
+        </tr>
+        <tr>
+          <td class="lm">Nintedanib</td><td>Ofev</td>
+          <td>150 mg × 2 (kan reduseres til 100 mg × 2 ved bivirkninger)</td><td>PO</td>
+          <td>Godkjent: SSc-ILD og PPF (kronisk fibroserende ILD med progressiv fenotype). Leverprøver. Diaré vanlig.</td>
+        </tr>
+        <tr>
+          <td class="lm">Pirfenidon</td><td>Esbriet / Pirfenidon</td>
+          <td>267 mg × 3 → 534 mg × 3 → 801 mg × 3 (over 3 uker)</td><td>PO</td>
+          <td>ERS/EULAR: foreslår ved RA-ILD med UIP. Fotosensitivitet, GI-bivirkninger, leverprøver.</td>
+        </tr>
+        <tr>
+          <td class="lm">Azatioprin</td><td>Imurel</td>
+          <td>2–3 mg/kg/dag (etter TPMT-testing)</td><td>PO</td>
+          <td>1. linje RA-ILD, alternativ IIM-ILD. TPMT-genotyping/enzymaktivitet før oppstart.</td>
+        </tr>
+        <tr>
+          <td class="lm">Tofacitinib (JAK-hemmer)</td><td>Xeljanz</td>
+          <td>5 mg × 2</td><td>PO</td>
+          <td>Betinget anbefalt ved IIM-ILD og anti-MDA5-RP-ILD. TB, HBV, lipider, VTE-risiko. Begrenset evidens ved RP-ILD.</td>
+        </tr>
+        <tr>
+          <td class="lm">IVIG</td><td>Privigen / Octagam</td>
+          <td>2 g/kg totaldose fordelt over 2–5 dager</td><td>IV</td>
+          <td>Dysfagi, alvorlig myositt, høy infeksjonsrisiko. IgA-nivå, nyrefunksjon, tromboserisiko.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PRE-TREATMENT -->
+<section id="pretreatment">
+  <h2>Pre-treatment — utredning og screening før oppstart</h2>
+  <h3>A. Baseline-undersøkelser</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Undersøkelse</th><th>Hva vurderes</th></tr></thead>
+      <tbody>
+        <tr><td>Hematologi</td><td>Hb, leukocytter, nøytrofile, trombocytter</td></tr>
+        <tr><td>Nyrefunksjon</td><td>Kreatinin, eGFR, urea</td></tr>
+        <tr><td>Leverfunksjon</td><td>ALAT, ASAT, ALP, bilirubin</td></tr>
+        <tr><td>Inflammasjon</td><td>CRP, SR, ferritin, LD</td></tr>
+        <tr><td>Myositt</td><td>CK, aldolase, evt. troponin I</td></tr>
+        <tr><td>Immunologi</td><td>ANA, ENA, myosittantistoffpanel</td></tr>
+        <tr><td>Nøkkelantistoffer</td><td>Anti-MDA5, antisyntetase (Jo-1, PL-7, PL-12, EJ, OJ), Ro52, anti-topoisomerase I (Scl-70), anti-CCP</td></tr>
+        <tr><td>Lunge</td><td>HRCT thorax, SpO₂, blodgass, PFT (FVC, DLCO) når mulig</td></tr>
+        <tr><td>Hjerte</td><td>EKG, troponin I, ekkokardiografi ved indikasjon</td></tr>
+        <tr><td>TPMT</td><td>Genotyping/enzymaktivitet ved planlagt azatioprin</td></tr>
+        <tr><td>IgA</td><td>Obligat før IVIG (risiko for anafylaksi ved IgA-mangel)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>B. Infeksjonsscreening</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Screening</th><th>Begrunnelse</th></tr></thead>
+      <tbody>
+        <tr><td>HBsAg, anti-HBc, anti-HBs</td><td>HBV-reaktivering særlig ved rituksimab</td></tr>
+        <tr><td>Anti-HCV</td><td>HCV-infeksjon</td></tr>
+        <tr><td>HIV</td><td>Opportunistisk infeksjonsrisiko</td></tr>
+        <tr><td>IGRA (Quantiferon)</td><td>Latent tuberkulose — særlig før JAK-hemmer og rituksimab</td></tr>
+        <tr><td>CMV/EBV</td><td>Ved klinisk mistanke eller særlig alvorlig immunsuppresjon</td></tr>
+        <tr><td>PJP (BAL/PCR)</td><td>Vurder ved klinisk mistanke — uteslukk aktivt ved forverring</td></tr>
+        <tr><td>Blodkulturer</td><td>Ved mistanke om aktiv infeksjon</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="advarsel"><strong>⚠ Kritisk:</strong> Infeksjon (PJP, CMV, bakteriell/viral pneumoni) må utelukkes som forklaring på forverringen. Ved RP-ILD skal nødvendig behandling <strong>ikke forsinkes unødig</strong> mens alle prøvesvar avventes.</div>
+
+  <h3>C. Profylakse og støttebehandling</h3>
+  <div class="kortgrid">
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">PJP-profylakse</div>
+      Vurderes sterkt ved høydose GK + ytterligere immunsuppresjon.<br><br>
+      <strong>1. valg:</strong> Trimetoprim/sulfametoksazol (Bactrim) 80/400 mg daglig <em>eller</em> 160/800 mg × 3/uke.<br>
+      <strong>Alternativ:</strong> Atovakvon eller dapson (etter G6PD-testing).
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">Cyklofosfamid-spesifikt</div>
+      <ul>
+        <li>Mesna (etter lokalt regime)</li>
+        <li>IV hydrering</li>
+        <li>Urinstiks/urinanalyse for hematuri</li>
+        <li>Fertilitetsbevarende tiltak ved behov</li>
+      </ul>
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">Glukokortikoid-spesifikt</div>
+      <ul>
+        <li>Kalsium og vitamin D</li>
+        <li>Vurder bisfosfonat</li>
+        <li>Blodtrykkskontroll</li>
+        <li>Glukosekontroll</li>
+      </ul>
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">Vaksiner</div>
+      Vurder status før oppstart:<br>
+      Influensa, pneumokokk, COVID-19, herpes zoster (rekombinant).<br><br>
+      <em>Levende vaksiner unngås under immunsuppresjon.</em>
+    </div>
+  </div>
+</section>
+
+<!-- MONITORERING -->
+<section id="monitorering">
+  <h2>Monitorering under behandling</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Frekvens / kommentar</th></tr></thead>
+      <tbody>
+        <tr><td>SpO₂ og oksygenbehov</td><td>Kontinuerlig ved ustabil pasient (RP-ILD)</td></tr>
+        <tr><td>Klinisk respirasjonsstatus</td><td>Daglig ved innleggelse</td></tr>
+        <tr><td>CBC (blodstatus)</td><td>Hyppig, særlig ved cyklofosfamid og MMF</td></tr>
+        <tr><td>Kreatinin/eGFR</td><td>Hyppig ved takrolimus, cyklofosfamid, nintedanib</td></tr>
+        <tr><td>Takrolimus trough</td><td>1–2 × ukentlig første måned, deretter månedlig</td></tr>
+        <tr><td>Leverprøver</td><td>Regelmessig — særlig viktig ved nintedanib og pirfenidon</td></tr>
+        <tr><td>Ferritin, CRP, LD</td><td>Serielt ved aktiv sykdom, særlig anti-MDA5</td></tr>
+        <tr><td>FVC og DLCO</td><td>Hver 3.–6. mnd ved stabil sykdom, oftere ved progresjon</td></tr>
+        <tr><td>HRCT thorax</td><td>Baseline + ved klinisk indikasjon / mistanke om progresjon</td></tr>
+        <tr><td>6-minutters gangtest</td><td>ERS/EULAR: foreslår ved pasienter uten fysiske begrensninger</td></tr>
+        <tr><td>Immunglobuliner (IgG)</td><td>Monitorering ved rituksimab ved tegn på hypogammaglobulinemi</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="obs"><strong>Manglende respons på behandling:</strong> Revurder om forverring skyldes infeksjon eller komplikasjon. Vurder om immunsuppresjon er tilstrekkelig. Vurder endring (bytt eller legg til rituksimab, cyklofosfamid, takrolimus, MMF, JAK-hemmer eller antifibrotika). <strong>Diskuter tidlig lungetransplantasjonsvurdering ved alvorlig refraktær sykdom.</strong></div>
+</section>
+
+<!-- RETNINGSLINJER -->
+<section id="retningslinjer">
+  <h2>ERS/EULAR vs ACR/CHEST — viktige forskjeller</h2>
+  <div class="tbl-wrap">
+    <table class="sammenlign">
+      <thead>
+        <tr><th>Situasjon</th><th>ERS/EULAR 2025</th><th>ACR/CHEST 2023</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SSc-ILD: glukokortikoider</td><td>Unngå (risiko nyrekrise)</td><td>Sterk anbefaling MOT</td></tr>
+        <tr><td>SSc-ILD: 1. linje</td><td>Tocilizumab (anbefalt), MMF, rituksimab, nintedanib</td><td>MMF foretrukket; nintedanib betinget anbefalt</td></tr>
+        <tr><td>IIM-ILD generelt</td><td>Immunsuppresjon anbefales (kombinasjon)</td><td>Immunsuppresjon anbefales</td></tr>
+        <tr><td>RP-ILD anti-MDA5</td><td>Høydose steroid + cyklofosfamid eller rituksimab + CNI</td><td>Triple therapy (betinget anbefalt)</td></tr>
+        <tr><td>JAK-hemmer (IIM-ILD)</td><td>Kan vurderes</td><td>Betinget anbefalt ved IIM-ILD</td></tr>
+        <tr><td>IVIG</td><td>Kan vurderes</td><td>Betinget anbefalt (IIM, MCTD)</td></tr>
+        <tr><td>Nintedanib ved PPF</td><td>Foreslår ved alle CTD-ILD med progressiv fenotype</td><td>Anbefalt ved SSc-ILD; betinget ved PPF</td></tr>
+        <tr><td>Pirfenidon</td><td>Foreslår ved RA-ILD m/ UIP-mønster</td><td>Betinget ved RA-ILD-progresjon</td></tr>
+        <tr><td>Plasmaferese</td><td>Kan vurderes i utvalgte tilfeller</td><td>Ikke anbefalt som rutinemessig 1. linje</td></tr>
+        <tr><td>Screening anbefalt</td><td>SSc, MCTD, IIM (alle); RA og SjD ved risikofaktorer</td><td>Separat screening-guideline</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- KILDER -->
+<section id="kilder">
+  <h2>Primærkilder og anbefalt lesning</h2>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">ERS/EULAR CTD-ILD Guidelines (2025)</div>
+      Antoniou KM, Distler O, Gheorghiu AM et al.<br>
+      <em>Eur Respir J</em> 2025; DOI: 10.1183/13993003.02533-2024<br><br>
+      <a href="https://doi.org/10.1183/13993003.02533-2024" target="_blank">→ Les retningslinjen</a>
+    </div>
+    <div class="kort kt-blå">
+      <div class="kort-tittel">ACR/CHEST SARD-ILD Treatment Guideline (2023)</div>
+      Johnson SR et al.<br>
+      <em>Arthritis Care Res</em> 2024; DOI: 10.1002/acr.25348<br><br>
+      <a href="https://doi.org/10.1002/acr.25348" target="_blank">→ Les retningslinjen</a>
+    </div>
+    <div class="kort kt-blå">
+      <div class="kort-tittel">EULAR SSc Treatment Recommendations (2023 update)</div>
+      Del Galdo F et al.<br>
+      <em>Ann Rheum Dis</em> 2024; DOI: 10.1136/ard-2024-226430<br><br>
+      <a href="https://doi.org/10.1136/ard-2024-226430" target="_blank">→ Les anbefalingene</a>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">INBUILD-studien (nintedanib ved PPF)</div>
+      Flaherty KR et al. NEJM 2019 — og subgruppeanalyse RA-ILD: reduksjon i FVC-fall på 59–60 % over 52 uker.<br><br>
+      <a href="https://doi.org/10.1056/NEJMoa1908681" target="_blank">→ INBUILD (NEJM)</a>
+    </div>
+  </div>
+  <div class="obs" style="margin-top:1rem">
+    <strong>Evidensbegrensning:</strong> Mange anbefalinger for ILD ved bindevevssykdom bygger på observasjonsstudier og lav-til-svært-lav evidenssikkerhet. Det finnes ikke én universell optimal behandlingsprotokoll. Dette er et klinisk referansedokument — ikke en individuell ordinasjon.
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  Utarbeidet ved Lungemedisinsk avdeling, St. Olavs hospital, Trondheim &nbsp;|&nbsp;
+  Basert på ERS/EULAR 2025 · ACR/CHEST 2023 · EULAR SSc 2023 &nbsp;|&nbsp; Desember 2026<br>
+  <a href="https://doi.org/10.1183/13993003.02533-2024">ERS/EULAR</a> &nbsp;|&nbsp;
+  <a href="https://doi.org/10.1002/acr.25348">ACR/CHEST</a> &nbsp;|&nbsp;
+  <a href="https://doi.org/10.1136/ard-2024-226430">EULAR SSc</a>
+</footer>
+
+<script>
+function byttFane(id, el) {
+  el.closest('section, .tboks').querySelectorAll('.faneinnhold').forEach(t => t.classList.remove('aktiv'));
+  el.closest('.fanerekke').querySelectorAll('.fane').forEach(t => t.classList.remove('aktiv'));
+  document.getElementById(id).classList.add('aktiv');
+  el.classList.add('aktiv');
+}
+function byttFane2(id, el) {
+  el.closest('.tboks').querySelectorAll('.faneinnhold').forEach(t => t.classList.remove('aktiv'));
+  el.closest('.fanerekke').querySelectorAll('.fane').forEach(t => t.classList.remove('aktiv'));
+  document.getElementById(id).classList.add('aktiv');
+  el.classList.add('aktiv');
+}
+</script>
+</body>
+</html>

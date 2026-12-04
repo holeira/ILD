@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Hypersensitivitetspneumonitt (HP) — Lungemedisinsk avdeling, St. Olavs hospital</title>
+<style>
+  :root {
+    --blå: #1a3a5c;
+    --mellomblå: #2563a8;
+    --lyseblå: #dbeafe;
+    --grønn: #166534;
+    --lysgrønn: #dcfce7;
+    --rød: #991b1b;
+    --lysrød: #fee2e2;
+    --gul: #92400e;
+    --lysgul: #fef3c7;
+    --grå: #374151;
+    --lysgrå: #f3f4f6;
+    --kant: #e5e7eb;
+    --lilla: #5b21b6;
+    --lyslilla: #ede9fe;
+    --teal: #0f766e;
+    --lysteal: #ccfbf1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--grå); background: #f8fafc; line-height: 1.6; }
+
+  /* HEADER */
+  header { background: var(--blå); color: white; padding: 2rem 1.5rem 1.5rem; }
+  .breadcrumb { font-size: 0.82rem; opacity: 0.75; margin-bottom: 0.5rem; }
+  .breadcrumb a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  header h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.4rem; }
+  header .sub { font-size: 0.95rem; opacity: 0.85; }
+  .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; font-size: 0.78rem; padding: 0.2rem 0.75rem; }
+
+  /* NAV */
+  nav { background: var(--mellomblå); display: flex; flex-wrap: wrap; }
+  nav a { color: white; text-decoration: none; padding: 0.6rem 0.9rem; font-size: 0.83rem; opacity: 0.85; transition: background 0.15s; }
+  nav a:hover { background: rgba(255,255,255,0.15); opacity: 1; }
+
+  /* KI-VARSEL */
+  .ki-varsel { color: #b42318; background: #fef3f2; border-left: 4px solid #d92d20; border-radius: 4px; padding: 6px 10px; margin: 6px 0 10px; font-size: 14px; font-weight: 600; }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  section { margin-bottom: 2.5rem; }
+  h2 { font-size: 1.2rem; color: var(--blå); font-weight: 700; border-bottom: 2px solid var(--mellomblå); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+  h3 { font-size: 0.98rem; font-weight: 700; color: var(--blå); margin: 1.1rem 0 0.4rem; }
+  p { margin-bottom: 0.6rem; font-size: 0.93rem; }
+  ul { padding-left: 1.4rem; margin-bottom: 0.6rem; font-size: 0.93rem; }
+  li { margin-bottom: 0.25rem; }
+  a { color: var(--mellomblå); }
+
+  /* BOKSTYPER */
+  .advarsel { background: var(--lysrød); border-left: 4px solid #dc2626; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .info { background: var(--lyseblå); border-left: 4px solid var(--mellomblå); border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .ok { background: var(--lysgrønn); border-left: 4px solid #16a34a; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .obs { background: var(--lysgul); border-left: 4px solid #d97706; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+
+  /* KORTGRID */
+  .kortgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .kort { background: white; border: 1px solid var(--kant); border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-size: 0.91rem; }
+  .kort-tittel { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--kant); padding-bottom: 0.35rem; }
+  .kt-blå .kort-tittel { color: var(--mellomblå); }
+  .kt-grønn .kort-tittel { color: var(--grønn); }
+  .kt-lilla .kort-tittel { color: var(--lilla); }
+  .kt-teal .kort-tittel { color: var(--teal); }
+  .kt-rød .kort-tittel { color: var(--rød); }
+
+  /* FANER */
+  .fanerekke { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0; border-bottom: 2px solid var(--kant); }
+  .fane { background: var(--lysgrå); border: 1px solid var(--kant); border-bottom: none; border-radius: 6px 6px 0 0; padding: 0.5rem 1rem; cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--grå); transition: all 0.15s; }
+  .fane.aktiv { background: var(--mellomblå); color: white; border-color: var(--mellomblå); }
+  .faneinnhold { display: none; background: white; border: 1px solid var(--kant); border-top: none; border-radius: 0 0 8px 8px; padding: 1.2rem; margin-bottom: 1rem; }
+  .faneinnhold.aktiv { display: block; }
+
+  /* TABELL */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 1rem; }
+  table { border-collapse: collapse; width: 100%; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.07); font-size: 0.87rem; }
+  th { background: var(--blå); color: white; text-align: left; padding: 0.6rem 0.85rem; }
+  td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--kant); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  .lm { font-weight: 600; color: var(--blå); white-space: nowrap; }
+
+  /* ALGORITME */
+  .algo { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 1rem; }
+  .trinn { display: flex; align-items: stretch; }
+  .tnum { background: var(--mellomblå); color: white; font-weight: 700; min-width: 2.4rem; display: flex; align-items: center; justify-content: center; border-radius: 6px 0 0 6px; font-size: 0.95rem; }
+  .tboks { background: white; border: 1px solid var(--kant); border-left: none; padding: 0.85rem 1rem; flex: 1; border-radius: 0 6px 6px 0; font-size: 0.91rem; }
+  .tboks h3 { margin-top: 0; color: var(--mellomblå); font-size: 0.95rem; }
+  .pil { text-align: center; color: #94a3b8; font-size: 1.1rem; line-height: 1.2; }
+
+  /* FOOTER */
+  footer { background: var(--blå); color: rgba(255,255,255,0.75); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+  footer a { color: rgba(255,255,255,0.9); }
+
+  @media (max-width:600px) {
+    header h1 { font-size: 1.25rem; }
+    nav a { padding: 0.5rem 0.6rem; font-size: 0.78rem; }
+    .kortgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="breadcrumb"><a href="../">← ILD-portalen</a></div>
+  <h1>Hypersensitivitetspneumonitt (HP)</h1>
+  <p class="ki-varsel" role="note">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p>
+  <div class="sub">Utredning, klassifikasjon og behandling — klinisk referanse for norske lungeleger</div>
+  <div class="badges">
+    <span class="badge">ATS/ERS/JRS/ALAT 2020</span>
+    <span class="badge">NFL Kvalitetsutvalg</span>
+    <span class="badge">Oppdatert des 2026</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#definisjoner">Definisjon</a>
+  <a href="#eksponeringer">Eksponeringer</a>
+  <a href="#utredning">Utredning</a>
+  <a href="#klassifikasjon">Klassifikasjon</a>
+  <a href="#behandling">Behandling</a>
+  <a href="#monitorering">Monitorering</a>
+  <a href="#kilder">Kilder</a>
+</nav>
+
+<div class="container">
+
+<!-- DEFINISJON -->
+<section id="definisjoner">
+  <h2>Definisjon og patofysiologi</h2>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">Hva er HP?</div>
+      Hypersensitivitetspneumonitt (HP) — også kalt eksogen allergisk alveolitt — er en immunmediert interstitiell lungesykdom utløst av repetert inhalasjon av antigener hos disponerte individer. Respons via både type III (immunkompleks) og type IV (cellemediert) hypersensitivitet.
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">Ikke-fibrotisk vs. fibrotisk HP</div>
+      ATS/ERS/JRS/ALAT 2020 skiller mellom:<br><br>
+      <strong>Ikke-fibrotisk HP:</strong> Inflammatorisk, ofte reversibel ved antigeneksponering. Bedre prognose.<br><br>
+      <strong>Fibrotisk HP:</strong> Progressiv fibrose, ligner UIP/IPF. Dårligere prognose. Kan progrediere selv etter antigeneksponering opphører.
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">Epidemiologi</div>
+      Underdiagnostisert. Insidens varierer etter eksponeringsprofil i befolkningen. Fuglelunge og bondemann-lunge (Farmer's lung) er de vanligste formene globalt. Innendørs mugg og varmluftsanlegg er viktige i nordisk kontekst.
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">Prognose</div>
+      Ikke-fibrotisk HP: god prognose ved antigeneksponering. Fibrotisk HP: 5-årsoverlevelse 50–70 %, ligner IPF. Risiko for progressiv pulmonal fibrose (PPF-fenotype).
+    </div>
+  </div>
+  <div class="advarsel"><strong>⚠ Viktig:</strong> HP er en <strong>behandlingsbar årsak til lungefibrose</strong> — diagnosen bør vurderes aktivt hos alle pasienter med ILD, særlig UIP-lignende mønster der IPF er usikker.</div>
+</section>
+
+<!-- EKSPONERINGER -->
+<section id="eksponeringer">
+  <h2>Vanlige antigener og eksponeringer</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Klinisk syndrom</th><th>Antigen</th><th>Eksponering</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">Fuglelunge (Bird fancier's lung)</td><td>Fugleproteiner (serum, avføring, fjær)</td><td>Undulater, duer, papegøyer, høner — hyppigst i Norge</td></tr>
+        <tr><td class="lm">Bondemann-lunge (Farmer's lung)</td><td><em>Thermophilic actinomycetes</em> (Saccharopolyspora)</td><td>Muggent høy, korn, surfôr — særlig i landbruket</td></tr>
+        <tr><td class="lm">Mugg-HP (Hot tub lung / innendørs)</td><td><em>Mycobacterium avium</em> complex, <em>Cladosporium</em>, <em>Aspergillus</em></td><td>Boblebad, luftfuktere, vannkjølesystemer, fuktige rom</td></tr>
+        <tr><td class="lm">Isocyanat-HP</td><td>Toluylendiisocyanat (TDI), MDI</td><td>Maling, lim, skumplast, isolasjonsindustri</td></tr>
+        <tr><td class="lm">Sopp i klimaanlegg</td><td><em>Penicillium, Aspergillus, Paecilomyces</em></td><td>Luft- og varmeanlegg — Hvac-lunge</td></tr>
+        <tr><td class="lm">Kjemikalier / metaller</td><td>Zinkoksid, kobbersulfat, trimellitanhydrid</td><td>Industri, maling, metallarbeide</td></tr>
+        <tr><td class="lm">Idiopatisk HP</td><td>Ukjent antigen (~50 %)</td><td>Ingen identifiserbar eksponering etter grundig anamnese</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info"><strong>Anamnese er avgjørende:</strong> Spør om fugler (nå og tidligere), hobbyer, bolig (fuktskader, luftfuktere), yrke og yrkeshistorie, og om symptomene bedrer seg i ferier eller ved fravær fra eksponeringsstedet.</div>
+</section>
+
+<!-- UTREDNING -->
+<section id="utredning">
+  <h2>Utredning</h2>
+  <div class="algo">
+    <div class="trinn">
+      <div class="tnum">1</div>
+      <div class="tboks">
+        <h3>Eksponeringsanamnese</h3>
+        Strukturert kartlegging av fugler (nåværende og tidligere), yrke, bolig (fukt, mugg, luftfuktere, boblebad), hobbyer, og om symptomene bedres ved fravær fra eksponering. Symptomvariasjon er et viktig diagnostisk holdepunkt.
+      </div>
+    </div>
+    <div class="pil">▼</div>
+    <div class="trinn">
+      <div class="tnum">2</div>
+      <div class="tboks">
+        <h3>HRCT thorax — nøkkelundersøkelse</h3>
+        <strong>Ikke-fibrotisk HP:</strong> Mattglass, sentrilobulære noduli, mosaikkmønster (airtrapping), utbredt bilateral fordeling. «Head cheese sign» (kombinasjon av mattglass, normal parenkym og airtrapping).<br><br>
+        <strong>Fibrotisk HP:</strong> Retikulær tegning, traksjons-bronkiektasier, honeycombing (sjeldnere enn ved IPF), øvre-/midlobe-dominans (til forskjell fra IPF). Mattglass kan være superponert.
+      </div>
+    </div>
+    <div class="pil">▼</div>
+    <div class="trinn">
+      <div class="tnum">3</div>
+      <div class="tboks">
+        <h3>Lungefunksjon (PFT)</h3>
+        Restriktivt mønster (redusert TLC, FVC), redusert DLCO. Ved airtrapping: obstruktivt innslag. Avansert fibrotisk HP: uttalt restriksjon og DLCO-reduksjon.
+      </div>
+    </div>
+    <div class="pil">▼</div>
+    <div class="trinn">
+      <div class="tnum">4</div>
+      <div class="tboks">
+        <h3>Serologisk testing (presipitiner / spesifikt IgG)</h3>
+        Fugleproteiner, <em>Saccharopolyspora rectivirgula</em>, muggsopppanel (avhengig av eksponeringsanamnese). Positiv serologi støtter diagnosen, men negativ utelukker ikke HP — spesielt ved fugl-HP er sensitiviteten varierende. Vurder IgG mot fuglepanel bredere (undulat, due, papegøye, høne).
+      </div>
+    </div>
+    <div class="pil">▼</div>
+    <div class="trinn">
+      <div class="tnum">5</div>
+      <div class="tboks">
+        <h3>BAL (bronkoalveolær lavage)</h3>
+        Lymfocyttose (typisk &gt;30 %, ofte 50–70 %) er karakteristisk ved ikke-fibrotisk HP. CD4/CD8-ratio vanligvis lav (&lt;1). BAL er særlig nyttig ved diagnostisk usikkerhet. Ved fibrotisk HP er lymfocyttosen ofte mindre uttalt.
+      </div>
+    </div>
+    <div class="pil">▼</div>
+    <div class="trinn">
+      <div class="tnum">6</div>
+      <div class="tboks">
+        <h3>Biopsi — ved diagnostisk usikkerhet</h3>
+        <strong>Transbronkial kryobiopsi (TBLC):</strong> Foretrukket ved diagnostisk usikkerhet — bedre utbytte enn tang-biopsi, lavere risiko enn kirurgisk biopsi (SLB).<br><br>
+        <strong>Typisk histologi:</strong> Peribronkiolær inflammasjon og fibrose, dannelse av granulomer (oftest uskarpe), centrilobulær distribusjon. Giant-celler med Schaumann-legemer.<br><br>
+        <strong>SLB (video-assistert torakoskopi):</strong> Vurderes ved atypisk bilde eller diagnostisk tvil etter kryobiopsi.
+      </div>
+    </div>
+    <div class="pil">▼</div>
+    <div class="trinn">
+      <div class="tnum">7</div>
+      <div class="tboks">
+        <h3>MDD — tverrfaglig diskusjon</h3>
+        Diagnosen HP stilles ideelt i multidisiplinær diskusjon (MDD) mellom lungelege, radiolog og patolog, med vurdering av all tilgjengelig informasjon. ATS/ERS/JRS/ALAT 2020: Diagnostisk konfidensgradering anbefales (høy, moderat, lav konfidens).
+      </div>
+    </div>
+  </div>
+
+  <h3>Diagnostisk konfidensgradering (ATS/ERS/JRS/ALAT 2020)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Konfidens</th><th>Kriterier</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">Høy konfidens</td><td>Typisk HRCT + identifisert eksponering + BAL-lymfocyttose eller typisk histologi</td></tr>
+        <tr><td class="lm">Moderat konfidens</td><td>Typisk/forenlig HRCT + minst ett av: eksponering, BAL-lymfocyttose, histologi — men ikke alle</td></tr>
+        <tr><td class="lm">Lav konfidens</td><td>Forenlig HRCT uten eksponering, BAL-lymfocyttose eller histologi — diagnosen mulig men usikker</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- KLASSIFIKASJON -->
+<section id="klassifikasjon">
+  <h2>Klassifikasjon: Ikke-fibrotisk vs. fibrotisk HP</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Kjennetegn</th><th>Ikke-fibrotisk HP</th><th>Fibrotisk HP</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">HRCT-mønster</td><td>Mattglass, sentrilobulære noduli, mosaikk/airtrapping</td><td>Retikulær tegning, traksjons-bronkiektasier, evt. honeycombing; øvre/midlobe-dominans</td></tr>
+        <tr><td class="lm">Histologi</td><td>Peribronkiolær inflammation, granulomer, minimal fibrose</td><td>Fibrose (NSIP- eller UIP-lignende mønster) + inflammasjon/granulomer</td></tr>
+        <tr><td class="lm">BAL</td><td>Uttalt lymfocyttose (&gt;30–50 %)</td><td>Lymfocyttose variabel, kan være moderat</td></tr>
+        <tr><td class="lm">Prognose</td><td>God — reversibel ved antigeneksponering</td><td>Progressiv — kan fortsette etter antigeneksponering</td></tr>
+        <tr><td class="lm">Behandling</td><td>Antigeneksponering + GK ved behov</td><td>Antigeneksponering + immunsuppresjon ± antifibrotika</td></tr>
+        <tr><td class="lm">PPF-risiko</td><td>Lav</td><td>Høy — vurder nintedanib</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="obs"><strong>Merk:</strong> Distinksjonen fibrotisk/ikke-fibrotisk er prognostisk og terapeutisk viktig. «Akutt» og «kronisk» HP er eldre terminologi som ikke lenger anbefales av ATS/ERS/JRS/ALAT 2020.</div>
+</section>
+
+<!-- BEHANDLING -->
+<section id="behandling">
+  <h2>Behandling</h2>
+
+  <div class="fanerekke">
+    <div class="fane aktiv" onclick="byttFane('antigen',this)">Antigeneksponering</div>
+    <div class="fane" onclick="byttFane('gk',this)">Glukokortikoider</div>
+    <div class="fane" onclick="byttFane('immunsuppresjon',this)">Immunsuppresjon</div>
+    <div class="fane" onclick="byttFane('antifibrotika',this)">Antifibrotika (PPF)</div>
+    <div class="fane" onclick="byttFane('stotte',this)">Støttebehandling</div>
+  </div>
+
+  <div id="antigen" class="faneinnhold aktiv">
+    <h3>Antigeneksponering — grunnpilaren i behandlingen</h3>
+    <div class="info"><strong>ATS/ERS/JRS/ALAT 2020:</strong> Antigeneksponering er sterkt anbefalt for alle HP-pasienter der antigen er identifisert. Dette er den viktigste enkeltintervensjon.</div>
+    <ul>
+      <li><strong>Fugler:</strong> Fjerne fuglene fra hjemmet. Rydde grundig (dyner, puter, tekstiler). Avhending av fuglevarer. Kontakt med fugler ute bør unngås.</li>
+      <li><strong>Bondemann-lunge:</strong> Yrkesskifteprotokoll ved behov. Bruk av åndedrettsvern (P3-filter). Forbedret håndtering av høy og korn.</li>
+      <li><strong>Innendørs mugg / luftanlegg:</strong> Sanering av fuktskade, utskifting av luftfuktere, rengjøring/utskifting av klimaanlegg. Vurder yrkeshygieniker.</li>
+      <li><strong>Idiopatisk HP (ukjent antigen):</strong> Vurder yrkeshygieniker og eventuelt miljøkartlegging av bolig.</li>
+    </ul>
+    <div class="obs"><strong>OBS:</strong> Fibrotisk HP kan progrediere selv etter komplett antigeneksponering — disse pasientene trenger immunsuppresjon og tett monitorering uavhengig av om antigen er fjernet.</div>
+  </div>
+
+  <div id="gk" class="faneinnhold">
+    <h3>Glukokortikoider (GK)</h3>
+    <div class="info"><strong>ATS/ERS/JRS/ALAT 2020:</strong> GK foreslås ved symptomatisk eller progressiv ikke-fibrotisk HP og ved aktiv inflammasjon ved fibrotisk HP. Svak anbefaling (lav evidens) — ingen RCT-er.</div>
+    <h3>Regime (klinisk praksis)</h3>
+    <ul>
+      <li><strong>Akutt forverring / moderat-alvorlig sykdom:</strong> Prednisolon 0,5–1 mg/kg/dag (maks 60–80 mg) i 2–4 uker</li>
+      <li><strong>Gradvis nedtrapping</strong> over 3–6 måneder avhengig av respons</li>
+      <li><strong>Vedlikeholdsdose:</strong> 5–10 mg/dag kan forsøkes, men langsiktig GK-bruk bør unngås der det er mulig (bivirkningsprofil)</li>
+    </ul>
+    <div class="advarsel"><strong>OBS bivirkninger ved langtids-GK:</strong> Osteoporose, diabetes, hypertensjon, infeksjoner (PJP-profylakse ved høydose). Gi kalsium + D-vitamin og vurder bisfosfonat.</div>
+    <h3>Profylakse ved GK-bruk</h3>
+    <ul>
+      <li>PJP-profylakse: trimetoprim/sulfametoksazol ved prednisolon &gt;20 mg &gt;4 uker + ytterligere immunsuppresjon</li>
+      <li>Kalsium + vitamin D</li>
+      <li>Vurder bisfosfonat (alendronsyre) ved forventet langtidsbehandling</li>
+    </ul>
+  </div>
+
+  <div id="immunsuppresjon" class="faneinnhold">
+    <h3>Immunsuppresjon ved fibrotisk HP</h3>
+    <div class="info"><strong>ATS/ERS/JRS/ALAT 2020:</strong> Immunsuppresjon (steroid-sparende midler) foreslås ved fibrotisk HP for å redusere GK-dose og ved refraktær sykdom. Svak anbefaling — data fra observasjonsstudier.</div>
+    <h3>Aktuelle midler</h3>
+    <div class="kortgrid">
+      <div class="kort kt-blå">
+        <div class="kort-tittel">Azatioprin</div>
+        2–3 mg/kg/dag (etter TPMT-testing)<br><br>
+        Vanligst brukt som steroid-sparer ved fibrotisk HP. Start lavt og øk gradvis.<br><br>
+        <strong>Monitorering:</strong> CBC, lever-/nyrefunksjon månedlig første 3 måneder, deretter kvartalsvis.
+      </div>
+      <div class="kort kt-blå">
+        <div class="kort-tittel">Mykofenolatmofetil (MMF)</div>
+        Start 500 mg × 2, opp til 1000–1500 mg × 2<br><br>
+        Alternativ til azatioprin. Brukes ved intoleranse eller manglende respons på azatioprin.<br><br>
+        <strong>Monitorering:</strong> CBC, lever- og nyrefunksjon.
+      </div>
+      <div class="kort kt-lilla">
+        <div class="kort-tittel">Rituksimab</div>
+        1000 mg dag 1 og dag 15<br><br>
+        Vurderes ved refraktær fibrotisk HP, særlig med tegn til autoimmun komponent. Begrenset evidensgrunnlag.<br><br>
+        <strong>Screening:</strong> HBV, immunglobuliner.
+      </div>
+    </div>
+    <div class="obs"><strong>TPMT-testing:</strong> Alltid før oppstart av azatioprin — genotyping eller enzymaktivitet. Pasienter med lav TPMT-aktivitet har høy risiko for alvorlig benmargsdepresjon.</div>
+  </div>
+
+  <div id="antifibrotika" class="faneinnhold">
+    <h3>Antifibrotika ved PPF-fenotype (fibrotisk HP)</h3>
+    <div class="info"><strong>INBUILD-studien (Flaherty et al., NEJM 2019):</strong> Nintedanib reduserte FVC-fall hos pasienter med kronisk fibroserende ILD med progressiv fenotype, inkludert HP. Effekten hos HP-undergruppen var konsistent med totalresultatet.</div>
+    <div class="info"><strong>ATS/ERS/JRS/ALAT 2020</strong> (publisert før INBUILD-subgruppeanalyser): Kondisjonal anbefaling mot antifibrotika som del av initial HP-behandling. <strong>ERS/EULAR PPF-anbefalinger 2022:</strong> Nintedanib foreslås ved fibrotisk HP med progressiv fenotype.</div>
+    <h3>Hvem bør vurderes?</h3>
+    <ul>
+      <li>Fibrotisk HP med <strong>dokumentert progresjon</strong>: ≥10 % FVC-fall siste 12 mnd, ≥15 % DLCO-fall, eller symptomforverring + radiologisk progresjon</li>
+      <li>Progresjon <strong>til tross for</strong> antigeneksponering og immunsuppresjon</li>
+      <li>Ligner klinisk og radiologisk på IPF/UIP-mønster</li>
+    </ul>
+    <h3>Nintedanib (Ofev)</h3>
+    <ul>
+      <li><strong>Dose:</strong> 150 mg × 2. Kan reduseres til 100 mg × 2 ved bivirkninger.</li>
+      <li><strong>Godkjent indikasjon:</strong> Kronisk fibroserende ILD med progressiv fenotype (inkludert HP)</li>
+      <li><strong>Bivirkninger:</strong> Diaré (hyppig), kvalme, leverenzymstigning</li>
+      <li><strong>Monitorering:</strong> Leverprøver etter 1 mnd, deretter kvartalsvis</li>
+    </ul>
+    <div class="obs"><strong>Kombinasjon:</strong> Nintedanib kan kombineres med immunsuppresjon (f.eks. MMF eller prednisolon). Antifibrotika erstatter ikke immunsuppresjon ved HP.</div>
+  </div>
+
+  <div id="stotte" class="faneinnhold">
+    <h3>Støttebehandling og tilleggsbehandling</h3>
+    <div class="kortgrid">
+      <div class="kort kt-grønn">
+        <div class="kort-tittel">Oksygenbehandling</div>
+        Langtidsoksygen ved hvilehypoksi (SpO₂ ≤88 % hvilende). Vurder ambulatorisk oksygen ved anstrengelsesdesaturering (&lt;88 %).
+      </div>
+      <div class="kort kt-grønn">
+        <div class="kort-tittel">Lungerehabilitering</div>
+        Anbefales ved redusert fysisk kapasitet. Bedrer livskvalitet og 6-minutters gangdistanse. Lokalt hjerte-/lungerehabiliteringsprogram.
+      </div>
+      <div class="kort kt-grønn">
+        <div class="kort-tittel">Pulmonal hypertensjon</div>
+        Utred ved uforholdsmessig dyspné eller rask desaturering ved anstrengelse. Ekkokardiografi. Spesialistvurdering ved påvist PHT.
+      </div>
+      <div class="kort kt-grønn">
+        <div class="kort-tittel">Lungetransplantasjon</div>
+        Vurder tidlig ved fibrotisk HP med rask progresjon, særlig hos yngre pasienter. Henvis til transplantasjonsvurdering ved FVC &lt;60–70 % og/eller rask forverring.
+      </div>
+      <div class="kort kt-grønn">
+        <div class="kort-tittel">Hoste</div>
+        Plagsom hoste: vurder lavdose morfin, pregabalin eller tredaptive (amitriptylin). Gastroøsofagal refluks bør utelukkes og behandles.
+      </div>
+      <div class="kort kt-grønn">
+        <div class="kort-tittel">Vaksiner</div>
+        Influensa (årlig), pneumokokk, COVID-19. Levende vaksiner unngås ved immunsuppresjon.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MONITORERING -->
+<section id="monitorering">
+  <h2>Monitorering og oppfølging</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Frekvens</th><th>Kommentar</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">FVC og DLCO</td><td>Hver 3–6 mnd</td><td>Primært mål for sykdomsprogresjon. FVC-fall ≥10 % eller DLCO-fall ≥15 % over 12 mnd = progresjon</td></tr>
+        <tr><td class="lm">6-minutters gangtest</td><td>Hver 6 mnd</td><td>Funksjonell kapasitet og desaturering</td></tr>
+        <tr><td class="lm">SpO₂ i hvile og ved anstrengelse</td><td>Hvert besøk</td><td>Vurder oksygenbehov</td></tr>
+        <tr><td class="lm">HRCT thorax</td><td>Baseline, deretter ved klinisk indikasjon</td><td>Ikke rutinemessig årlig — kun ved klinisk mistanke om progresjon eller komplikasjon</td></tr>
+        <tr><td class="lm">Blodprøver (CBC, lever, nyre)</td><td>Avhengig av behandling</td><td>Hyppig første 3 mnd ved oppstart av immunsuppresjon, deretter kvartalsvis</td></tr>
+        <tr><td class="lm">Eksponeringsanamnese</td><td>Hvert besøk</td><td>Ny eksponering? Fjernet antigen? Yrkesendring?</td></tr>
+        <tr><td class="lm">Takrolimus-trough</td><td>Kun ved bruk</td><td>Mål 5–10 ng/ml; hyppig første måned</td></tr>
+        <tr><td class="lm">Lungefunksjon-trend</td><td>Vurder etter 6–12 mnd</td><td>Stabil? Progredier? Juster behandlingsstrategi</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="obs"><strong>PPF-kriterier — overvåk aktivt:</strong> Vurder overgang til PPF-strategi (inkl. antifibrotika) ved dokumentert progresjon til tross for behandling over 12 måneder.</div>
+</section>
+
+<!-- KILDER -->
+<section id="kilder">
+  <h2>Primærkilder og anbefalt lesning</h2>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">ATS/ERS/JRS/ALAT HP Guidelines (2020)</div>
+      Raghu G et al.<br>
+      <em>Am J Respir Crit Care Med</em> 2020;202:e36–e69<br>
+      DOI: 10.1164/rccm.202005-2032ST<br><br>
+      <a href="https://doi.org/10.1164/rccm.202005-2032ST" target="_blank">→ Les retningslinjen</a>
+    </div>
+    <div class="kort kt-blå">
+      <div class="kort-tittel">NFL Kvalitetsutvalg — HP-vurdering</div>
+      Norsk forening for lungemedisin sin vurdering av HP-retningslinjene.<br><br>
+      <a href="https://www.legeforeningen.no/foreningsledd/fagmed/norsk-forening-for-lungemedisin/fag/kvalitetsutvalget/" target="_blank">→ NFL Kvalitetsutvalget</a>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">INBUILD — nintedanib ved PPF (2019)</div>
+      Flaherty KR et al.<br>
+      <em>NEJM</em> 2019;381:1718–1727<br>
+      DOI: 10.1056/NEJMoa1908681<br><br>
+      <a href="https://doi.org/10.1056/NEJMoa1908681" target="_blank">→ INBUILD (NEJM)</a>
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">ERS/EULAR PPF-anbefalinger (2022)</div>
+      Cottin V et al.<br>
+      <em>Eur Respir J</em> 2022;60:2201770<br>
+      DOI: 10.1183/13993003.01770-2022<br><br>
+      <a href="https://doi.org/10.1183/13993003.01770-2022" target="_blank">→ Les anbefalingene</a>
+    </div>
+  </div>
+  <div class="obs" style="margin-top:1rem">
+    <strong>Evidensbegrensning:</strong> HP-behandling er i stor grad basert på observasjonsstudier og ekspertopinion. ATS/ERS/JRS/ALAT 2020-anbefalingene er for det meste svake (kondisjonal) grunnet lav evidenskvalitet. Klinisk skjønn og MDD er avgjørende.
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Utarbeidet ved Lungemedisinsk avdeling, St. Olavs hospital, Trondheim &nbsp;|&nbsp;
+  Basert på ATS/ERS/JRS/ALAT 2020 · INBUILD 2019 · ERS/EULAR PPF 2022 &nbsp;|&nbsp; Desember 2026<br>
+  <a href="https://doi.org/10.1164/rccm.202005-2032ST">ATS/ERS/JRS/ALAT HP</a> &nbsp;|&nbsp;
+  <a href="https://doi.org/10.1056/NEJMoa1908681">INBUILD</a> &nbsp;|&nbsp;
+  <a href="../">← ILD-portalen</a>
+</footer>
+
+<script>
+function byttFane(id, el) {
+  document.querySelectorAll('.faneinnhold').forEach(t => t.classList.remove('aktiv'));
+  document.querySelectorAll('.fane').forEach(t => t.classList.remove('aktiv'));
+  document.getElementById(id).classList.add('aktiv');
+  el.classList.add('aktiv');
+}
+</script>
+</body>
+</html>
