@@ -93,8 +93,9 @@
 
   /* ENTITETS-KORT */
   .entitet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0; }
-  .entitet { background: white; border: 1px solid var(--kant); border-radius: 10px; overflow: hidden; }
-  .entitet-hd { padding: 0.75rem 1rem; font-weight: 700; font-size: 0.95rem; color: white; }
+  .entitet { background: white; border: 1px solid var(--kant); border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; display: block; transition: box-shadow 0.2s, transform 0.15s; }
+  a.entitet:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.13); transform: translateY(-2px); }
+  .entitet-hd { padding: 0.75rem 1rem; font-weight: 700; font-size: 0.95rem; color: white; display: flex; justify-content: space-between; align-items: center; }
   .entitet-hd.c-blå { background: var(--mellomblå); }
   .entitet-hd.c-grønn { background: #16a34a; }
   .entitet-hd.c-lilla { background: var(--lilla); }
@@ -104,6 +105,7 @@
   .entitet-body { padding: 0.8rem 1rem; font-size: 0.86rem; }
   .entitet-body .navn { font-size: 0.78rem; color: #64748b; font-style: italic; margin-bottom: 0.4rem; }
   .entitet-body .info-linje { margin-top: 0.3rem; }
+  .entitet-pil { font-size: 1rem; opacity: 0.7; }
 
   /* KILDE */
   .kref { font-size: 0.75rem; vertical-align: super; color: var(--mellomblå); font-weight: 600; white-space: nowrap; }
@@ -216,81 +218,81 @@
   <h3 class="del">Interstitielle mønstre</h3>
 
   <div class="entitet-grid">
-    <div class="entitet">
-      <div class="entitet-hd c-blå">UIP — Usual interstitial pneumonia</div>
+    <a class="entitet" href="../ipf/" title="IPF og PPF — referanseside">
+      <div class="entitet-hd c-blå">UIP — Usual interstitial pneumonia <span class="entitet-pil">→</span></div>
       <div class="entitet-body">
         <div class="navn">Vanligst som IPF (idiopatisk) eller sekundær ved RA, medikament, HP</div>
         <div class="info-linje">Radiologiske kriterier: basal/subpleural retikulær tegning, honeycombing, evt. traksjons-bronkiektasier. MUC5B-SNP sterkt assosiert.</div>
       </div>
-    </div>
-    <div class="entitet">
-      <div class="entitet-hd c-lilla">NSIP — Nonspecific interstitial pneumonia</div>
+    </a>
+    <a class="entitet" href="https://doi.org/10.1183/13993003.00753-2023" target="_blank" rel="noopener" title="ERS/EULAR CTD-ILD 2023">
+      <div class="entitet-hd c-lilla">NSIP — Nonspecific interstitial pneumonia <span class="entitet-pil">↗</span></div>
       <div class="entitet-body">
-        <div class="navn">Idiopatisk eller sekundær ved CTD (særlig myositt, SSc)</div>
+        <div class="navn">Idiopatisk eller sekundær ved CTD (særlig myositt, SSc) · ERS/EULAR CTD-ILD 2023</div>
         <div class="info-linje">Mattglass + retikulær, relativt symmetrisk, sparer subpleural sone. Idiopatisk NSIP er sjelden.</div>
       </div>
-    </div>
-    <div class="entitet">
-      <div class="entitet-hd c-teal">BIP — Bronkiolosentrisk IP-mønster</div>
+    </a>
+    <a class="entitet" href="../hp/" title="Hypersensitivitetspneumonitt — referanseside">
+      <div class="entitet-hd c-teal">BIP — Bronkiolosentrisk IP-mønster <span class="entitet-pil">→</span></div>
       <div class="entitet-body">
         <div class="navn">Erstatter «HP-mønster». Sekundær (HP, IBD, medikament) eller provisorisk idiopatisk</div>
-        <div class="info-linje">Peribronkiolær inflammasjon og fibrose. Øvre/midlobe-distribusjon ved HP. MDD avgjør diagnose.</div>
+        <div class="info-linje">Peribronkiolær inflammasjon og fibrose. Øvre/midlobe-distribusjon ved HP. MDD avgjør diagnose. → HP-side</div>
       </div>
-    </div>
-    <div class="entitet">
-      <div class="entitet-hd c-gul">DAD — Diffus alveolær skade (idiopatisk)</div>
+    </a>
+    <a class="entitet" href="https://doi.org/10.1183/13993003.00158-2025" target="_blank" rel="noopener" title="Ryerson et al. 2025 — ERS/ATS klassifikasjon">
+      <div class="entitet-hd c-gul">DAD — Diffus alveolær skade (idiopatisk) <span class="entitet-pil">↗</span></div>
       <div class="entitet-body">
-        <div class="navn">Erstatter AIP. Også sekundær ved infeksjon, medikament, CTD</div>
+        <div class="navn">Erstatter AIP. Også sekundær ved infeksjon, medikament, CTD · 2025-klassifikasjonen</div>
         <div class="info-linje">Eksudativ fase: hyaline membraner. Proliferativ fase: type II-pneumocytthyperplasi. Svært høy mortalitet.</div>
       </div>
-    </div>
-    <div class="entitet">
-      <div class="entitet-hd c-rød">PPFE — Pleuroparenchymal fibroelastose</div>
+    </a>
+    <a class="entitet" href="../ipf/" title="IPF og PPF — inkl. PPFE-komponent">
+      <div class="entitet-hd c-rød">PPFE — Pleuroparenchymal fibroelastose <span class="entitet-pil">→</span></div>
       <div class="entitet-body">
-        <div class="navn">Idiopatisk eller sekundær; kan kombineres med UIP</div>
+        <div class="navn">Idiopatisk eller sekundær; kan kombineres med UIP → IPF/PPF-side</div>
         <div class="info-linje">Apikal fibrose av pleura og subpleuralt parenkym. Opp til 50 % av IPF-pasienter har PPFE-komponent.</div>
       </div>
-    </div>
-    <div class="entitet">
-      <div class="entitet-hd c-grønn">LIP — Lymfoid interstitiell pneumoni</div>
+    </a>
+    <a class="entitet" href="https://doi.org/10.1183/13993003.00753-2023" target="_blank" rel="noopener" title="ERS/EULAR CTD-ILD 2023">
+      <div class="entitet-hd c-grønn">LIP — Lymfoid interstitiell pneumoni <span class="entitet-pil">↗</span></div>
       <div class="entitet-body">
-        <div class="navn">Oftest sekundær ved Sjögrens syndrom, HIV, immundefekter</div>
+        <div class="navn">Oftest sekundær ved Sjögrens syndrom, HIV, immundefekter · ERS/EULAR CTD-ILD 2023</div>
         <div class="info-linje">Diffus lymfoid hyperplasi. Mattglass, peribronkiovaskulær fordeling. Idiopatisk LIP er svært sjelden.</div>
       </div>
-    </div>
+    </a>
   </div>
 
   <h3 class="del">Alveolærfyllingslidelser</h3>
 
   <div class="entitet-grid">
-    <div class="entitet">
-      <div class="entitet-hd c-grønn">OP — Organiserende pneumoni</div>
+    <a class="entitet" href="https://doi.org/10.1164/rccm.202107-1623ST" target="_blank" rel="noopener" title="ATS COP guideline">
+      <div class="entitet-hd c-grønn">OP — Organiserende pneumoni <span class="entitet-pil">↗</span></div>
       <div class="entitet-body">
-        <div class="navn">Cryptogen (COP) eller sekundær (infeksjon, medikament, CTD, stråling)</div>
+        <div class="navn">Cryptogen (COP) eller sekundær (infeksjon, medikament, CTD, stråling) · ATS COP guideline</div>
         <div class="info-linje">Konsolidering, peribronkiovaskulær/subpleural fordeling. Reversibel med GK. NSIP+OP-overlap ved myositt opptil 60 %.</div>
       </div>
-    </div>
-    <div class="entitet">
-      <div class="entitet-hd c-teal">RB-ILD — Respiratorisk bronkiolitt-ILD</div>
+    </a>
+    <a class="entitet" href="https://doi.org/10.1183/13993003.00158-2025" target="_blank" rel="noopener" title="Ryerson et al. 2025 — ERS/ATS klassifikasjon">
+      <div class="entitet-hd c-teal">RB-ILD — Respiratorisk bronkiolitt-ILD <span class="entitet-pil">↗</span></div>
       <div class="entitet-body">
-        <div class="navn">Nær eksklusivt hos røykere</div>
+        <div class="navn">Nær eksklusivt hos røykere · 2025-klassifikasjonen</div>
         <div class="info-linje">Makrofager med brun pigment i respiratoriske bronkioler. Reversibel ved røykeslutt.</div>
       </div>
-    </div>
-    <div class="entitet">
-      <div class="entitet-hd c-gul">AMP — Alveolær makrofagpneumoni</div>
+    </a>
+    <a class="entitet" href="https://doi.org/10.1183/13993003.00158-2025" target="_blank" rel="noopener" title="Ryerson et al. 2025 — ERS/ATS klassifikasjon">
+      <div class="entitet-hd c-gul">AMP — Alveolær makrofagpneumoni <span class="entitet-pil">↗</span></div>
       <div class="entitet-body">
-        <div class="navn">Erstatter DIP. Oftest røykerelatert, kan ses ved andre eksponeringer</div>
+        <div class="navn">Erstatter DIP. Oftest røykerelatert, kan ses ved andre eksponeringer · 2025-klassifikasjonen</div>
         <div class="info-linje">Diffus makrofagfylling av alveolene. Mattglass, uniform fordeling. Prognose bedre enn antatt.</div>
       </div>
-    </div>
-    <div class="entitet">
-      <div class="entitet-hd c-rød">Sjeldne alveolærfyllingslidelser</div>
+    </a>
+    <a class="entitet" href="https://doi.org/10.1183/13993003.00158-2025" target="_blank" rel="noopener" title="Ryerson et al. 2025 — ERS/ATS klassifikasjon">
+      <div class="entitet-hd c-rød">Sjeldne alveolærfyllingslidelser <span class="entitet-pil">↗</span></div>
       <div class="entitet-body">
-        <div class="navn">PAP, lipoidpneumoni, eosinofil pneumoni m.fl.</div>
+        <div class="navn">PAP, lipoidpneumoni, eosinofil pneumoni m.fl. · 2025-klassifikasjonen</div>
         <div class="info-linje">Egne diagnosekriterier. Dekkes ikke i denne klassifikasjonen i detalj.</div>
       </div>
-    </div>
+    </a>
   </div>
 </section>
 
