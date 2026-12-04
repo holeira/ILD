@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ERS/ATS 2025 — Ny klassifikasjon av IP · ILD-referanse</title>
+<style>
+  :root {
+    --blå: #1a3a5c;
+    --mellomblå: #2563a8;
+    --lyseblå: #dbeafe;
+    --grønn: #166534;
+    --lysgrønn: #dcfce7;
+    --rød: #991b1b;
+    --lysrød: #fee2e2;
+    --gul: #92400e;
+    --lysgul: #fef3c7;
+    --grå: #374151;
+    --lysgrå: #f3f4f6;
+    --kant: #e5e7eb;
+    --lilla: #5b21b6;
+    --lyslilla: #ede9fe;
+    --teal: #0f766e;
+    --lysteal: #ccfbf1;
+    --oransj: #c2410c;
+    --lysoransj: #fff7ed;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--grå); background: #f8fafc; line-height: 1.6; }
+
+  header { background: var(--blå); color: white; padding: 2rem 1.5rem 1.75rem; }
+  header .back { font-size: 0.82rem; opacity: 0.75; margin-bottom: 0.6rem; }
+  header .back a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  header .back a:hover { text-decoration: underline; }
+  header h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.4rem; }
+  header .sub { font-size: 0.95rem; opacity: 0.85; }
+  .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; font-size: 0.78rem; padding: 0.2rem 0.75rem; }
+  .badge.ny { background: rgba(234,179,8,0.25); border-color: rgba(234,179,8,0.5); }
+
+  .ki-varsel { color: #b42318; background: #fef3f2; border-left: 4px solid #d92d20; border-radius: 4px; padding: 6px 10px; margin: 6px 0 10px; font-size: 14px; font-weight: 600; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+  /* NAV */
+  .sidenav { background: white; border: 1px solid var(--kant); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 2rem; font-size: 0.88rem; }
+  .sidenav strong { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; display: block; margin-bottom: 0.5rem; }
+  .sidenav a { color: var(--mellomblå); text-decoration: none; margin-right: 1.2rem; }
+  .sidenav a:hover { text-decoration: underline; }
+
+  /* SEKSJONER */
+  section { margin-bottom: 2.5rem; }
+  h2.seksjon { font-size: 1.15rem; color: var(--blå); font-weight: 700; border-bottom: 2px solid var(--mellomblå); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+  h3.del { font-size: 1rem; color: var(--mellomblå); font-weight: 700; margin: 1.4rem 0 0.5rem; }
+  p { margin-bottom: 0.75rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* BOKSER */
+  .info { background: var(--lyseblå); border-left: 4px solid var(--mellomblå); border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .obs { background: var(--lysgul); border-left: 4px solid #d97706; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .ny-boks { background: var(--lysgrønn); border-left: 4px solid #16a34a; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .klinisk { background: var(--lyslilla); border-left: 4px solid var(--lilla); border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+
+  /* TABEL */
+  .tbl-wrap { overflow-x: auto; margin: 0.75rem 0 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  th { background: var(--blå); color: white; padding: 0.6rem 0.9rem; text-align: left; font-weight: 600; font-size: 0.84rem; }
+  td { padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--kant); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--lysgrå); }
+  td.lm { font-weight: 600; white-space: nowrap; color: var(--blå); min-width: 140px; }
+  td.ny { background: var(--lysgrønn) !important; }
+  td .gammelt { color: #6b7280; text-decoration: line-through; font-size: 0.84em; }
+  td .nytt { color: var(--grønn); font-weight: 700; }
+  .badge-ny { background: var(--lysgrønn); color: var(--grønn); border-radius: 4px; font-size: 0.75em; padding: 0.1em 0.4em; font-weight: 700; margin-left: 0.3em; vertical-align: middle; }
+
+  /* KONFIDENS-GRADERING */
+  .konfidens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .kk { border-radius: 10px; padding: 1rem; border: 2px solid; }
+  .kk.konfident { background: var(--lysgrønn); border-color: #16a34a; }
+  .kk.provisorisk { background: var(--lysgul); border-color: #d97706; }
+  .kk.uklass { background: #fef2f2; border-color: #dc2626; }
+  .kk h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .kk .prosent { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.3rem; }
+  .kk.konfident h4 { color: var(--grønn); }
+  .kk.konfident .prosent { color: var(--grønn); }
+  .kk.provisorisk h4 { color: var(--gul); }
+  .kk.provisorisk .prosent { color: var(--gul); }
+  .kk.uklass h4 { color: var(--rød); }
+  .kk.uklass .prosent { color: var(--rød); }
+  .kk p { font-size: 0.84rem; }
+
+  /* ENTITETS-KORT */
+  .entitet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .entitet { background: white; border: 1px solid var(--kant); border-radius: 10px; overflow: hidden; }
+  .entitet-hd { padding: 0.75rem 1rem; font-weight: 700; font-size: 0.95rem; color: white; }
+  .entitet-hd.c-blå { background: var(--mellomblå); }
+  .entitet-hd.c-grønn { background: #16a34a; }
+  .entitet-hd.c-lilla { background: var(--lilla); }
+  .entitet-hd.c-teal { background: var(--teal); }
+  .entitet-hd.c-gul { background: #b45309; }
+  .entitet-hd.c-rød { background: #be123c; }
+  .entitet-body { padding: 0.8rem 1rem; font-size: 0.86rem; }
+  .entitet-body .navn { font-size: 0.78rem; color: #64748b; font-style: italic; margin-bottom: 0.4rem; }
+  .entitet-body .info-linje { margin-top: 0.3rem; }
+
+  /* KILDE */
+  .kref { font-size: 0.75rem; vertical-align: super; color: var(--mellomblå); font-weight: 600; white-space: nowrap; }
+  .kilde-seksjon { background: var(--lysgrå); border-radius: 10px; padding: 1.2rem 1.4rem; }
+  .kilde-seksjon h3 { font-size: 0.9rem; color: var(--blå); margin-bottom: 0.75rem; }
+  .kilde-liste { list-style: none; }
+  .kilde-liste li { padding: 0.4rem 0; border-bottom: 1px solid var(--kant); font-size: 0.85rem; }
+  .kilde-liste li:last-child { border-bottom: none; }
+  .kilde-liste a { color: var(--mellomblå); }
+
+  footer { background: var(--blå); color: rgba(255,255,255,0.75); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+  footer a { color: rgba(255,255,255,0.9); }
+
+  @media (max-width:600px) {
+    header h1 { font-size: 1.3rem; }
+    .konfidens-grid { grid-template-columns: 1fr; }
+    .entitet-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="back">← <a href="../">ILD-oversikt</a></div>
+  <h1>ERS/ATS 2025 — Ny klassifikasjon av interstitielle pneumonier</h1>
+  <p class="sub">Ryerson CJ et al. — Eur Respir J 2025;66(6):2500158 · DOI: <a href="https://doi.org/10.1183/13993003.00158-2025" target="_blank" style="color:rgba(255,255,255,0.85)">10.1183/13993003.00158-2025</a></p>
+  <div class="badges">
+    <span class="badge ny">🆕 Ny 2025</span>
+    <span class="badge">Erstatter ATS/ERS/JRS/ALAT 2013</span>
+    <span class="badge">ERS · ATS</span>
+  </div>
+</header>
+
+<div class="container">
+
+<p class="ki-varsel" role="note">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p>
+
+<nav class="sidenav">
+  <strong>Innhold</strong>
+  <a href="#hva-er-nytt">Hva er nytt</a>
+  <a href="#terminologi">Terminologi</a>
+  <a href="#klassifikasjon">Klassifikasjon</a>
+  <a href="#konfidens">Diagnostisk konfidens</a>
+  <a href="#atferd">Sykdomsatferd</a>
+  <a href="#biomarkorer">Biomarkører</a>
+  <a href="#klinisk">Klinisk relevans</a>
+  <a href="#kilde">Kilde</a>
+</nav>
+
+<!-- HVA ER NYTT -->
+<section id="hva-er-nytt">
+  <h2 class="seksjon">Hva er nytt fra 2013?</h2>
+
+  <p>Det internasjonale konsensus-statementet fra ERS og ATS (2025) reviderer og erstatter ATS/ERS/JRS/ALAT-klassifikasjonen fra 2013. Dokumentet er et bredt oppdatert rammeverk som inkorporerer 12 år med evidens om bildediagnostikk, histologi, biomarkører og klinisk atferd.</p>
+
+  <div class="ny-boks">
+    <strong>✅ Fem nøkkelendringer:</strong><br>
+    1. <strong>Utvidet omfang</strong> — dekker nå alle IP, ikke bare idiopatiske<br>
+    2. <strong>Ny terminologi</strong> for tre entiteter (AIP, DIP, HP-mønster)<br>
+    3. <strong>Mønstersubklassifisering</strong> — interstitielle vs. alveolærfyllingslidelser; fibrotiske vs. ikke-fibrotiske<br>
+    4. <strong>Diagnostisk konfidensgradering</strong> formalisert i tre nivåer<br>
+    5. <strong>Atferdsklassifikasjon</strong> (progressiv/stabil/reversibel/akselerert) koblet til behandling
+  </div>
+
+  <div class="info">
+    <strong>Viktig prinsipp:</strong> Klassifikasjonen sier hva sykdommen <em>er</em> — behandlingsalgoritmer er bevisst utelatt og dekkes av separate guidelines (ERS/EULAR PPF 2022, ATS/ERS/JRS/ALAT HP 2020 osv.).
+  </div>
+</section>
+
+<!-- TERMINOLOGI -->
+<section id="terminologi">
+  <h2 class="seksjon">Terminologiendringer <span class="badge-ny">VIKTIG</span></h2>
+
+  <p>Tre entiteter får nye navn. Endringene er prinsipielt motivert — de gamle navnene beskrev feil celletype (DIP) eller blandet morfologisk mønster med klinisk diagnose (AIP, HP-mønster).</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Gammelt navn (2013)</th><th>Nytt navn (2025)</th><th>Begrunnelse</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="gammelt">AIP — akutt interstitiell pneumoni</span></td>
+          <td><span class="nytt">Idiopatisk diffus alveolær skade (DAD)</span></td>
+          <td>DAD er det histologiske mønsteret; «akutt IP» er en klinisk beskrivelse som blander begreper</td>
+        </tr>
+        <tr>
+          <td><span class="gammelt">DIP — desquamativ interstitiell pneumoni</span></td>
+          <td><span class="nytt">Alveolær makrofagpneumoni (AMP)</span></td>
+          <td>Cellene som fyller alveolene er makrofager, ikke desquamerte pneumocytter som opprinnelig antatt</td>
+        </tr>
+        <tr>
+          <td><span class="gammelt">HP-mønster</span></td>
+          <td><span class="nytt">Bronkiolosentrisk IP (BIP)-mønster</span></td>
+          <td>HP reserveres for den kliniske MDD-diagnosen. BIP-mønsteret ses også ved non-HP-årsaker (IBD-ILD, medikament)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="klinisk">
+    <strong>Klinisk implikasjon — BIP:</strong> BIP-mønster på HRCT eller i biopsi er <em>ikke</em> synonymt med HP-diagnosen. Bronkiolosentrisk inflammasjon og fibrose kan ses ved eksponeringssykdom, IBD-assosiert ILD, medikamentreaksjoner og andre tilstander. HP er en multidisiplinær diagnose som krever MDD. Radiologen og patologen bør rapportere BIP-mønsteret — MDD konkluderer med HP-diagnosen.
+  </div>
+</section>
+
+<!-- KLASSIFIKASJON -->
+<section id="klassifikasjon">
+  <h2 class="seksjon">Ny klassifikasjonsoversikt</h2>
+
+  <p>Klassifikasjonen er nå delt i to hovedgrupper basert på dominerende prosess: <strong>interstitielle mønstre</strong> og <strong>alveolærfyllingslidelser</strong>. Innen interstitielle mønstre skilles fibrotiske fra ikke-fibrotiske.</p>
+
+  <h3 class="del">Interstitielle mønstre</h3>
+
+  <div class="entitet-grid">
+    <div class="entitet">
+      <div class="entitet-hd c-blå">UIP — Usual interstitial pneumonia</div>
+      <div class="entitet-body">
+        <div class="navn">Vanligst som IPF (idiopatisk) eller sekundær ved RA, medikament, HP</div>
+        <div class="info-linje">Radiologiske kriterier: basal/subpleural retikulær tegning, honeycombing, evt. traksjons-bronkiektasier. MUC5B-SNP sterkt assosiert.</div>
+      </div>
+    </div>
+    <div class="entitet">
+      <div class="entitet-hd c-lilla">NSIP — Nonspecific interstitial pneumonia</div>
+      <div class="entitet-body">
+        <div class="navn">Idiopatisk eller sekundær ved CTD (særlig myositt, SSc)</div>
+        <div class="info-linje">Mattglass + retikulær, relativt symmetrisk, sparer subpleural sone. Idiopatisk NSIP er sjelden.</div>
+      </div>
+    </div>
+    <div class="entitet">
+      <div class="entitet-hd c-teal">BIP — Bronkiolosentrisk IP-mønster</div>
+      <div class="entitet-body">
+        <div class="navn">Erstatter «HP-mønster». Sekundær (HP, IBD, medikament) eller provisorisk idiopatisk</div>
+        <div class="info-linje">Peribronkiolær inflammasjon og fibrose. Øvre/midlobe-distribusjon ved HP. MDD avgjør diagnose.</div>
+      </div>
+    </div>
+    <div class="entitet">
+      <div class="entitet-hd c-gul">DAD — Diffus alveolær skade (idiopatisk)</div>
+      <div class="entitet-body">
+        <div class="navn">Erstatter AIP. Også sekundær ved infeksjon, medikament, CTD</div>
+        <div class="info-linje">Eksudativ fase: hyaline membraner. Proliferativ fase: type II-pneumocytthyperplasi. Svært høy mortalitet.</div>
+      </div>
+    </div>
+    <div class="entitet">
+      <div class="entitet-hd c-rød">PPFE — Pleuroparenchymal fibroelastose</div>
+      <div class="entitet-body">
+        <div class="navn">Idiopatisk eller sekundær; kan kombineres med UIP</div>
+        <div class="info-linje">Apikal fibrose av pleura og subpleuralt parenkym. Opp til 50 % av IPF-pasienter har PPFE-komponent.</div>
+      </div>
+    </div>
+    <div class="entitet">
+      <div class="entitet-hd c-grønn">LIP — Lymfoid interstitiell pneumoni</div>
+      <div class="entitet-body">
+        <div class="navn">Oftest sekundær ved Sjögrens syndrom, HIV, immundefekter</div>
+        <div class="info-linje">Diffus lymfoid hyperplasi. Mattglass, peribronkiovaskulær fordeling. Idiopatisk LIP er svært sjelden.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="del">Alveolærfyllingslidelser</h3>
+
+  <div class="entitet-grid">
+    <div class="entitet">
+      <div class="entitet-hd c-grønn">OP — Organiserende pneumoni</div>
+      <div class="entitet-body">
+        <div class="navn">Cryptogen (COP) eller sekundær (infeksjon, medikament, CTD, stråling)</div>
+        <div class="info-linje">Konsolidering, peribronkiovaskulær/subpleural fordeling. Reversibel med GK. NSIP+OP-overlap ved myositt opptil 60 %.</div>
+      </div>
+    </div>
+    <div class="entitet">
+      <div class="entitet-hd c-teal">RB-ILD — Respiratorisk bronkiolitt-ILD</div>
+      <div class="entitet-body">
+        <div class="navn">Nær eksklusivt hos røykere</div>
+        <div class="info-linje">Makrofager med brun pigment i respiratoriske bronkioler. Reversibel ved røykeslutt.</div>
+      </div>
+    </div>
+    <div class="entitet">
+      <div class="entitet-hd c-gul">AMP — Alveolær makrofagpneumoni</div>
+      <div class="entitet-body">
+        <div class="navn">Erstatter DIP. Oftest røykerelatert, kan ses ved andre eksponeringer</div>
+        <div class="info-linje">Diffus makrofagfylling av alveolene. Mattglass, uniform fordeling. Prognose bedre enn antatt.</div>
+      </div>
+    </div>
+    <div class="entitet">
+      <div class="entitet-hd c-rød">Sjeldne alveolærfyllingslidelser</div>
+      <div class="entitet-body">
+        <div class="navn">PAP, lipoidpneumoni, eosinofil pneumoni m.fl.</div>
+        <div class="info-linje">Egne diagnosekriterier. Dekkes ikke i denne klassifikasjonen i detalj.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONFIDENS -->
+<section id="konfidens">
+  <h2 class="seksjon">Diagnostisk konfidensgradering <span class="badge-ny">FORMALISERT</span></h2>
+
+  <p>Konfidensnivåer innføres formelt for alle IP-entiteter. Skal brukes i MDD og dokumenteres i epikrise. Gir grunnlag for å begrunne behandling under diagnostisk usikkerhet.</p>
+
+  <div class="konfidens-grid">
+    <div class="kk konfident">
+      <div class="prosent">≥ 90 %</div>
+      <h4>Konfident diagnose</h4>
+      <p>Typiske funn på HRCT + histologi + klinisk kontekst. Behandle som sikker diagnose.</p>
+    </div>
+    <div class="kk provisorisk">
+      <div class="prosent">51–89 %</div>
+      <h4>Provisorisk diagnose</h4>
+      <p>Sannsynlig, men mangler ett eller flere elementer. Behandle som sannsynlig, vurder ytterligere utredning.</p>
+    </div>
+    <div class="kk uklass">
+      <div class="prosent">≤ 50 %</div>
+      <h4>Uklassifiserbar</h4>
+      <p>9,5 % av ILD-pasienter etter komplett MDD. Atferdsbasert behandling (PPF-kriterier).</p>
+    </div>
+  </div>
+
+  <div class="obs">
+    <strong>Merk:</strong> Konfidenssystemet er ikke nytt i praksis — ERS/EULAR PPF 2022 og ATS/ERS/JRS/ALAT HP 2020 brukte det allerede. 2025-klassifikasjonen formaliserer det som felles standard på tvers av alle IP-entiteter.
+  </div>
+</section>
+
+<!-- ATFERD -->
+<section id="atferd">
+  <h2 class="seksjon">Sykdomsatferd — ny dimensjon i klassifikasjonen</h2>
+
+  <p>Atferd (behavior) er nå en eksplisitt del av klassifikasjonsrammeverket. Alle IP beskrives både som mønster og atferd, fordi behandling i stor grad bestemmes av atferd, ikke mønster alene.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Atferd</th><th>Beskrivelse</th><th>Typiske entiteter</th><th>Behandlingsimplikasjon</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="lm">Progressiv fibrosering</td>
+          <td>Tilsvarer PPF-rammeverket (ERS/EULAR 2022) — FVC-fall, symptomforverring, ny/utvidet fibrose</td>
+          <td>IPF, fibrotisk HP, fibrotisk NSIP, uklassifiserbar ILD</td>
+          <td>Antifibrotika (nintedanib, pirfenidon), lungetransplantasjonsvurdering</td>
+        </tr>
+        <tr>
+          <td class="lm">Stabil</td>
+          <td>Ingen progresjon over tid, stabil lungefunksjon</td>
+          <td>Ikke-fibrotisk HP, stabil NSIP</td>
+          <td>Eksponeriungsreduksjon, lavdose GK, observasjon</td>
+        </tr>
+        <tr>
+          <td class="lm">Reversibel</td>
+          <td>Bedring med behandling (antigen-eliminasjon, GK)</td>
+          <td>COP, akutt HP, AMP/DIP</td>
+          <td>Kausal behandling og GK. God prognose.</td>
+        </tr>
+        <tr>
+          <td class="lm">Akselerert forverring</td>
+          <td>Akutt klinisk forverring over dager–uker</td>
+          <td>IPF (oftest), fibrotisk HP, sjelden NSIP</td>
+          <td>Høydose GK, intensivbehandling. Høy mortalitet (&gt;50 %).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info">
+    Kombinerte mønstre er vanlige og anerkjennes eksplisitt: <strong>PPFE + UIP</strong> ses hos opptil 50 % av IPF-pasienter, og <strong>NSIP + OP-overlap</strong> hos opptil 60 % ved myositt-assosiert ILD. Radiologen og patologen bør rapportere dominerende og sekundære mønstre.
+  </div>
+</section>
+
+<!-- BIOMARKØRER -->
+<section id="biomarkorer">
+  <h2 class="seksjon">Biomarkører og molekylær diagnostikk</h2>
+
+  <p>Molekylære markører er for første gang integrert i det offisielle klassifikasjonsrammeverket, men er ennå ikke del av standard diagnosealgoritme i klinisk praksis.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Markør</th><th>Funn</th><th>Klinisk relevans</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="lm">MUC5B-SNP<br><small>(rs35705950)</small></td>
+          <td>6× økt risiko (ett allel), 20× (to alleler)</td>
+          <td>Spesifikt for UIP/IPF og HP — ikke NSIP. Mulig fremtidig screeningverktøy.</td>
+        </tr>
+        <tr>
+          <td class="lm">Telomerlengde</td>
+          <td>&lt;10. persentil = kortere tid til transplantasjon, dårligere immunosuppresjon-respons</td>
+          <td>Viktig for behandlingsvalg: immunosuppresjon frarådes ved korte telomerer. Vurder tidlig transplantasjonsreferanse.</td>
+        </tr>
+        <tr>
+          <td class="lm">Envisia-klassifikator</td>
+          <td>88 % spesifisitet, 70 % sensitivitet for UIP på transbronkial kryobiopsi</td>
+          <td>Validert tillegg til HRCT og histologi — kan erstatte kirurgisk biopsi i utvalgte tilfeller.</td>
+        </tr>
+        <tr>
+          <td class="lm">KL-6, MMP-7, SP-D</td>
+          <td>Forhøyet ved aktiv ILD, korrelerer med alvorlighetsgrad</td>
+          <td>Ikke i diagnosealgoritmen ennå. Potensial for monitorering og prognose.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- KLINISK RELEVANS -->
+<section id="klinisk">
+  <h2 class="seksjon">Klinisk relevans for norsk praksis</h2>
+
+  <h3 class="del">Hva endres umiddelbart</h3>
+  <ul style="padding-left:1.4em; margin-bottom:0.75rem;">
+    <li style="margin-bottom:0.4rem;"><strong>BIP erstatter «HP-mønster»</strong> i radiolog- og patologsvar. MDD konkluderer med HP-diagnosen, ikke bildet alene.</li>
+    <li style="margin-bottom:0.4rem;"><strong>Konfidensnivåer</strong> (konfident/provisorisk/uklassifiserbar) bør brukes aktivt og dokumenteres i MDD-referater og epikriser.</li>
+    <li style="margin-bottom:0.4rem;"><strong>Atferdsklassifikasjon</strong> som tillegg til mønsterdiagnose — spesielt nyttig ved uklassifiserbar ILD: PPF-kriterier avgjør behandling.</li>
+  </ul>
+
+  <h3 class="del">Hva tar tid</h3>
+  <ul style="padding-left:1.4em; margin-bottom:0.75rem;">
+    <li style="margin-bottom:0.4rem;"><strong>AMP</strong> for DIP vil ta tid å innarbeide. DIP er allerede sjelden, og mange klinikere vil fortsette å bruke DIP.</li>
+    <li style="margin-bottom:0.4rem;"><strong>Idiopatisk DAD</strong> for AIP: begrepet AIP er innarbeidet i intensivmedisin og akuttlungeavdelinger.</li>
+    <li style="margin-bottom:0.4rem;"><strong>Molekylære markører</strong>: MUC5B-testing og telomerlengde er ikke rutine i Norge, men er på vei.</li>
+  </ul>
+
+  <div class="klinisk">
+    <strong>For MDD-deltakere (lungelege, radiolog, patolog):</strong><br>
+    1. Bruk BIP-terminologi fremover i radiolog- og patologsvar<br>
+    2. Konkluder med HP <em>som diagnose</em> i MDD — ikke basert på mønster alene<br>
+    3. Angi konfidensnivå eksplisitt i MDD-referatet<br>
+    4. Vurder telomerlengde ved IPF og fibrotisk HP der immunosuppresjon er aktuelt
+  </div>
+
+  <h3 class="del">Uklassifiserbar ILD — 9,5 % er et realistisk tall</h3>
+  <p>Klassifikasjonen anerkjenner at nær 10 % av pasienter etter komplett MDD forblir uklassifiserbare. Dette er ikke et diagnostisk nederlag — det er en gyldig diagnose. Atferdsbasert behandling (PPF-kriterier) gjelder da.</p>
+</section>
+
+<!-- KILDE -->
+<section id="kilde">
+  <div class="kilde-seksjon">
+    <h3>Kilde</h3>
+    <ul class="kilde-liste">
+      <li>
+        <strong>Ryerson CJ, Walsh SLF, Kolb M et al.</strong> An international multidisciplinary consensus statement: the classification of interstitial pneumonias revisited.<br>
+        <em>Eur Respir J</em> 2025;66(6):2500158.
+        <a href="https://doi.org/10.1183/13993003.00158-2025" target="_blank" rel="noopener">DOI: 10.1183/13993003.00158-2025</a>
+      </li>
+      <li>Relaterte guidelines: <a href="https://doi.org/10.1164/rccm.202005-2032ST" target="_blank">ATS/ERS/JRS/ALAT HP 2020</a> · <a href="https://doi.org/10.1183/13993003.01770-2022" target="_blank">ERS/EULAR PPF 2022</a> · ATS/ERS/JRS/ALAT IPF 2022</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Utarbeidet ved Lungemedisinsk avdeling, St. Olavs hospital, Trondheim &nbsp;|&nbsp; Desember 2026<br>
+  Basert på: <a href="https://doi.org/10.1183/13993003.00158-2025" target="_blank">Ryerson et al., Eur Respir J 2025</a>
+</footer>
+
+</body>
+</html>
