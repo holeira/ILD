@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sarkoidose — ILD-referanse</title>
+<title>Sarkoidose — Oversikt</title>
 <style>
   :root {
     --bg: #0f1117;
@@ -28,7 +28,6 @@
     line-height: 1.65;
   }
 
-  /* NAV */
   nav {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -38,396 +37,82 @@
     gap: 1rem;
     flex-wrap: wrap;
   }
-  nav .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  nav .breadcrumb a {
-    color: var(--accent);
-    text-decoration: none;
-  }
+  nav .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+  nav .breadcrumb a { color: var(--accent); text-decoration: none; }
   nav .breadcrumb a:hover { text-decoration: underline; }
   nav .breadcrumb span { color: var(--border); }
+  .sidenav { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-left: auto; }
+  .sidenav a {
+    color: var(--muted); text-decoration: none; font-size: 0.82rem;
+    padding: 0.25rem 0.65rem; border-radius: 20px; border: 1px solid var(--border);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .sidenav a:hover, .sidenav a.active { color: var(--accent); border-color: var(--accent); }
 
-  /* HEADER */
   header {
     background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
     border-bottom: 1px solid var(--border);
-    padding: 2.5rem 2rem 2rem;
+    padding: 3rem 2rem 2.5rem;
     max-width: 1100px;
     margin: 0 auto;
-  }
-  header h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 0.4rem;
-  }
-  header .sub {
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-  header .badges {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-top: 1rem;
-  }
-  .badge {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 0.2rem 0.75rem;
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-  .badge.accent { border-color: var(--accent); color: var(--accent); }
-  .badge.warn { border-color: var(--warn); color: var(--warn); }
-
-  /* LAYOUT */
-  main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 2rem;
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 2rem;
-    align-items: start;
-  }
-  @media (max-width: 800px) {
-    main { grid-template-columns: 1fr; }
-  }
-
-  /* SECTIONS */
-  section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  section:last-child { margin-bottom: 0; }
-  section h2 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  section h3 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text);
-    margin: 1rem 0 0.4rem;
-  }
-  section h3:first-child { margin-top: 0; }
-  section p {
-    color: var(--muted);
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
-  }
-  section p:last-child { margin-bottom: 0; }
-
-  /* LISTS */
-  ul.klinisk {
-    list-style: none;
-    padding: 0;
-  }
-  ul.klinisk li {
-    padding: 0.3rem 0;
-    color: var(--muted);
-    font-size: 0.9rem;
-    border-bottom: 1px solid var(--surface2);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-  ul.klinisk li:last-child { border-bottom: none; }
-  ul.klinisk li .freq {
-    font-size: 0.78rem;
-    color: var(--accent);
-    white-space: nowrap;
-    background: var(--surface2);
-    border-radius: 10px;
-    padding: 0.1rem 0.5rem;
-    flex-shrink: 0;
-  }
-
-  /* BEHANDLINGSKORT */
-  .beh-organ {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1rem;
-    margin-bottom: 0.75rem;
-  }
-  .beh-organ:last-child { margin-bottom: 0; }
-  .beh-organ h4 {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .beh-organ .steg {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-  .beh-steg {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  .beh-steg .num {
-    background: var(--accent2);
-    color: white;
-    border-radius: 50%;
-    width: 18px;
-    height: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.7rem;
-    font-weight: 700;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  /* STADIUM-TABELL */
-  .stadium-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-  }
-  @media (max-width: 600px) {
-    .stadium-grid { grid-template-columns: 1fr 1fr; }
-  }
-  .stadium-kort {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.6rem;
     text-align: center;
   }
-  .stadium-kort .nr {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .stadium-kort .label {
-    font-size: 0.72rem;
-    color: var(--muted);
-    margin-top: 0.2rem;
-    line-height: 1.3;
-  }
-  .stadium-kort .prog {
-    font-size: 0.72rem;
-    color: var(--success);
-    margin-top: 0.3rem;
-    font-weight: 600;
-  }
+  header h1 { font-size: 2.4rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+  header .sub { color: var(--muted); font-size: 1rem; max-width: 600px; margin: 0 auto; }
+  header .badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.2rem; justify-content: center; }
+  .badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 0.2rem 0.75rem; font-size: 0.78rem; color: var(--muted); }
+  .badge.accent { border-color: var(--accent); color: var(--accent); }
+  .badge.warn { border-color: var(--warn); color: var(--warn); }
+  .badge.success { border-color: var(--success); color: var(--success); }
 
-  /* ALERT / TIPS */
-  .alert {
-    border-radius: 6px;
-    padding: 0.75rem 1rem;
-    font-size: 0.85rem;
-    margin-bottom: 0.75rem;
-    border-left: 3px solid;
+  main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem; }
+
+  /* Navigasjonskort */
+  .nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+  @media (max-width: 700px) { .nav-grid { grid-template-columns: 1fr; } }
+
+  .nav-kort {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem 1.5rem 1.5rem;
+    text-decoration: none;
+    color: var(--text);
     display: flex;
+    flex-direction: column;
     gap: 0.5rem;
+    transition: border-color 0.2s, transform 0.15s;
   }
-  .alert:last-child { margin-bottom: 0; }
-  .alert.warn {
-    background: rgba(201,168,76,0.1);
-    border-color: var(--warn);
-    color: var(--warn);
-  }
-  .alert.info {
-    background: rgba(108,142,191,0.1);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .alert.danger {
-    background: rgba(191,108,108,0.1);
-    border-color: var(--danger);
-    color: var(--danger);
-  }
-  .alert.success {
-    background: rgba(90,170,122,0.1);
-    border-color: var(--success);
-    color: var(--success);
-  }
+  .nav-kort:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .nav-kort .ikon { font-size: 2rem; margin-bottom: 0.4rem; }
+  .nav-kort h2 { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+  .nav-kort .undertittel { font-size: 0.82rem; color: var(--muted); }
+  .nav-kort ul { list-style: none; padding: 0; margin-top: 0.5rem; }
+  .nav-kort ul li { font-size: 0.82rem; color: var(--muted); padding: 0.2rem 0; border-bottom: 1px solid var(--surface2); display: flex; align-items: center; gap: 0.4rem; }
+  .nav-kort ul li:last-child { border-bottom: none; }
+  .nav-kort ul li::before { content: "→"; color: var(--accent); font-size: 0.75rem; }
+  .nav-kort .pil { margin-top: auto; padding-top: 1rem; color: var(--accent); font-size: 0.85rem; font-weight: 600; }
 
-  /* TABELL */
-  table.ref-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-  }
-  table.ref-table th {
-    text-align: left;
-    padding: 0.4rem 0.75rem;
-    background: var(--surface2);
-    color: var(--muted);
-    font-weight: 600;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-bottom: 1px solid var(--border);
-  }
-  table.ref-table td {
-    padding: 0.5rem 0.75rem;
-    color: var(--muted);
-    border-bottom: 1px solid var(--surface2);
-    vertical-align: top;
-  }
+  /* Hurtigoversikt */
+  .hurtig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+  @media (max-width: 700px) { .hurtig-grid { grid-template-columns: 1fr; } }
+
+  section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; }
+  section h2 { font-size: 1.05rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+  section h3 { font-size: 0.9rem; font-weight: 600; color: var(--text); margin: 0.75rem 0 0.3rem; }
+  section p { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.4rem; }
+
+  .alert { border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.85rem; margin-bottom: 0.6rem; border-left: 3px solid; display: flex; gap: 0.5rem; }
+  .alert:last-child { margin-bottom: 0; }
+  .alert.warn { background: rgba(201,168,76,0.1); border-color: var(--warn); color: var(--warn); }
+  .alert.info { background: rgba(108,142,191,0.1); border-color: var(--accent); color: var(--accent); }
+  .alert.success { background: rgba(90,170,122,0.1); border-color: var(--success); color: var(--success); }
+
+  table.ref-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  table.ref-table th { text-align: left; padding: 0.35rem 0.65rem; background: var(--surface2); color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border); }
+  table.ref-table td { padding: 0.45rem 0.65rem; color: var(--muted); border-bottom: 1px solid var(--surface2); vertical-align: top; }
   table.ref-table tr:last-child td { border-bottom: none; }
   table.ref-table td:first-child { color: var(--text); font-weight: 500; }
-  table.ref-table tr:hover td { background: rgba(255,255,255,0.02); }
-
-  /* SIDEBAR */
-  .sidebar section {
-    margin-bottom: 1rem;
-  }
-
-  /* KILDELISTE */
-  .kilde-liste {
-    list-style: none;
-    padding: 0;
-  }
-  .kilde-liste li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--surface2);
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
-  .kilde-liste li:last-child { border-bottom: none; }
-  .kilde-liste a {
-    color: var(--accent);
-    text-decoration: none;
-    font-size: 0.8rem;
-    display: inline-block;
-    margin-top: 0.1rem;
-  }
-  .kilde-liste a:hover { text-decoration: underline; }
-  .kilde-liste .kilde-tag {
-    display: inline-block;
-    background: var(--surface2);
-    border-radius: 10px;
-    padding: 0.1rem 0.4rem;
-    font-size: 0.72rem;
-    color: var(--accent);
-    margin-bottom: 0.2rem;
-  }
-
-  /* OPPDATERT */
-  .meta-linje {
-    color: var(--muted);
-    font-size: 0.78rem;
-    text-align: right;
-    margin-top: 0.5rem;
-  }
-
-  /* ORG-GRID */
-  .org-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-  }
-  @media (max-width: 500px) { .org-grid { grid-template-columns: 1fr; } }
-  .org-kort {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.6rem 0.75rem;
-  }
-  .org-kort .navn {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .org-kort .freq {
-    font-size: 0.78rem;
-    color: var(--accent);
-  }
-  .org-kort .info {
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-top: 0.1rem;
-  }
-
-  /* STICKY NAV */
-  .toc {
-    position: sticky;
-    top: 1rem;
-  }
-  .toc ul {
-    list-style: none;
-    padding: 0;
-  }
-  .toc li {
-    border-bottom: 1px solid var(--surface2);
-  }
-  .toc li:last-child { border-bottom: none; }
-  .toc a {
-    display: block;
-    padding: 0.4rem 0;
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    transition: color 0.15s;
-  }
-  .toc a:hover { color: var(--accent); }
-
-  .pill-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 0.4rem;
-  }
-  .pill {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 0.2rem 0.65rem;
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-  .pill.roed { border-color: var(--danger); color: var(--danger); }
-  .pill.gul { border-color: var(--warn); color: var(--warn); }
-  .pill.gronn { border-color: var(--success); color: var(--success); }
-  .pill.blaa { border-color: var(--accent); color: var(--accent); }
-
-  /* DISKREPANS og KILDEHENVISNINGER */
-  em.diskrepans {
-    color: var(--warn);
-    font-style: normal;
-    font-weight: 600;
-    font-size: 0.88em;
-    cursor: help;
-  }
-  .ref {
-    color: var(--muted);
-    font-size: 0.82em;
-    font-style: normal;
-  }
-
-  .sep { margin: 0.6rem 0; border: none; border-top: 1px solid var(--surface2); }
 </style>
 </head>
 <body>
@@ -438,586 +123,110 @@
     <span>›</span>
     <span>Sarkoidose</span>
   </div>
+  <div class="sidenav">
+    <a href="./" class="active">Oversikt</a>
+    <a href="bakgrunn.html">Bakgrunn</a>
+    <a href="diagnostikk.html">Diagnostikk</a>
+    <a href="behandling.html">Behandling</a>
+  </div>
 </nav>
 
 <header>
   <h1>Sarkoidose</h1>
-  <p class="sub">Klinisk referanse · Diagnostikk og behandling · St. Olavs hospital</p>
+  <p class="sub">Klinisk oversikt og nasjonale faglige anbefalinger — basert på ATS 2020, ERS 2021 og Svensk vårdprogram 2026</p>
   <div class="badges">
-    <span class="badge accent">NFL Kvalitetsutvalg 2024</span>
-    <span class="badge accent">ERS 2021</span>
     <span class="badge accent">ATS 2020</span>
-    <span class="badge">Svensk vårdprogram 2026</span>
+    <span class="badge accent">ERS 2021</span>
+    <span class="badge accent">Svensk 2026</span>
     <span class="badge warn">Eksklusjonsdiagnose</span>
+    <span class="badge success">Oppdatert 2026</span>
   </div>
 </header>
 
 <main>
-  <div class="innhold">
 
-    <!-- EPIDEMIOLOGI -->
-    <section id="epidemi">
-      <h2>📊 Epidemiologi og naturforløp</h2>
-      <div class="org-grid">
-        <div class="org-kort">
-          <div class="navn">Insidens (Norge)</div>
-          <div class="freq">15–20 / 100 000 / år</div>
-          <div class="info">Høyere i Skandinavia enn Europa ellers</div>
-        </div>
-        <div class="org-kort">
-          <div class="navn">Alder ved debut</div>
-          <div class="freq">20–60 år, bimodal topp</div>
-          <div class="info">Topp 25–35 år og 45–55 år</div>
-        </div>
-        <div class="org-kort">
-          <div class="navn">Kjønn</div>
-          <div class="freq">Kvinner noe hyppigere</div>
-          <div class="info">Særlig eldre kvinner</div>
-        </div>
-        <div class="org-kort">
-          <div class="navn">Remisjon innen 5 år</div>
-          <div class="freq">~38%</div>
-          <div class="info">Høyere ved Löfgrens syndrom (&gt;80%)</div>
-        </div>
-      </div>
-      <hr class="sep">
-      <h3>Prognose etter presentasjonsmåte</h3>
-      <div class="stadium-grid">
-        <div class="stadium-kort">
-          <div class="nr">I</div>
-          <div class="label">Bilateral hilær lymfadenopati</div>
-          <div class="prog">60–90% remisjon</div>
-        </div>
-        <div class="stadium-kort">
-          <div class="nr">II</div>
-          <div class="label">Hilær LA + parenkym</div>
-          <div class="prog">40–70% remisjon</div>
-        </div>
-        <div class="stadium-kort">
-          <div class="nr">III</div>
-          <div class="label">Kun parenkym</div>
-          <div class="prog">10–20% remisjon</div>
-        </div>
-        <div class="stadium-kort">
-          <div class="nr">IV</div>
-          <div class="label">Fibrose</div>
-          <div class="prog">Sjelden remisjon</div>
-        </div>
-        <div class="stadium-kort">
-          <div class="nr">0</div>
-          <div class="label">Normal CT/rtg</div>
-          <div class="prog">Oftest benignt forløp</div>
-        </div>
-      </div>
+  <!-- NAVIGASJONSKORT -->
+  <div class="nav-grid">
+    <a class="nav-kort" href="bakgrunn.html">
+      <div class="ikon">🫁</div>
+      <h2>Bakgrunn og symptomer</h2>
+      <p class="undertittel">Epidemiologi · Organaffeksjon · Klinisk presentasjon</p>
+      <ul>
+        <li>Forekomst og stadium</li>
+        <li>Organaffeksjon (tabell)</li>
+        <li>Löfgren, Heerfordt, lupus pernio</li>
+        <li>Symptomtabell</li>
+      </ul>
+      <div class="pil">Les om bakgrunn →</div>
+    </a>
+
+    <a class="nav-kort" href="diagnostikk.html">
+      <div class="ikon">🔬</div>
+      <h2>Diagnostikk</h2>
+      <p class="undertittel">Første utredning · Bronkoskopi · Biopsialgoritme</p>
+      <ul>
+        <li>Blodprøver, EKG, bildediagnostikk</li>
+        <li>BAL, EBB, TBLB, TBLC, EBUS-TBNA</li>
+        <li>EBUS-TBMC — ny evidens 2026</li>
+        <li>Kardial sarkoidose og SAPH</li>
+      </ul>
+      <div class="pil">Les om diagnostikk →</div>
+    </a>
+
+    <a class="nav-kort" href="behandling.html">
+      <div class="ikon">💊</div>
+      <h2>Behandling</h2>
+      <p class="undertittel">GK · Steroidsparende · Biologisk · Oppfølging</p>
+      <ul>
+        <li>Behandling per organ</li>
+        <li>Doseoversikt (MTX, azatioprin, infliksimab)</li>
+        <li>SAF og SFN</li>
+        <li>Oppfølgingstabell</li>
+      </ul>
+      <div class="pil">Les om behandling →</div>
+    </a>
+  </div>
+
+  <!-- HURTIGOVERSIKT -->
+  <div class="hurtig-grid">
+
+    <section>
+      <h2>⚡ Kliniske nøkkelpunkter</h2>
       <div class="alert warn">
         <span>⚠</span>
-        <div>10–20% utvikler fibrose og kronisk sykdom. Mortalitet lav, men alvorlig kardial og nevrologisk sarkoidose gir økt risiko.</div>
-      </div>
-    </section>
-
-    <!-- KLINISKE MANIFESTASJONER -->
-    <section id="klinisk">
-      <h2>🫁 Organaffeksjon</h2>
-      <h3>Hyppigste organmanifestasjoner</h3>
-      <ul class="klinisk">
-        <li><span>Lungene (granulomer, lymfadenopati, fibrose)</span><span class="freq">90%</span></li>
-        <li><span>Hud</span><span class="freq">25%</span></li>
-        <li><span>Øyne (uveit, konjunktivitt)</span><span class="freq">25%</span></li>
-        <li><span>Lever / milt</span><span class="freq">20%</span></li>
-        <li><span>Hjerte (arytmi, kardiomyopati)</span><span class="freq">5–25%</span></li>
-        <li><span>Perifert nervesystem (SFN)</span><span class="freq">40–60%</span></li>
-        <li><span>Sentralnervesystemet (nevrosarkoidose)</span><span class="freq">5–10%</span></li>
-        <li><span>Ben og ledd</span><span class="freq">10–15%</span></li>
-        <li><span>Nyre (hyperkalsiuri, nefrokalsinose)</span><span class="freq">5–10%</span></li>
-        <li><span>Kaliummetabolisme (hyperkalcemi)</span><span class="freq">10–20%</span></li>
-      </ul>
-      <hr class="sep">
-      <h3>Patognomoniske presentasjoner (biopsi ikke nødvendig)</h3>
-      <div class="alert success">
-        <span>✓</span>
-        <div><strong>Löfgrens syndrom:</strong> Erythema nodosum + bilateral hilær lymfadenopati + artritt/periartritter (vanligvis ankel) ± feber. Spontan remisjon &gt;80%.</div>
+        <div><strong>Eksklusjonsdiagnose</strong> — ikke-kasøse granulomer + riktig klinikk + alternativ diagnose utelukket</div>
       </div>
       <div class="alert success">
         <span>✓</span>
-        <div><strong>Heerfordts syndrom:</strong> Uveoparotisfeber — uveit + parotissvulst + ± hjernenervelammelse (oftest n. VII) + feber.</div>
+        <div><strong>Klinisk diagnose uten biopsi</strong> ved Löfgrens syndrom, Heerfordts syndrom og lupus pernio</div>
       </div>
-      <div class="alert success">
-        <span>✓</span>
-        <div><strong>Lupus pernio:</strong> Karakteristisk kronisk hudinfiltrasjon i ansiktet (nese, kinn, ører, lepper) — alltid systemisk sykdom.</div>
-      </div>
-    </section>
-
-    <!-- DIAGNOSTIKK -->
-    <section id="diagnostikk">
-      <h2>🔬 Diagnostikk (ATS 2020)</h2>
-      <div class="alert warn">
-        <span>⚠</span>
-        <div><strong>Sarkoidose er en eksklusjonsdiagnose.</strong> Diagnosen er aldri absolutt sikker — krever konsistent klinikk, ikke-kasøse granulomer der indikert, og utelukket alternativ diagnose.</div>
-      </div>
-      <div class="alert" style="border-left:3px solid var(--warn); background: rgba(201,168,76,0.07); margin-top:0.75rem">
-        <span style="color:var(--warn)">📋</span>
-        <div><strong style="color:var(--warn)">Sammenlikning med Svensk vårdprogram 2026</strong> — Siden er sammenliknet med <em>Nationellt vårdprogram för sarkoidos</em> (Svenska sällskapet för lung- och allergisjukdomar, september 2026). Tre diskrepanser er identifisert og merket <em class="diskrepans">⚠ Diskrepans</em> i teksten:
-          <ul style="margin:0.4rem 0 0 1.2rem; line-height:1.8; font-size:0.92em">
-            <li><strong>HRCT:</strong> Siden anbefaler HRCT rutinemessig; det svenske programmet formulerer det som «mer sensitiv» uten å gjøre det obligatorisk ved ukomplisert forløp.</li>
-            <li><strong>EBUS-TBNA yield:</strong> Svenske oppgir &gt;90 % (erfarne sentre/ROSE); poolede RCT-data gir ~72 %. Begge er korrekte i kontekst.</li>
-            <li><strong>EBUS-TBMC:</strong> Svenske programmet nevner ikke teknikken — sannsynligvis pga. sen inklusjonsdato (sept. 2026) og manglende spredning i Sverige. Siden anbefaler TBMC som primærvalg der kompetansen finnes, basert på DETECTION-SAR I (RCT 2026).</li>
-          </ul>
-          <div style="margin-top:0.3rem; font-size:0.85em; color:var(--muted)">TBLB-yield (40–60 % vs. svenske «opptil 90 %») og EBB-yield (40–70 % vs. 41–57 %) er i samsvar — tallene gjelder ulike scenarioer og studiekvaliteter. Tolking av BAL CD4/CD8-ratio er sammenfallende.</div>
-        </div>
-      </div>
-
-      <hr class="sep">
-      <h3>Symptomer</h3>
-      <p>Sarkoidose debuterer svært variabelt — fra tilfeldig funn på rtg/CT til alvorlig multiorgan-sykdom. Opp mot 50% er asymptomatiske ved diagnosetidspunktet.</p>
-
-      <table class="ref-table">
-        <thead><tr><th>Symptom</th><th>Frekvens</th><th>Kommentar</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Tørrhoste</strong></td><td>Svært vanlig</td><td>Irritativt, ofte eneste luftveissymptom i tidlig fase</td></tr>
-          <tr><td><strong>Dyspné</strong></td><td>Vanlig</td><td>Korrelerer dårlig med radiologisk stadium; ved fibrose er den progredierende</td></tr>
-          <tr><td><strong>Fatigue</strong></td><td>50–70 %</td><td>Oftest ikke korrelert med organaffeksjon; hyppigste plagekilde hos pasienter i remisjon</td></tr>
-          <tr><td><strong>Thorakale smerter</strong></td><td>Variabelt</td><td>Oftest pleuritt-aktig; pleuritt er uvanlig, men forekommer</td></tr>
-          <tr><td><strong>Feber, nattesvette, vekttap</strong></td><td>Akutt debut</td><td>Særlig Löfgrens syndrom og aktiv systemisk sykdom</td></tr>
-          <tr><td><strong>Hudutslett</strong></td><td>25 %</td><td>Erythema nodosum (Löfgren), papuler, lupus pernio</td></tr>
-          <tr><td><strong>Synsforstyrrelser</strong></td><td>25 %</td><td>Uveit — kan debutere uten symptomer; screening anbefales</td></tr>
-          <tr><td><strong>Palpitasjoner, synkope</strong></td><td>Kardial</td><td>AV-blokk, VT — kan debutere med hjertestans</td></tr>
-          <tr><td><strong>Leddplager</strong></td><td>10–15 %</td><td>Artritt, særlig ankler; del av Löfgrens syndrom</td></tr>
-          <tr><td><strong>Brennende/stikkende smerter</strong></td><td>40–60 %</td><td>Liten fibernevropati (SFN) — ofte sent diagnostisert</td></tr>
-        </tbody>
-      </table>
-
-      <hr class="sep">
-      <h3>Første utredning</h3>
-
-      <h4>Blodprøver</h4>
-      <table class="ref-table">
-        <thead><tr><th>Undersøkelse</th><th>Anbefaling</th><th>Tolkning</th></tr></thead>
-        <tbody>
-          <tr><td>Serum kalsium + ionisert Ca²⁺</td><td><strong style="color:var(--success)">Sterk FOR</strong></td><td>Hyperkalcemi hos 10–20 %. Økt 1,25-(OH)₂D₃ fra granulomer. Viktig for nyrerisiko og behandlingsindikasjon</td></tr>
-          <tr><td>Kreatinin + eGFR</td><td>Anbefalt</td><td>Nefrokalsinose og tubulointerstitiell nefritt forekommer</td></tr>
-          <tr><td>Leverenzymer (ALAT, ASAT, ALP, bilirubin)</td><td>Anbefalt</td><td>Leveraffeksjon hos 20 %; forhøyet ALP vanligst</td></tr>
-          <tr><td>LDH</td><td>Anbefalt</td><td>Uspesifik markør for sykdomsaktivitet; differensialdiagnose lymfom</td></tr>
-          <tr><td>ACE</td><td>Støtte</td><td>Forhøyet hos ~60 %; lav sensitivitet og spesifisitet. Ikke diagnostisk alene. Kan brukes som aktivitetsmarkør over tid</td></tr>
-          <tr><td>CRP, SR</td><td>Anbefalt</td><td>Oftest lett forhøyet; markert stigning ved Löfgrens syndrom</td></tr>
-          <tr><td>Blodstatus med diff</td><td>Anbefalt</td><td>Lymfopeni forekommer; viktig differensialdiagnose mot lymfom</td></tr>
-          <tr><td>TTE / Holter uten symptomer</td><td><strong style="color:var(--danger)">Betinget MOT</strong></td><td>Lav pretest-sannsynlighet ved asymptomatisk pasient uten EKG-funn</td></tr>
-        </tbody>
-      </table>
-
-      <h4 style="margin-top:1rem">EKG</h4>
       <div class="alert info">
-        <span>⚡</span>
-        <div><strong>EKG ved alle pasienter</strong> (betinget anbefaling, ATS 2020). Screening for kardial sarkoidose — AV-blokk kan debutere tidlig, ofte asymptomatisk. Positiv EKG → se kardial utredning.</div>
+        <span>🔬</span>
+        <div><strong>EBUS-TBMC</strong> — yield 92–96 %, overgår TBNA. Primærvalg der histologisk vevsarkitektur trengs (DETECTION-SAR I, 2026)</div>
       </div>
+      <div class="alert info">
+        <span>😴</span>
+        <div><strong>Behandle kun</strong> ved truende organskade, symptomgivende hyperkalsemi, eller vesentlig redusert funksjon — ikke asymptomatiske funn</div>
+      </div>
+    </section>
 
-      <h4 style="margin-top:1rem">Bildediagnostikk</h4>
-      <p><strong>Røntgen thorax</strong> er ofte første funn, men HRCT thorax gir vesentlig mer informasjon og bør utføres ved alle med mistenkt sarkoidose <span class="ref">[ATS 2020]</span>. <em class="diskrepans" title="Diskrepans mot Svensk 2026">⚠ Diskrepans:</em> Det svenske vårdprogrammet (2026) angir at HRCT «er mer sensitiv for subtile parenkymforandringer», men presiserer ikke at den er obligatorisk ved ukompliserte forløp. ATS 2020 og norsk praksis anbefaler HRCT rutinemessig ved all mistanke om sarkoidose <span class="ref">[Svensk 2026, kap. 9]</span>.</p>
-
+    <section>
+      <h2>📊 Stadier og prognose</h2>
       <table class="ref-table">
-        <thead><tr><th>Stadium</th><th>CT-funn</th><th>Prognose</th></tr></thead>
+        <thead><tr><th>Stadium</th><th>CT-funn</th><th>Remisjon</th></tr></thead>
         <tbody>
-          <tr><td><strong>0</strong></td><td>Normalt rtg/CT</td><td>Oftest benignt — diagnosen stilles på ekstrapulmonal affeksjon</td></tr>
-          <tr><td><strong>I</strong></td><td>Bilateral hilær lymfadenopati (BHL) isolert</td><td>60–90 % remisjon spontant</td></tr>
-          <tr><td><strong>II</strong></td><td>BHL + parenkyminfiltrat (nodulære/peribronchovaskulære)</td><td>40–70 % remisjon</td></tr>
-          <tr><td><strong>III</strong></td><td>Parenkyminfiltrat uten BHL</td><td>10–20 % remisjon</td></tr>
-          <tr><td><strong>IV</strong></td><td>Pulmonal fibrose (traksjonsbronkiektasier, honeycombing)</td><td>Sjelden remisjon</td></tr>
+          <tr><td>0</td><td>Normalt</td><td>—</td></tr>
+          <tr><td>I</td><td>BHL isolert</td><td>60–90 %</td></tr>
+          <tr><td>II</td><td>BHL + parenkim</td><td>40–70 %</td></tr>
+          <tr><td>III</td><td>Parenkim uten BHL</td><td>10–20 %</td></tr>
+          <tr><td>IV</td><td>Fibrose</td><td>Sjelden</td></tr>
         </tbody>
       </table>
-
-      <div class="alert info" style="margin-top:0.75rem">
-        <span>🖥</span>
-        <div><strong>Typiske CT-funn:</strong> Perilymfatisk distribusjon — noduli langs bronchovaskulære bundter, interlobulærsepta og pleura. Bilateral symmetrisk hiluslymfadenopati. «Galaxy sign» (konfluerende granulomer). Fraværet av honeycombing skiller fra UIP-mønster (IPF).</div>
-      </div>
-
-      <div class="alert info" style="margin-top:0.5rem">
-        <span>🔍</span>
-        <div><strong>FDG-PET/CT</strong> — vurder ved uklart biopsisted, extrathorakal affeksjon, eller differensialdiagnostikk mot lymfom. Øker biopsiyield ved å identifisere mest aktive stasjon.</div>
-      </div>
-
-      <h4 style="margin-top:1rem">Øyelege og lungesykdom­spesialist</h4>
-      <div class="alert info">
-        <span>👁</span>
-        <div><strong>Øyelegehenvisning anbefales ved diagnose</strong> (betinget anbefaling). Uveit er asymptomatisk hos opptil 1/3 — ubehandlet kan den gi varig synskade.</div>
-      </div>
-
-      <hr class="sep">
-      <h3>Videre utredning — bronkoskopi og vevsprøver</h3>
-
-      <div class="alert success">
-        <span>✓</span>
-        <div><strong>Biopsi er ikke alltid nødvendig.</strong> Löfgrens syndrom, Heerfordts syndrom og lupus pernio er kliniske diagnoser. Stadium I med klassisk bilde og høy klinisk sannsynlighet: lav terskel for å akseptere EBUS-TBNA alene.</div>
-      </div>
-
-      <h4 style="margin-top:0.75rem">Bronchoalveolær lavage (BAL)</h4>
-      <p>BAL er ikke diagnostisk alene, men støtter sarkoidose-diagnosen og utelukker infeksjon og malignitet. Utføres rutinemessig ved bronkoskopi.</p>
-      <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li><strong>CD4/CD8-ratio &gt; 3,5</strong> — høy spesifisitet for sarkoidose (~94%), men lav sensitivitet (~53%). Negativt funn utelukker ikke diagnosen <span class="ref">[ATS 2020]</span>. Det svenske vårdprogrammet (2026, kap. 9) understreker at mange pasienter har normal eller lav kvotient, og at mastceller &gt;10 per synsfelt kan indikere progressiv sykdom <span class="ref">[Svensk 2026]</span>. Tolking er sammenfallende mellom kildene.</li>
-        <li>Lymfocytose (> 15–25 %) typisk — ved fibroserende stadium kan cellulitet normaliseres.</li>
-        <li>Mikrobiologi (mykobakter-dyrkning, PCR) — alltid ved sarkoidose for å utelukke TB.</li>
-        <li>Cytologi — utelukker maligne celler; gir ikke granulomer.</li>
-      </ul>
-
-      <h4>Endobronkial biopsi (EBB — slimhinnebiopsi)</h4>
-      <p>Biopsi av synlige slimhinnelesjoner i bronkiene (granulomer i mukosa). Enkel og trygg prosedyre.</p>
-      <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li>Yield ~40–70 % ved aktiv sarkoidose, lavere uten synlige lesjoner. Det svenske vårdprogrammet (kap. 9) oppgir 41–57 % — i samsvar med nedre del av intervallet <span class="ref">[Svensk 2026]</span>.</li>
-        <li>Kombineres alltid med andre biopsiteknikker — øker samlet yield.</li>
-        <li>Selv makroskopisk normal slimhinne kan gi granulomer ved sarkoidose (blinde biopsier fra carina og lappebronkier kan vurderes) <span class="ref">[Svensk 2026, kap. 9]</span>.</li>
-      </ul>
-
-      <h4>Transbronkial lungebiopsi (TBLB) — tangnål</h4>
-      <p>Biopsi av lungevev via bronkoskop med fleksibel tang. Målretter seg mot peribronchovaskulære og subpleurale granulomer.</p>
-      <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li>Yield ~40–60 % ved parenkymalt engasjement (stadium II–III). <em class="diskrepans" title="Diskrepans mot Svensk 2026">⚠ Diskrepans:</em> Det svenske vårdprogrammet (kap. 9) oppgir «opptil 90 % med parenkymforandringer, minst 4 biopsier» — dette er optimale forhold ved typisk røntgenstadiering II–III og erfarne operatører. Poolede data fra heterogene studier gir 40–60 %. Begge tall er korrekte i sin kontekst <span class="ref">[Svensk 2026, kap. 9]</span>.</li>
-        <li>Komplikasjoner: pneumothorax ~1–5 %, mild blødning vanlig. Det svenske vårdprogrammet anslår pneumothorax til «ca. 5–10 %» totalt for TBLB/TBLC-kombinasjonen <span class="ref">[Svensk 2026]</span>.</li>
-        <li>Fluoroskopi-veiledning anbefales. EBUS-veiledet TBLB gir noe bedre yield.</li>
-      </ul>
-
-      <h4>Transbronkial kryobiopsi (TBLC)</h4>
-      <p>Kryoprobe (1,9–2,4 mm) fryser og ekstraherer lungevev. Gir vesentlig større prøve med bevart arkitektur sammenlignet med tang-TBLB.</p>
-      <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li>Yield ~70–80 % ved parenkymalt engasjement — signifikant bedre enn tang-TBLB.</li>
-        <li>Høyere blødningsrisiko enn tang-TBLB; krever erfaren bronskopiør og tilgang til blokkingsballong.</li>
-        <li>Kan kombineres med EBUS-TBNA i samme sesjon.</li>
-        <li>Foretrekkes fremfor tang-TBLB der kompetansen foreligger og parenkymalt engasjement er klinisk mål.</li>
-      </ul>
-
-      <h4>EBUS-TBNA — transbronkial nåleaspirasjons (mediastinalt)</h4>
-      <p>Endobronkial ultralyd med aspirasjonsnål mot mediastinale og hilære lymfeknuter. Første valg ved lymfeknuteaffeksjon (stadium I–II).</p>
-      <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li>Yield ~72 % (64–78 %) for sarkoidose (nettverksmetaanalyse 2026). <em class="diskrepans" title="Diskrepans mot Svensk 2026">⚠ Diskrepans:</em> Det svenske vårdprogrammet (kap. 9) oppgir «sensitivitet over 90 % for stadium I og II hos erfarne undersøkere» — dette er best-case/ekspertsentre med ROSE, og tilsvarer ikke den poolede yield i kontrollerte studier. Nettverksmetaanalysen 2026 (15 studier, 1316 pasienter) gir 72 % som mest valide estimat for norsk kontekst <span class="ref">[Svensk 2026, kap. 9; Deng 2026]</span>.</li>
-        <li>Cytologisk preparat — kan vise granulomer, men mangler vevsarkitektur.</li>
-        <li>Sikrer materiale for mykobakter-PCR og -dyrkning (viktig for TB-utelukking).</li>
-        <li>Lav komplikasjonsrate; minimalt invasivt. Foretrekkes fremfor mediastinoskopi (ATS 2020, betinget anbefaling). Det svenske vårdprogrammet angir EBUS som «nå førstevalg ved hilære/mediastinale lymfeknuter» — i samsvar med norsk praksis <span class="ref">[Svensk 2026]</span>.</li>
-        <li>Negativ TBNA ved sterk klinisk sannsynlighet → se EBUS-TBMC eller mediastinoskopi.</li>
-      </ul>
-
-      <h4>EBUS-TBMC — transbronkial mediastinal kryobiopsi <span class="pill gronn" style="font-size:0.72rem;vertical-align:middle;padding:0.1rem 0.5rem">Ny evidens 2026</span></h4>
-      <p>Kryoprobe (1,1 mm) appliseres mot mediastinal lymfeknute under EBUS-veiledning. Gir histologisk prøve med bevart vevsarkitektur — tilsvarende kirurgisk biopsi, men transbronkialt.</p>
-      <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li><strong>Yield 92–96 %</strong> (nettverksmetaanalyse 2026, 15 studier, 1316 pasienter) — vesentlig bedre enn TBNA.</li>
-        <li>DETECTION-SAR I (RCT 2026): TBMC alene ikke-inferior til TBNA+EBB+TBLB-kombinasjonen. Enkelt prøveuttak = enkelt inngrep.</li>
-        <li>Gir histologisk vevsarkitektur — avgjørende for å skille sarkoidose fra lymfom og andre granulomatøse tilstander der immunhistokjemi trengs.</li>
-        <li>Sikkerhetsprofil akseptabel: alvorlig blødning &lt;1%, pneumothorax 0,7–0,8%.</li>
-        <li>Krever spesifikt utstyr (1,1 mm kryoprobe) og opplæring — sentraliseres til senter med høyt bronkoskopivolum.</li>
-        <li><em>Merk:</em> ERS/ESGE/ESTS 2026-retningslinjen anbefaler ikke TBMC som rutine — søkeslutt april 2025, før DETECTION-SAR I ble publisert. Retningslinjen er ikke oppdatert med RCT-evidens.</li>
-        <li><em class="diskrepans" title="Diskrepans mot Svensk 2026">⚠ Diskrepans mot Svensk 2026:</em> Det svenske vårdprogrammet (september 2026, kap. 9) omtaler ikke EBUS-TBMC som teknikk — kun EBUS-TBNA og EUS. Dette reflekterer sannsynligvis sen inklusjonsdato og manglende norsk/skandinavisk implementering. Siden prioriterer EBUS-TBMC basert på DETECTION-SAR I (RCT 2026) og nettverksmetaanalysen (Deng 2026) <span class="ref">[Svensk 2026; DETECTION-SAR I 2026; Deng 2026]</span>.</li>
-      </ul>
+      <p style="margin-top:0.75rem; font-size:0.82rem; color:var(--muted)">Over halvparten av stadium I–II remitterer spontant uten behandling. Stadium IV gir sjelden fullstendig bedring.</p>
     </section>
 
-    <!-- BIOPSI EVIDENS 2026 -->
-    <section id="biopsi-evidens">
-      <h2>🎯 Biopsialgoritme og ny evidens 2025–2026</h2>
-      <p>Se <a href="#diagnostikk">Diagnostikk</a> for metodebeskrivelse av BAL, EBB, TBLB, TBLC, EBUS-TBNA og EBUS-TBMC. Denne seksjonen gir det stratifiserte valget mellom metodene og sammenfatter den nyeste evidensen.</p>
-      <div class="alert info">
-        <span>🎯</span>
-        <div><strong>EBUS-TBMC er aktuelt primært ved:</strong> Behov for histologisk vevsarkitektur (granulomdiagnostikk, lymfom-utelukking), inkonklusivt EBUS-TBNA, eller kompleks differensialdiagnostikk der immunhistokjemi kreves.</div>
-      </div>
+  </div>
 
-      <div class="beh-organ">
-        <h4>🎯 Mediastinale lymfeknuter — senter med kryobiopsikompetanse</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>EBUS-TBMC (kryobiopsi)</strong> — foretrukket primærvalg der histologisk vevsarkitektur er nødvendig. Yield 92–96 % (nettverksmetaanalyse 2026, 15 studier). Alene likeverdig med EBUS-TBNA+EBB+TBLB-kombinasjonen (DETECTION-SAR I, 2026).</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>EBUS-TBNA parallelt</strong> — kombinasjon bedrer yield ytterligere. Sikrer cytologisk materiale for mykobakter/PCR.</div></div>
-          <div class="beh-steg"><div class="num">3</div><div><strong>Mediastinoskopi</strong> — ved negativt EBUS eller teknisk utilgjengelig.</div></div>
-        </div>
-      </div>
-
-      <div class="beh-organ">
-        <h4>🎯 Mediastinale lymfeknuter — senter uten kryobiopsikompetanse</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>EBUS-CNB (Franseen-nål/core needle)</strong> — yield ~73–83 %, lavere teknisk terskel enn kryobiopsi. Gir histologisk vevsarkitektur.</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>EBUS-TBNA + EUS-B-FNA kombinasjon</strong> — fortsatt evidensbasert standard. Yield ~72–86 %.</div></div>
-          <div class="beh-steg"><div class="num">3</div><div><strong>Endobronkial biopsi (EBB/TBLB)</strong> — tillegg ved parenkymalt engasjement.</div></div>
-        </div>
-      </div>
-
-      <hr class="sep">
-      <h3>Yield-hierarki 2025–2026 (nettverksmetaanalyse)</h3>
-      <table class="ref-table">
-        <thead><tr><th>Teknikk</th><th>Yield (95% KI)</th><th>Kommentar</th></tr></thead>
-        <tbody>
-          <tr><td>EBUS-TBMC (kryobiopsi)</td><td><strong style="color:var(--success)">92–96 %</strong></td><td>Histologisk vevsarkitektur; krever kompetanse</td></tr>
-          <tr><td>EBUS-IFB (intranodal mini-tang)</td><td>87 % (80–92 %)</td><td>Mellomsjikt; begrenset tilgjengelighet</td></tr>
-          <tr><td>EUS-FNA</td><td>86 % (71–95 %)</td><td>Bakre/nedre mediastinum</td></tr>
-          <tr><td>EBUS-CNB (Franseen-nål)</td><td>83 % (71–91 %)</td><td>Reelt alternativ der TBMC ikke er tilgjengelig</td></tr>
-          <tr><td>EBUS-TBNA (standard)</td><td>72 % (64–78 %)</td><td>Cytologi; tilstrekkelig ved enkel sarkoidose st. I</td></tr>
-        </tbody>
-      </table>
-
-      <div class="alert warn">
-        <span>⚠</span>
-        <div><strong>Merk:</strong> ERS/ESGE/ESTS 2026-retningslinjen anbefaler ikke EBUS-TBMC som rutine — litteratursøket ble avsluttet april 2025, før DETECTION-SAR I og nettverksmetaanalysen 2026 ble publisert. Retningslinjen reflekterer pre-RCT evidensnivå. Oppdatering forventes ved neste revisjon.</div>
-      </div>
-
-      <hr class="sep">
-      <h3>Sikkerhetsprofil EBUS-TBMC</h3>
-      <table class="ref-table">
-        <thead><tr><th>Komplikasjon</th><th>Rate</th></tr></thead>
-        <tbody>
-          <tr><td>Mild–moderat blødning</td><td>7–10 % (selvlimiterende)</td></tr>
-          <tr><td>Alvorlig blødning</td><td>&lt; 1 % (enkelttilfeller)</td></tr>
-          <tr><td>Pneumothorax</td><td>0,7–0,8 %</td></tr>
-          <tr><td>Tamponade</td><td>Ikke rapportert</td></tr>
-        </tbody>
-      </table>
-      <p style="margin-top:0.5rem">Blødningsrisikoen ved EBUS-TBMC er teoretisk lavere enn parenkymkryobiopsi (TBLC) fordi mediastinale lymfeknuter er mer fibrotiske og vaskulærfattige enn lungevev. Ultralydvurdering av lymfeknutens vaskulærmønster anbefales pre-prosedyre ved sentrale/perivaskulære stasjoner.</p>
-    </section>
-
-    <!-- KARDIAL + SAPH -->
-    <section id="kardial">
-      <h2>🫀 Kardial sarkoidose og SAPH</h2>
-      <h3>Kardial sarkoidose — utredning</h3>
-      <div class="alert info">
-        <span>🫀</span>
-        <div>Mistanke ved: AV-blokk uten annen årsak, VT, hjertestans, kardiomyopati + sarkoidose annet organ, perfusjonsdefekter.</div>
-      </div>
-      <table class="ref-table">
-        <thead><tr><th>Modalitet</th><th>Rolle</th></tr></thead>
-        <tbody>
-          <tr><td>TTE-screening</td><td>Første steg ved EKG-funn eller symptomer; viser VV-funksjon, hypertrofi, klaffaffekksjoner</td></tr>
-          <tr><td>Hjerte-MR (CMR)</td><td><strong>Førstevalg</strong> for diagnose — LGE-mønster karakteristisk; best negativ prediktiv verdi</td></tr>
-          <tr><td>¹⁸F-FDG PET</td><td>Supplementær ved inkonklusiv CMR, monitorering av inflammasjonsaktivitet</td></tr>
-          <tr><td>Høyresidig hjertekateter</td><td>Positiv TTE-screening → utred SAPH (pulmonal hypertensjon)</td></tr>
-        </tbody>
-      </table>
-
-      <hr class="sep">
-      <h3>Sarkoidoseassosiert pulmonal hypertensjon (SAPH)</h3>
-      <p>5% av uselekterte, opptil 75% blant transplantasjonskandidater. Dårlig prognose — viktig å identifisere.</p>
-      <div class="beh-steg"><div class="num">1</div><div style="font-size:0.85rem;color:var(--muted)">TTE-screening ved alle pasienter med stadium III–IV, dyspné uproporsjonal til lungefunksjon, eller redusert 6MWT</div></div>
-      <div class="beh-steg" style="margin-top:0.3rem"><div class="num">2</div><div style="font-size:0.85rem;color:var(--muted)">Positive TTE-funn → høyresidig hjertekateter for å bekrefte diagnosen og karakterisere hemodynamikk</div></div>
-    </section>
-
-    <!-- BEHANDLING -->
-    <section id="behandling">
-      <h2>💊 Behandling (ERS 2021 + norske vurderinger)</h2>
-
-      <div class="alert info">
-        <span>ℹ</span>
-        <div><strong>Behandlingsindikasjon:</strong> Ikke alle pasienter trenger behandling. Indikasjoner: truet organfunksjon, stadium III–IV, symptombyrde, kardial/nevrologisk/øyeaffeksjon.</div>
-      </div>
-
-      <div class="beh-organ">
-        <h4>🫁 Lungesarkoidose — standardforløp</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>Prednisolon 20 mg/dag</strong> (evt. 0,5 mg/kg). Trapper ned til 5–10 mg/dag vedlikehold. Minimum 2 års behandling ved lungeaffeksjon. Profylakse mot osteoporose og PJP (ved kombinasjonsbehandling).</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>Metotreksat (MTX)</strong> — primær 2. linje. 7,5 mg/uke → 10 mg → 15 mg. Folsyre 5 mg 24–48 timer etter dose. Effekt etter 3–6 måneder. Leverfunksjon monitoreres.</div></div>
-          <div class="beh-steg"><div class="num">3</div><div><strong>Azatioprin, leflunomid, mykofenolat mofetil</strong> — alternative 2. linjemedikamenter.</div></div>
-          <div class="beh-steg"><div class="num">4</div><div><strong>Infliksimab 3–5 mg/kg</strong> (uke 0, 2, deretter q4–6 uker) — 3. linje ved terapirefraktær sykdom. Effektdokumentasjon primært for lunger, hud, øyne.</div></div>
-        </div>
-        <hr class="sep">
-        <div class="beh-steg"><div class="num" style="background:var(--purple)">+</div><div><strong>Antifibrotisk behandling</strong> (nintedanib eller pirfenidon) — vurderes for pasienter med PPF-kriterier (progressive pulmonale fibreringsfenotyper), samme kriterier som ved annen ILD. Fra 2023.</div></div>
-      </div>
-
-      <div class="beh-organ">
-        <h4>🫀 Hjertesarkoidose</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>Glukokortikoider (sterk anbefaling)</strong> — 0,5 mg/kg prednisolon. Bradyarytmier (AV-blokk) responderer best; VT og kardiomyopati er mer variabelt.</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>ICD-vurdering</strong> ved vedvarende VT, hjertestans, EF &lt;35% til tross for behandling.</div></div>
-          <div class="beh-steg"><div class="num">3</div><div><strong>Pacemaker</strong> ved høygradig AV-blokk.</div></div>
-          <div class="beh-steg"><div class="num">4</div><div><strong>MTX eller azatioprin</strong> som steroidsparende ved lengre behandling.</div></div>
-        </div>
-      </div>
-
-      <div class="beh-organ">
-        <h4>🧠 Nevrosarkoidose</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>Glukokortikoider + MTX</strong> — minimum 2–3 år behandling. Hjernenerveaffeksjon alene (ofte n. VII) kan behandles kortere.</div></div>
-          <div class="beh-steg"><div class="num">2</div><div>Infliksimab ved terapirefraktær sykdom, særlig myelopati og kronisk meningitt.</div></div>
-        </div>
-      </div>
-
-      <div class="beh-organ">
-        <h4>🦷 Hudsarkoidose</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>Topikale glukokortikoider</strong> — lokalisert sykdom.</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>HCQ (hydroksyklorokin) eller klorokin</strong> — særlig makulopapulær sykdom.</div></div>
-          <div class="beh-steg"><div class="num">3</div><div><strong>MTX</strong> — Lupus pernio og alvorlig hudsykdom.</div></div>
-          <div class="beh-steg"><div class="num">4</div><div><strong>Infliksimab</strong> — refraktær sykdom, særlig lupus pernio.</div></div>
-        </div>
-      </div>
-
-      <div class="beh-organ">
-        <h4>👁️ Øyesarkoidose</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>Topikale glukokortikoider</strong> — anterior uveit.</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>Systemiske glukokortikoider</strong> — posterior uveit, risiko for synstap.</div></div>
-          <div class="beh-steg"><div class="num">3</div><div>MTX eller infliksimab ved refraktær sykdom.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SAF OG SFN -->
-    <section id="saf-sfn">
-      <h2>😴 Sarkoidoseassosiert fatigue (SAF) og SFN</h2>
-
-      <h3>Sarkoidoseassosiert fatigue (SAF)</h3>
-      <p>Rapporteres hos 50–70% av pasienter. Oftest ikke korrelert med organaffeksjon og responderer ikke pålitelig på GK.</p>
-      <div class="beh-steg"><div class="num">1</div><div style="font-size:0.85rem;color:var(--muted); margin-bottom:0.3rem"><strong>Strukturert trening og rehabilitering</strong> — 1. linje. Dokumentert effekt på fatigue-skårer.</div></div>
-      <div class="beh-steg"><div class="num">2</div><div style="font-size:0.85rem;color:var(--muted)"><strong>D-metylfenidat</strong> (Ritalin) — kan forsøkes ved alvorlig SAF som ikke responderer på trening. Liten RCT-evidens.</div></div>
-      <div class="alert warn" style="margin-top:0.75rem">
-        <span>⚠</span>
-        <div>Armodafinil ikke tilgjengelig i Norge.</div>
-      </div>
-
-      <hr class="sep">
-      <h3>Liten fibernevropati (SFN)</h3>
-      <p>Rammer 40–60% av pasienter. Brennende/stikkende smerter, autonom dysfunksjon. Diagnostiseres med hudbiopsi (intraepidermal nervetetthet) eller QSART.</p>
-      <div class="alert info">
-        <span>ℹ</span>
-        <div>Ingen etablert konsensusbehandling. GK kan forsøkes, men effekten er usikker. Symptomlindring: gabapentinoidene, duloksetin, amitriptylin.</div>
-      </div>
-    </section>
-
-    <!-- OPPFØLGING -->
-    <section id="oppfolging">
-      <h2>📅 Oppfølging</h2>
-      <table class="ref-table">
-        <thead><tr><th>Parameter</th><th>Frekvens</th><th>Kommentar</th></tr></thead>
-        <tbody>
-          <tr><td>Lungefunksjon (spirometri, DLCO)</td><td>Hver 3–6 mnd under behandling</td><td>Stabil sykdom: 6–12 mnd</td></tr>
-          <tr><td>CT thorax</td><td>Initialt, deretter ved klinisk endring</td><td>Ikke rutinemessig årlig</td></tr>
-          <tr><td>Serum kalsium + kreatinin</td><td>Under GK-behandling</td><td>Hyperkalcemi og nyrerisiko</td></tr>
-          <tr><td>Oftalmologi</td><td>Minst årlig</td><td>Uveit kan progrediere asymptomatisk</td></tr>
-          <tr><td>EKG</td><td>Årlig (ved kjent kardial ell. nye symptomer)</td><td>Arytmirisiko over tid</td></tr>
-          <tr><td>Osteoporoseprofylakse</td><td>Vurder ved GK &gt;3 mnd</td><td>Kalsium + D-vitamin, evt. bisfosfonat</td></tr>
-          <tr><td>MTX-monitorering</td><td>Lever, blodstatus 1–3 mnd</td><td>LFT og CBC regelmessig</td></tr>
-          <tr><td>Infliksimab</td><td>TB-screening før oppstart</td><td>Blodstatus, hepatitt-serologi</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- KILDELISTE NEDRE -->
-    <section id="kilder">
-      <h2>📚 Kilder og retningslinjer</h2>
-      <ul class="kilde-liste">
-        <li>
-          <div class="kilde-tag">ATS 2020</div>
-          <div>Crouser ED et al. Diagnostic criteria for sarkoidosis 2020: an evidence-based evaluation of common misconceptions.</div>
-          <a href="https://doi.org/10.1164/rccm.202004-1235ST" target="_blank" rel="noopener">doi:10.1164/rccm.202004-1235ST ↗</a>
-          <div style="margin-top:0.3rem;font-size:0.78rem;color:var(--muted)">Norsk vurdering: Øystein Rasch-Halvorsen og Michael Krauss-Schilling, St. Olavs hospital</div>
-        </li>
-        <li>
-          <div class="kilde-tag">ERS 2021</div>
-          <div>Baughman RP et al. ERS clinical practice guidelines on treatment of sarcoidosis.</div>
-          <a href="https://doi.org/10.1183/13993003.00599-2021" target="_blank" rel="noopener">doi:10.1183/13993003.00599-2021 ↗</a>
-          <div style="margin-top:0.3rem;font-size:0.78rem;color:var(--muted)">Norsk vurdering: Anders Tøndell, St. Olavs hospital; Astrid Gjervold Lunde, UNN Harstad</div>
-        </li>
-        <li>
-          <div class="kilde-tag">Svensk 2026</div>
-          <div>Nationellt vårdprogram för sarkoidos. Svenska sällskapet för lung- och allergisjukdomar. September 2026. Kap. 9: Diagnostik – klinisk; kap. 10: Diagnostik – patologi och cytologi.</div>
-          <div style="margin-top:0.3rem;font-size:0.85rem;color:var(--muted)">Referanser i kap. 9 inkluderer ATS Clinical Practice Guideline (Crouser 2020), Kantrow 1997, Olsen 2012 og Karimi 2012 (BAL). EBUS-TBNA angitt som «nå førstevalg» ved hilær/mediastinal adenopati. EBUS-TBMC omtales ikke — sannsynligvis pga. sen inklusjonsdato (sept. 2026) og manglende implementering i Sverige.</div>
-          <a href="https://qrora.com/_cms/groups/1a038600-9036-4dd2-92bc-ee19d4214526/pages/3U059sAcIB/files/a628b1bd-4835-4d86-9c6c-2847f193ee77/vp_sarkoidos_261008.pdf" target="_blank" rel="noopener">Åpne PDF ↗</a>
-        </li>
-        <li>
-          <div class="kilde-tag">NFL</div>
-          <div>Norsk forening for lungemedisin, Kvalitetsutvalget. Vurderinger av ATS 2020 og ERS 2021 for norsk praksis.</div>
-          <a href="https://www.legeforeningen.no/foreningsledd/fagmed/norsk-forening-for-lungemedisin/fag/kvalitetsutvalget/" target="_blank" rel="noopener">NFL Kvalitetsutvalg ↗</a>
-        </li>
-        <li>
-          <div class="kilde-tag">DETECTION-SAR I 2026</div>
-          <div>Beattie RM et al. DETECTION-SAR I: Randomised controlled trial of EBUS-TBMC versus multimodal bronchoscopic biopsy strategy in sarcoidosis. <em>ERJ Open Research</em> 2026.</div>
-          <div style="margin-top:0.3rem;font-size:0.85rem;color:var(--muted)">Første RCT spesifikt for sarkoidose: TBMC alene ikke-inferior til TBNA+EBB+TBLB-kombinasjonen. Enkelt prøveuttak = enkelt inngrep.</div>
-        </li>
-        <li>
-          <div class="kilde-tag">Metaanalyse 2026</div>
-          <div>Deng X et al. Network meta-analysis of endobronchial ultrasound-guided techniques for sarcoidosis diagnosis. <em>Pulmonology</em> 2026.</div>
-          <a href="https://doi.org/10.1080/25310429.2025.2593067" target="_blank" rel="noopener">doi:10.1080/25310429.2025.2593067 ↗</a>
-          <div style="margin-top:0.3rem;font-size:0.85rem;color:var(--muted)">15 studier, 1316 pasienter. Yield-hierarki: TBMC (92–96 %) &gt; IFB (87 %) &gt; EUS-FNA (86 %) &gt; CNB (83 %) &gt; TBNA (72 %).</div>
-        </li>
-        <li>
-          <div class="kilde-tag">Beattie AnnATS</div>
-          <div>Beattie J et al. EBUS-guided transbronchial mediastinal cryobiopsy: safety and feasibility. <em>Annals of the American Thoracic Society</em> 2025.</div>
-          <div style="margin-top:0.3rem;font-size:0.85rem;color:var(--muted)">Sikkerhetsprofil: alvorlig blødning &lt;1%, pneumothorax 0,7–0,8%.</div>
-        </li>
-        <li>
-          <div class="kilde-tag">ERS/ESGE/ESTS 2026</div>
-          <div>Dincer HE et al. ERS/ESGE/ESTS clinical practice guideline: role of bronchoscopy in ILD diagnosis. <em>European Respiratory Journal</em> 2026.</div>
-          <div style="margin-top:0.3rem;font-size:0.85rem;color:var(--muted)">Søkeslutt april 2025 — reflekterer ikke DETECTION-SAR I eller nettverksmetaanalysen 2026. Anbefaler EBUS-TBNA fremfor TBMC. Revisjon forventet.</div>
-        </li>
-      </ul>
-      <p class="meta-linje">Oppdatert desember 2026 · ILD-nettstedet St. Olavs hospital</p>
-    </section>
-
-  </div><!-- /innhold -->
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="toc">
-      <section>
-        <h2>📋 Innhold</h2>
-        <ul>
-          <li><a href="#epidemi">Epidemiologi og naturforløp</a></li>
-          <li><a href="#klinisk">Organaffeksjon</a></li>
-          <li><a href="#diagnostikk">Diagnostikk</a>
-            <ul style="margin:0.2rem 0 0 0.8rem; list-style:none; padding:0">
-              <li style="margin:0.1rem 0"><a href="#diagnostikk">↳ Symptomer</a></li>
-              <li style="margin:0.1rem 0"><a href="#diagnostikk">↳ Første utredning</a></li>
-              <li style="margin:0.1rem 0"><a href="#diagnostikk">↳ Bronkoskopi og vevsprøver</a></li>
-            </ul>
-          </li>
-          <li><a href="#biopsi-evidens">Biopsialgoritme og ny evidens</a></li>
-          <li><a href="#kardial">Kardial og SAPH</a></li>
-          <li><a href="#behandling">Behandling</a></li>
-          <li><a href="#saf-sfn">SAF og SFN</a></li>
-          <li><a href="#oppfolging">Oppfølging</a></li>
-          <li><a href="#kilder">Kilder</a></li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>⚡ Nøkkelpunkter</h2>
-        <div class="alert warn">
-          <span>⚠</span>
-          <div>Alltid eksklusjonsdiagnose</div>
-        </div>
-        <div class="alert success">
-          <span>✓</span>
-          <div>Löfgren/Heerfordt/lupus pernio → ingen biopsi</div>
-        </div>
-        <div class="alert info">
-          <span>🫀</span>
-          <div>Kardial: CMR > PET. SAPH: TTE-screening alle st. III–IV</div>
-        </div>
-        <div class="alert info">
-          <span>💊</span>
-          <div>Behandling: GK → MTX → infliksimab</div>
-        </div>
-        <div class="alert success">
-          <span>🔬</span>
-          <div>EBUS-TBMC (kryobiopsi): yield 92–96 % — overgår TBNA der vevsarkitektur trengs</div>
-        </div>
-      </section>
-
-      <section>
-        <h2>💉 Rask referanse: Doser</h2>
-        <table class="ref-table">
-          <thead><tr><th>Legemiddel</th><th>Dose</th></tr></thead>
-          <tbody>
-            <tr><td>Prednisolon (induksjon)</td><td>20 mg/dag (el. 0,5 mg/kg)</td></tr>
-            <tr><td>Prednisolon (vedlikehold)</td><td>5–10 mg/dag</td></tr>
-            <tr><td>Prednisolon (hjerte)</td><td>0,5 mg/kg</td></tr>
-            <tr><td>MTX (start)</td><td>7,5 mg/uke</td></tr>
-            <tr><td>MTX (mål)</td><td>10–15 mg/uke</td></tr>
-            <tr><td>Folsyre</td><td>5 mg, 24–48t etter MTX</td></tr>
-            <tr><td>Infliksimab</td><td>3–5 mg/kg, uke 0+2, q4–6u</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section>
-        <h2>🔗 Relaterte sider</h2>
-        <ul class="kilde-liste">
-          <li><a href="../">← ILD-oversikt</a></li>
-          <li><a href="../hp/">Hypersensitivitetspneumonitt</a></li>
-          <li><a href="../ipf/">IPF og fibrose</a></li>
-          <li><a href="../klassifikasjon/">ILD-klassifikasjon</a></li>
-        </ul>
-      </section>
-
-    </div>
-  </aside>
 </main>
 
 </body>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarkoidose — Bakgrunn og symptomer</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --border: #2e3350;
+    --accent: #6c8ebf;
+    --accent2: #5a7aaa;
+    --text: #e2e6f0;
+    --muted: #8b92a8;
+    --warn: #c9a84c;
+    --success: #5aaa7a;
+    --danger: #bf6c6c;
+    --purple: #8b7abf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  nav .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  nav .breadcrumb a { color: var(--accent); text-decoration: none; }
+  nav .breadcrumb a:hover { text-decoration: underline; }
+  nav .breadcrumb span { color: var(--border); }
+  .sidenav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+  .sidenav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .sidenav a:hover, .sidenav a.active {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  header h1 { font-size: 2rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+  header .sub { color: var(--muted); font-size: 0.95rem; }
+  header .badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  .badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .badge.accent { border-color: var(--accent); color: var(--accent); }
+  .badge.warn { border-color: var(--warn); color: var(--warn); }
+
+  /* LAYOUT */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+
+  /* SECTIONS */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  section:last-child { margin-bottom: 0; }
+  section h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  section h3 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1rem 0 0.4rem; }
+  section h3:first-child { margin-top: 0; }
+  section p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.5rem; }
+  section p:last-child { margin-bottom: 0; }
+
+  /* LISTS */
+  ul.klinisk { list-style: none; padding: 0; }
+  ul.klinisk li {
+    padding: 0.3rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--surface2);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  ul.klinisk li:last-child { border-bottom: none; }
+  ul.klinisk li .freq {
+    font-size: 0.78rem;
+    color: var(--accent);
+    white-space: nowrap;
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 0.1rem 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* ALERT */
+  .alert {
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+    border-left: 3px solid;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .alert:last-child { margin-bottom: 0; }
+  .alert.warn { background: rgba(201,168,76,0.1); border-color: var(--warn); color: var(--warn); }
+  .alert.info { background: rgba(108,142,191,0.1); border-color: var(--accent); color: var(--accent); }
+  .alert.danger { background: rgba(191,108,108,0.1); border-color: var(--danger); color: var(--danger); }
+  .alert.success { background: rgba(90,170,122,0.1); border-color: var(--success); color: var(--success); }
+
+  /* TABELL */
+  table.ref-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  table.ref-table th {
+    text-align: left;
+    padding: 0.4rem 0.75rem;
+    background: var(--surface2);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border);
+  }
+  table.ref-table td {
+    padding: 0.5rem 0.75rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--surface2);
+    vertical-align: top;
+  }
+  table.ref-table tr:last-child td { border-bottom: none; }
+  table.ref-table td:first-child { color: var(--text); font-weight: 500; }
+  table.ref-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* STADIUM-GRID */
+  .stadium-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  @media (max-width: 600px) { .stadium-grid { grid-template-columns: 1fr 1fr; } }
+  .stadium-kort {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem;
+    text-align: center;
+  }
+  .stadium-kort .nr { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+  .stadium-kort .label { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.3; }
+  .stadium-kort .prog { font-size: 0.72rem; color: var(--success); margin-top: 0.3rem; font-weight: 600; }
+
+  /* ORG-GRID */
+  .org-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  @media (max-width: 500px) { .org-grid { grid-template-columns: 1fr; } }
+  .org-kort {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+  }
+  .org-kort .navn { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .org-kort .freq { font-size: 0.78rem; color: var(--accent); }
+  .org-kort .info { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+
+  /* SIDEBAR */
+  .sidebar section { margin-bottom: 1rem; }
+  .toc { position: sticky; top: 1rem; }
+  .toc ul { list-style: none; padding: 0; }
+  .toc li { border-bottom: 1px solid var(--surface2); }
+  .toc li:last-child { border-bottom: none; }
+  .toc a {
+    display: block;
+    padding: 0.4rem 0;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.15s;
+  }
+  .toc a:hover { color: var(--accent); }
+
+  /* KILDELISTE */
+  .kilde-liste { list-style: none; padding: 0; }
+  .kilde-liste li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--surface2);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .kilde-liste li:last-child { border-bottom: none; }
+  .kilde-liste a { color: var(--accent); text-decoration: none; font-size: 0.8rem; display: inline-block; margin-top: 0.1rem; }
+  .kilde-liste a:hover { text-decoration: underline; }
+
+  .sep { margin: 0.6rem 0; border: none; border-top: 1px solid var(--surface2); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="breadcrumb">
+    <a href="../">ILD</a>
+    <span>›</span>
+    <a href="./">Sarkoidose</a>
+    <span>›</span>
+    <span>Bakgrunn og symptomer</span>
+  </div>
+  <div class="sidenav">
+    <a href="./" >Oversikt</a>
+    <a href="bakgrunn.html" class="active">Bakgrunn</a>
+    <a href="diagnostikk.html">Diagnostikk</a>
+    <a href="behandling.html">Behandling</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Sarkoidose — Bakgrunn og symptomer</h1>
+  <p class="sub">Epidemiologi · Naturforløp · Organaffeksjon · Kliniske syndromer</p>
+  <div class="badges">
+    <span class="badge accent">NFL Kvalitetsutvalg 2024</span>
+    <span class="badge accent">ERS 2021</span>
+    <span class="badge accent">ATS 2020</span>
+    <span class="badge warn">Eksklusjonsdiagnose</span>
+  </div>
+</header>
+
+<main>
+  <div class="innhold">
+
+    <!-- EPIDEMIOLOGI -->
+    <section id="epidemi">
+      <h2>📊 Epidemiologi og naturforløp</h2>
+      <div class="org-grid">
+        <div class="org-kort">
+          <div class="navn">Insidens (Norge)</div>
+          <div class="freq">15–20 / 100 000 / år</div>
+          <div class="info">Høyere i Skandinavia enn Europa ellers</div>
+        </div>
+        <div class="org-kort">
+          <div class="navn">Alder ved debut</div>
+          <div class="freq">20–60 år, bimodal topp</div>
+          <div class="info">Topp 25–35 år og 45–55 år</div>
+        </div>
+        <div class="org-kort">
+          <div class="navn">Kjønn</div>
+          <div class="freq">Kvinner noe hyppigere</div>
+          <div class="info">Særlig eldre kvinner</div>
+        </div>
+        <div class="org-kort">
+          <div class="navn">Remisjon innen 5 år</div>
+          <div class="freq">~38%</div>
+          <div class="info">Høyere ved Löfgrens syndrom (&gt;80%)</div>
+        </div>
+      </div>
+      <hr class="sep">
+      <h3>Prognose etter presentasjonsmåte (radiologisk stadium)</h3>
+      <div class="stadium-grid">
+        <div class="stadium-kort">
+          <div class="nr">I</div>
+          <div class="label">Bilateral hilær lymfadenopati</div>
+          <div class="prog">60–90% remisjon</div>
+        </div>
+        <div class="stadium-kort">
+          <div class="nr">II</div>
+          <div class="label">Hilær LA + parenkym</div>
+          <div class="prog">40–70% remisjon</div>
+        </div>
+        <div class="stadium-kort">
+          <div class="nr">III</div>
+          <div class="label">Kun parenkym</div>
+          <div class="prog">10–20% remisjon</div>
+        </div>
+        <div class="stadium-kort">
+          <div class="nr">IV</div>
+          <div class="label">Fibrose</div>
+          <div class="prog">Sjelden remisjon</div>
+        </div>
+        <div class="stadium-kort">
+          <div class="nr">0</div>
+          <div class="label">Normal CT/rtg</div>
+          <div class="prog">Oftest benignt forløp</div>
+        </div>
+      </div>
+      <div class="alert warn">
+        <span>⚠</span>
+        <div>10–20% utvikler fibrose og kronisk sykdom. Mortalitet lav, men alvorlig kardial og nevrologisk sarkoidose gir økt risiko.</div>
+      </div>
+    </section>
+
+    <!-- KLINISKE MANIFESTASJONER -->
+    <section id="klinisk">
+      <h2>🫁 Organaffeksjon</h2>
+      <h3>Hyppigste organmanifestasjoner</h3>
+      <ul class="klinisk">
+        <li><span>Lungene (granulomer, lymfadenopati, fibrose)</span><span class="freq">90%</span></li>
+        <li><span>Hud</span><span class="freq">25%</span></li>
+        <li><span>Øyne (uveit, konjunktivitt)</span><span class="freq">25%</span></li>
+        <li><span>Lever / milt</span><span class="freq">20%</span></li>
+        <li><span>Hjerte (arytmi, kardiomyopati)</span><span class="freq">5–25%</span></li>
+        <li><span>Perifert nervesystem (SFN)</span><span class="freq">40–60%</span></li>
+        <li><span>Sentralnervesystemet (nevrosarkoidose)</span><span class="freq">5–10%</span></li>
+        <li><span>Ben og ledd</span><span class="freq">10–15%</span></li>
+        <li><span>Nyre (hyperkalsiuri, nefrokalsinose)</span><span class="freq">5–10%</span></li>
+        <li><span>Kaliummetabolisme (hyperkalcemi)</span><span class="freq">10–20%</span></li>
+      </ul>
+      <hr class="sep">
+      <h3>Patognomoniske presentasjoner (biopsi ikke nødvendig)</h3>
+      <div class="alert success">
+        <span>✓</span>
+        <div><strong>Löfgrens syndrom:</strong> Erythema nodosum + bilateral hilær lymfadenopati + artritt/periartritter (vanligvis ankel) ± feber. Spontan remisjon &gt;80%.</div>
+      </div>
+      <div class="alert success">
+        <span>✓</span>
+        <div><strong>Heerfordts syndrom:</strong> Uveoparotisfeber — uveit + parotissvulst + ± hjernenervelammelse (oftest n. VII) + feber.</div>
+      </div>
+      <div class="alert success">
+        <span>✓</span>
+        <div><strong>Lupus pernio:</strong> Karakteristisk kronisk hudinfiltrasjon i ansiktet (nese, kinn, ører, lepper) — alltid systemisk sykdom.</div>
+      </div>
+    </section>
+
+    <!-- SYMPTOMER -->
+    <section id="symptomer">
+      <h2>🩺 Symptomer</h2>
+      <p>Sarkoidose debuterer svært variabelt — fra tilfeldig funn på rtg/CT til alvorlig multiorgan-sykdom. Opp mot 50% er asymptomatiske ved diagnosetidspunktet.</p>
+      <table class="ref-table">
+        <thead><tr><th>Symptom</th><th>Frekvens</th><th>Kommentar</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tørrhoste</strong></td><td>Svært vanlig</td><td>Irritativt, ofte eneste luftveissymptom i tidlig fase</td></tr>
+          <tr><td><strong>Dyspné</strong></td><td>Vanlig</td><td>Korrelerer dårlig med radiologisk stadium; ved fibrose er den progredierende</td></tr>
+          <tr><td><strong>Fatigue</strong></td><td>50–70 %</td><td>Oftest ikke korrelert med organaffeksjon; hyppigste plagekilde hos pasienter i remisjon</td></tr>
+          <tr><td><strong>Thorakale smerter</strong></td><td>Variabelt</td><td>Oftest pleuritt-aktig; pleuritt er uvanlig, men forekommer</td></tr>
+          <tr><td><strong>Feber, nattesvette, vekttap</strong></td><td>Akutt debut</td><td>Særlig Löfgrens syndrom og aktiv systemisk sykdom</td></tr>
+          <tr><td><strong>Hudutslett</strong></td><td>25 %</td><td>Erythema nodosum (Löfgren), papuler, lupus pernio</td></tr>
+          <tr><td><strong>Synsforstyrrelser</strong></td><td>25 %</td><td>Uveit — kan debutere uten symptomer; screening anbefales</td></tr>
+          <tr><td><strong>Palpitasjoner, synkope</strong></td><td>Kardial</td><td>AV-blokk, VT — kan debutere med hjertestans</td></tr>
+          <tr><td><strong>Leddplager</strong></td><td>10–15 %</td><td>Artritt, særlig ankler; del av Löfgrens syndrom</td></tr>
+          <tr><td><strong>Brennende/stikkende smerter</strong></td><td>40–60 %</td><td>Liten fibernevropati (SFN) — ofte sent diagnostisert</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div><!-- /innhold -->
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="toc">
+      <section>
+        <h2>📋 Denne siden</h2>
+        <ul>
+          <li><a href="#epidemi">Epidemiologi og naturforløp</a></li>
+          <li><a href="#klinisk">Organaffeksjon</a></li>
+          <li><a href="#symptomer">Symptomer</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>🔗 Andre sider</h2>
+        <ul class="kilde-liste">
+          <li><a href="./">← Sarkoidose oversikt</a></li>
+          <li><a href="diagnostikk.html">→ Diagnostikk</a></li>
+          <li><a href="behandling.html">→ Behandling</a></li>
+          <li><a href="../">← ILD-oversikt</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>⚡ Nøkkelpunkter</h2>
+        <div class="alert warn">
+          <span>⚠</span>
+          <div>Alltid eksklusjonsdiagnose — se <a href="diagnostikk.html" style="color:var(--accent)">Diagnostikk</a></div>
+        </div>
+        <div class="alert success">
+          <span>✓</span>
+          <div>Löfgren/Heerfordt/lupus pernio → ingen biopsi nødvendig</div>
+        </div>
+        <div class="alert info">
+          <span>📊</span>
+          <div>Stadium I: 60–90% spontanremisjon. Stadium IV: sjelden remisjon</div>
+        </div>
+      </section>
+    </div>
+  </aside>
+</main>
+
+</body>
+</html>
