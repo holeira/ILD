@@ -60,10 +60,11 @@
   header h1 { font-size: 2.4rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
   header .sub { color: var(--muted); font-size: 1rem; max-width: 600px; margin: 0 auto; }
   header .badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.2rem; justify-content: center; }
-  .badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 0.2rem 0.75rem; font-size: 0.78rem; color: var(--muted); }
+  .badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 0.2rem 0.75rem; font-size: 0.78rem; color: var(--muted); text-decoration: none; display: inline-block; }
   .badge.accent { border-color: var(--accent); color: var(--accent); }
   .badge.warn { border-color: var(--warn); color: var(--warn); }
   .badge.success { border-color: var(--success); color: var(--success); }
+  a.badge:hover { opacity: 0.8; }
 
   main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem; }
 
@@ -135,9 +136,9 @@
   <h1>Sarkoidose</h1>
   <p class="sub">Klinisk oversikt og nasjonale faglige anbefalinger — basert på ATS 2020, ERS 2021 og Svensk vårdprogram 2026</p>
   <div class="badges">
-    <span class="badge accent">ATS 2020</span>
-    <span class="badge accent">ERS 2021</span>
-    <span class="badge accent">Svensk 2026</span>
+    <a class="badge accent" href="https://doi.org/10.1164/rccm.202002-0251ST" target="_blank">ATS 2020 ↗</a>
+    <a class="badge accent" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021 ↗</a>
+    <a class="badge accent" href="https://www.slmf.se" target="_blank">Svensk 2026 ↗</a>
     <span class="badge warn">Eksklusjonsdiagnose</span>
     <span class="badge success">Oppdatert 2026</span>
   </div>
