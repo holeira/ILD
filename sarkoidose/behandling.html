@@ -32,10 +32,7 @@
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     padding: 0.75rem 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
   }
   nav .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--muted); }
   nav .breadcrumb a { color: var(--accent); text-decoration: none; }
@@ -53,15 +50,15 @@
     background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
     border-bottom: 1px solid var(--border);
     padding: 2.5rem 2rem 2rem;
-    max-width: 1100px;
-    margin: 0 auto;
+    max-width: 1100px; margin: 0 auto;
   }
   header h1 { font-size: 2rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
   header .sub { color: var(--muted); font-size: 0.95rem; }
   header .badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
-  .badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 0.2rem 0.75rem; font-size: 0.78rem; color: var(--muted); }
+  .badge { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 0.2rem 0.75rem; font-size: 0.78rem; color: var(--muted); text-decoration: none; display: inline-block; }
   .badge.accent { border-color: var(--accent); color: var(--accent); }
   .badge.warn { border-color: var(--warn); color: var(--warn); }
+  a.badge:hover { opacity: 0.8; }
 
   main { max-width: 1100px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 320px; gap: 2rem; align-items: start; }
   @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
@@ -69,10 +66,9 @@
   section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; }
   section:last-child { margin-bottom: 0; }
   section h2 { font-size: 1.1rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
-  section h3 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1rem 0 0.4rem; }
+  section h3 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.1rem 0 0.4rem; }
   section h3:first-child { margin-top: 0; }
   section p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.5rem; }
-  section p:last-child { margin-bottom: 0; }
 
   .alert { border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.85rem; margin-bottom: 0.75rem; border-left: 3px solid; display: flex; gap: 0.5rem; }
   .alert:last-child { margin-bottom: 0; }
@@ -80,6 +76,21 @@
   .alert.info { background: rgba(108,142,191,0.1); border-color: var(--accent); color: var(--accent); }
   .alert.danger { background: rgba(191,108,108,0.1); border-color: var(--danger); color: var(--danger); }
   .alert.success { background: rgba(90,170,122,0.1); border-color: var(--success); color: var(--success); }
+
+  /* Diskrepans */
+  .diskrepans-boks {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-left: 3px solid var(--warn);
+    border-radius: 6px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.83rem;
+    color: var(--warn);
+    margin: 0.5rem 0;
+  }
+  .diskrepans-boks strong { color: var(--warn); }
+  .diskrepans-boks .label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 0.2rem; }
+  .diskrepans-boks p { color: rgba(201,168,76,0.85); margin: 0; font-size: 0.83rem; }
 
   table.ref-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
   table.ref-table th { text-align: left; padding: 0.4rem 0.75rem; background: var(--surface2); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border); }
@@ -90,16 +101,47 @@
 
   .beh-organ { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }
   .beh-organ:last-child { margin-bottom: 0; }
-  .beh-organ h4 { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
-  .beh-organ .steg { display: flex; flex-direction: column; gap: 0.3rem; }
+  .beh-organ h4 { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
+  .steg { display: flex; flex-direction: column; gap: 0.5rem; }
   .beh-steg { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; color: var(--muted); }
   .beh-steg .num { background: var(--accent2); color: white; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .beh-steg .txt { flex: 1; }
+
+  /* Inline kildelenker */
+  a.kref {
+    color: var(--accent);
+    font-size: 0.75em;
+    font-weight: 600;
+    text-decoration: none;
+    background: rgba(108,142,191,0.12);
+    border: 1px solid rgba(108,142,191,0.3);
+    border-radius: 10px;
+    padding: 0.05em 0.45em;
+    margin-left: 0.2em;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  a.kref:hover { background: rgba(108,142,191,0.25); }
+  a.kref.warn {
+    color: var(--warn);
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  .dose-kort { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; margin: 0.5rem 0; font-size: 0.85rem; }
+  .dose-kort strong { color: var(--text); }
+  .dose-kort .meta { color: var(--muted); margin-top: 0.3rem; font-size: 0.83rem; }
 
   .kilde-liste { list-style: none; padding: 0; }
-  .kilde-liste li { padding: 0.5rem 0; border-bottom: 1px solid var(--surface2); font-size: 0.82rem; color: var(--muted); }
+  .kilde-liste li { padding: 0.6rem 0; border-bottom: 1px solid var(--surface2); font-size: 0.82rem; color: var(--muted); }
   .kilde-liste li:last-child { border-bottom: none; }
-  .kilde-liste a { color: var(--accent); text-decoration: none; font-size: 0.8rem; display: inline-block; margin-top: 0.1rem; }
+  .kilde-liste .ktittel { color: var(--text); font-weight: 600; }
+  .kilde-liste .klenke { display: inline-block; margin-top: 0.2rem; }
+  .kilde-liste a { color: var(--accent); text-decoration: none; font-size: 0.8rem; }
   .kilde-liste a:hover { text-decoration: underline; }
+
+  .sep { margin: 0.6rem 0; border: none; border-top: 1px solid var(--surface2); }
+  .ref { color: var(--muted); font-size: 0.82em; }
 
   .toc { position: sticky; top: 1rem; }
   .toc ul { list-style: none; padding: 0; }
@@ -107,13 +149,7 @@
   .toc li:last-child { border-bottom: none; }
   .toc a { display: block; padding: 0.4rem 0; color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
   .toc a:hover { color: var(--accent); }
-
-  .sep { margin: 0.6rem 0; border: none; border-top: 1px solid var(--surface2); }
-  .ref { color: var(--muted); font-size: 0.82em; }
-
-  .dose-kort { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; margin: 0.5rem 0; font-size: 0.85rem; }
-  .dose-kort strong { color: var(--text); }
-  .dose-kort span { color: var(--muted); }
+  .sidebar section { margin-bottom: 1rem; }
 </style>
 </head>
 <body>
@@ -138,261 +174,397 @@
   <h1>Sarkoidose — Behandling</h1>
   <p class="sub">Glukokortikoider · Steroidsparende · Biologisk · SAF/SFN · Oppfølging</p>
   <div class="badges">
-    <span class="badge accent">ATS 2020</span>
-    <span class="badge accent">ERS 2021</span>
+    <a class="badge accent" href="https://doi.org/10.1164/rccm.202002-0251ST" target="_blank">ATS 2020 ↗</a>
+    <a class="badge accent" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021 ↗</a>
+    <a class="badge accent" href="https://www.slmf.se" target="_blank">Svensk 2026 ↗</a>
     <span class="badge warn">Individuell vurdering</span>
   </div>
 </header>
 
 <main>
-  <div class="innhold">
+<div class="innhold">
 
-    <!-- BEHANDLING GENERELT -->
-    <section id="behandling">
-      <h2>💊 Behandling — oversikt</h2>
+<!-- BEHANDLING GENERELT -->
+<section id="behandling">
+  <h2>💊 Behandling — oversikt</h2>
+  <div class="alert warn">
+    <span>⚠</span>
+    <div><strong>Behandling er ikke alltid nødvendig.</strong> Over halvparten av stadium I–II remitterer spontant. Behandling indiseres ved truende organskade, symptomgivende hyperkalsemi, progressiv sykdom, eller vesentlig redusert livskvalitet.
+      <a class="kref" href="https://doi.org/10.1164/rccm.202002-0251ST" target="_blank">ATS 2020</a>
+      <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+    </div>
+  </div>
+  <div class="alert info">
+    <span>ℹ</span>
+    <div><strong>Behandlingsindikasjon:</strong> Progressiv lungefunksjonssvikt · Kardial sarkoidose · Nevrosarkoidose · Øyeaffeksjon uten respons på lokalt · Hyperkalsemi · Hyperkalsiuri med nefrokalsinoserisiko · Leversvikt · Hud (lupus pernio) · Invalidiserende symptomer
+      <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021 §4</a>
+    </div>
+  </div>
+
+  <h3>Generelle prinsipper</h3>
+  <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.9; color: var(--muted); font-size:0.9rem">
+    <li>Start behandling ved symptomgivende eller progressiv sykdom — ikke ved stabile, asymptomatiske funn <a class="kref" href="https://doi.org/10.1164/rccm.202002-0251ST" target="_blank">ATS 2020</a></li>
+    <li>Glukokortikoider (GK) er hjørnesteinen — laveste effektive dose, gradvis nedtrapping <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></li>
+    <li>Steroidsparende midler ved langtidsbehandling, steroidavhengighet eller intoleranse <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></li>
+    <li>Biologisk behandling (infliksimab) ved terapisvikt eller refraktær sykdom <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></li>
+    <li>Behandlingsvarighet minimum 12–24 måneder ved pulmonal sarkoidose <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026</a> <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></li>
+  </ul>
+
+  <div class="diskrepans-boks">
+    <span class="label">⚠ Diskrepans — behandlingsvarighet</span>
+    <p>ERS 2021 oppgir ikke et fast minimumsintervall, men anbefaler individuell vurdering og nedtrapping styrt av respons og recidivrisiko. Svensk 2026 (kap. 11) er mer konkret og angir 12–24 måneder ved parenkymaffeksjon som vanlig praksis. ATS 2020 omhandler primært diagnostikk og tar ikke stilling til varighet. Norsk praksis følger gjerne det svenske programmet her.</p>
+  </div>
+</section>
+
+<!-- PER ORGAN -->
+<section id="per-organ">
+  <h2>🫁 Behandling per organ</h2>
+
+  <div class="beh-organ">
+    <h4>🫁 Pulmonal sarkoidose</h4>
+    <div class="steg">
+      <div class="beh-steg"><div class="num">1</div><div class="txt">
+        <strong>Prednisolon 20–40 mg/dag</strong> initialt, nedtrapping over 6–12 måneder til vedlikeholdsdose 5–10 mg/dag. Totalt minimum 12–24 måneder ved parenkymaffeksjon.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 11</a>
+        <div class="diskrepans-boks" style="margin-top:0.5rem">
+          <span class="label">⚠ Diskrepans — startdose</span>
+          <p>ERS 2021 angir 20–40 mg/dag som typisk startdose ved pulmonal sarkoidose. Svensk 2026 (kap. 11) foreslår 20–30 mg/dag og understreker at lavere startdoser er tilstrekkelig ved stadium II med moderat affeksjon — høyere doser forbeholdes raskt progredierende eller alvorlig sykdom. ATS 2020 gir ingen spesifikk dosering (retningslinjen er diagnostisk, ikke terapeutisk).</p>
+        </div>
+      </div></div>
+      <div class="beh-steg"><div class="num">2</div><div class="txt">
+        <strong>Metotreksат (MTX) 10–15 mg/uke</strong> som steroidsparende middel etter 3–6 mnd. Reduserer GK-dose og frekvens av recidiv.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 11</a>
+      </div></div>
+      <div class="beh-steg"><div class="num">3</div><div class="txt">
+        <strong>Infliksimab</strong> ved refraktær sykdom.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="beh-organ">
+    <h4>🫀 Kardial sarkoidose</h4>
+    <div class="steg">
+      <div class="beh-steg"><div class="num">1</div><div class="txt">
+        <strong>Prednisolon 40–60 mg/dag</strong> initialt ved aktiv inflammasjon (CMR/PET positiv). Gradvis nedtrapping over 12–24 måneder.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 12</a>
+        <div class="diskrepans-boks" style="margin-top:0.5rem">
+          <span class="label">⚠ Diskrepans — dose ved kardial sarkoidose</span>
+          <p>ERS 2021 anbefaler 40–60 mg/dag, og dette er i samsvar med de fleste internasjonale ekspertuttalelser. Svensk 2026 (kap. 12) er mer forsiktig og angir 30–40 mg/dag som startdose, med mulighet for opptrapping ved manglende respons. Differansen reflekterer manglende randomiserte data — begge tilnærminger er akseptable. Høyeste GK-dose anbefales ved livstruende arytmi eller alvorlig hjertesvikt.</p>
+        </div>
+      </div></div>
+      <div class="beh-steg"><div class="num">2</div><div class="txt">
+        <strong>ICD-vurdering</strong> ved LVEF &lt; 35 %, AV-blokk II–III, eller vedvarende VT uavhengig av inflammasjonsaktivitet.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 12</a>
+      </div></div>
+      <div class="beh-steg"><div class="num">3</div><div class="txt">
+        <strong>MTX eller azatioprin</strong> som steroidsparende alternativ — begrenset evidens ved kardial affeksjon, men brukes analogt med pulmonal.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="beh-organ">
+    <h4>🧠 Nevrosarkoidose</h4>
+    <div class="steg">
+      <div class="beh-steg"><div class="num">1</div><div class="txt">
+        <strong>Prednisolon 1 mg/kg/dag</strong> (opp til 60 mg) ved aktiv nevrosarkoidose. Høyere initiale doser enn ved pulmonal affeksjon.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 13</a>
+      </div></div>
+      <div class="beh-steg"><div class="num">2</div><div class="txt">
+        <strong>MTX eller azatioprin</strong> tidlig som steroidsparende (recidivhyppighet høy ved nevrosarkoidose — opp til 50 %).
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 13</a>
+      </div></div>
+      <div class="beh-steg"><div class="num">3</div><div class="txt">
+        <strong>Infliksimab</strong> ved terapisvikt — god evidens ved refraktær nevrosarkoidose.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <div class="diskrepans-boks" style="margin-top:0.5rem">
+          <span class="label">⚠ Diskrepans — biologisk behandling ved nevrosarkoidose</span>
+          <p>ERS 2021 anbefaler infliksimab som foretrukket biologisk middel (sterk anbefaling basert på observasjonsstudier). Svensk 2026 (kap. 13) nevner infliksimab og adalimumab som likeverdige alternativer ved terapisvikt. Ekspertgrupper internasjonalt foretrekker infliksimab fremfor adalimumab basert på mer robust evidens ved nevrosarkoidose — adalimumab benyttes der infliksimab er kontraindisert eller ikke tolereres.</p>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="beh-organ">
+    <h4>👁 Øyeaffeksjon</h4>
+    <div class="steg">
+      <div class="beh-steg"><div class="num">1</div><div class="txt">
+        <strong>Lokale kortikosteroider (øyedråper/injeksjon)</strong> ved anterior uveit.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 14</a>
+      </div></div>
+      <div class="beh-steg"><div class="num">2</div><div class="txt">
+        <strong>Systemisk prednisolon</strong> ved posterior uveit, panuveitt, optikusnevritt, eller manglende lokal respons.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+      </div></div>
+      <div class="beh-steg"><div class="num">3</div><div class="txt">
+        <strong>MTX eller infliksimab</strong> ved kronisk/residiverende øyesarkoidose.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 14</a>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="beh-organ">
+    <h4>🦴 Hud- og systemisk affeksjon (lupus pernio, hyperkalsemi)</h4>
+    <div class="steg">
+      <div class="beh-steg"><div class="num">1</div><div class="txt">
+        <strong>Prednisolon 10–20 mg/dag</strong> ved lupus pernio og systemisk sarkoidose med hyperkalsemi. Lavere startdoser enn ved pulmonal/nevro.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 15</a>
+      </div></div>
+      <div class="beh-steg"><div class="num">2</div><div class="txt">
+        <strong>Hydroksyklorokin 200–400 mg/dag</strong> — steroidsparende alternativ ved hudsarkoidose og hyperkalsemi. Reduserer 1,25-(OH)₂D₃-produksjon fra granulomer.
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+        <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 15</a>
+      </div></div>
+      <div class="beh-steg"><div class="num">3</div><div class="txt">
+        <strong>Infliksimab</strong> ved refraktær hudsarkoidose (spesielt lupus pernio).
+        <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOSEOVERSIKT -->
+<section id="doseoversikt">
+  <h2>📋 Doseoversikt — steroidsparende og biologisk</h2>
+
+  <h3>Metotreksаt (MTX) <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a> <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026</a></h3>
+  <div class="dose-kort">
+    <strong>10–15 mg/uke</strong> oralt eller subkutant.
+    <div class="meta">Folinsyre 5 mg dagen etter. Monitorering: blodstatus og leverenzymer hver 3. mnd. Kontraindikasjoner: nyresvikt (eGFR &lt; 30), graviditet, aktiv infeksjon, alkoholoverbruk.</div>
+    <div class="diskrepans-boks" style="margin-top:0.5rem">
+      <span class="label">⚠ Diskrepans — MTX-dose</span>
+      <p>ERS 2021 angir 10–15 mg/uke. Svensk 2026 (kap. 11) angir inntil 20 mg/uke ved behov, og presiserer at subkutan administrasjon gir bedre biotilgjengelighet og bør vurderes ved manglende effekt av oral MTX. Begge er i klinisk bruk; norsk praksis følger vanligvis 10–15 mg/uke som startdose med mulighet for opptrapping.</p>
+    </div>
+  </div>
+
+  <h3>Azatioprin <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a> <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026</a></h3>
+  <div class="dose-kort">
+    <strong>2–3 mg/kg/dag</strong> oralt.
+    <div class="meta">Test for TPMT-mangel (eller NUDT15-variant) før oppstart — risiko for alvorlig myelosuppresjon ved aktivitetsmangel. Monitorering: blodstatus hver 3. mnd. Alternativ til MTX ved intoleranse, nyresvikt eller kontraindikasjon.</div>
+  </div>
+
+  <h3>Hydroksyklorokin <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></h3>
+  <div class="dose-kort">
+    <strong>200–400 mg/dag</strong> (maks 5 mg/kg/dag, ideell kroppsvekt).
+    <div class="meta">Øyelege-screening ved langvarig bruk (klorokinstappes). Spesielt aktuelt ved hudsarkoidose og hyperkalsemi. Lav dokumentert effekt på pulmonal sarkoidose.</div>
+  </div>
+
+  <h3>Infliksimab (biologisk) <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></h3>
+  <div class="dose-kort">
+    <strong>5 mg/kg iv</strong> — uke 0, 2, 6, deretter hver 8. uke.
+    <div class="meta">Screening for latent TB (IGRA, Mantoux) og hepatitt B/C obligatorisk før oppstart. Kontraindisert ved aktiv infeksjon, hjertesvikt (NYHA III–IV), demyeliniserende sykdom.</div>
+    <div class="diskrepans-boks" style="margin-top:0.5rem">
+      <span class="label">⚠ Diskrepans — infliksimab vs. adalimumab</span>
+      <p>ERS 2021 anbefaler <strong>infliksimab som foretrukket TNF-hemmer</strong> ved sarkoidose, basert på randomisert kontrollert studie (Baughman 2006, Rossman 2006) og observasjonsstudier. Adalimumab har lavere evidensnivå (observasjonsstudier). Svensk 2026 (kap. 11) omtaler infliksimab og adalimumab som alternativer uten tydelig rangering — dette er en mildere formulering enn ERS 2021. I klinisk praksis og Norsk behandlingsveileder (NFL) velges infliksimab primært; adalimumab ved kontraindikasjon mot infusjonsbehandling.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SAF OG SFN -->
+<section id="saf-sfn">
+  <h2>🧠 SAF og SFN</h2>
+
+  <h3>Sarkoidoseassosiert fatigue (SAF)</h3>
+  <div class="alert info">
+    <span>😴</span>
+    <div>SAF rammer opptil 70 % av pasienter. Respons på glukokortikoider er variabel — noen bedres, andre forverres. Fatigue er ikke alene indikasjon for GK-oppstart.
+      <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a>
+      <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 17</a>
+    </div>
+  </div>
+  <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.9; color:var(--muted); font-size:0.9rem">
+    <li>Utelukk sekundære årsaker: anemi, hypotyreose, søvnapné, bivirkninger av behandling, depresjon <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026</a></li>
+    <li>Treningsbehandling (moderat aerob aktivitet) — god evidens ved SAF, anbefales ved stabil sykdom <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></li>
+    <li>Kognitiv atferdsterapi (KAT) — effektiv ved sarkoidoserelatert kronisk fatigue <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></li>
+    <li>Metotreksаt og adalimumab: begrenset positiv effekt på SAF i noen studier <a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></li>
+    <li>Deksametason (lavdose) kan forsøkes ved invalidiserende fatigue — ikke standard <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 17</a></li>
+  </ul>
+
+  <div class="diskrepans-boks">
+    <span class="label">⚠ Diskrepans — SAF-behandling</span>
+    <p>ERS 2021 vektlegger treningsbehandling og KAT som primære tiltak og er skeptisk til rutinemessig GK ved fatigue alene. Svensk 2026 (kap. 17) er mer åpne for å forsøke et kortvarig GK-kurs dersom fatigue er invalidiserende og andre årsaker er utelukket, men understreker at evidensgrunnlaget er svakt. Begge advarer mot å opprettholde GK-behandling utelukkende for fatigue-indikasjon.</p>
+  </div>
+
+  <h3>Liten-fiber-nevropati (SFN)</h3>
+  <div class="alert info">
+    <span>⚡</span>
+    <div>SFN gir brensende/stikkende smerte, nummenhet, autonom dysfunksjon. Diagnostiseres med hudbiopsi (intraepidermal nervefiber-tetthet) — ikke ved vanlig EMG/nevrografi.
+      <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 18</a>
+    </div>
+  </div>
+  <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.9; color:var(--muted); font-size:0.9rem">
+    <li>Immunmodulerende behandling (prednisolon, IvIG) gir effekt hos ~40 % ved aktiv sarkoidose <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026</a></li>
+    <li>IvIG — anbefalt ved invalidiserende SFN, spesielt ved manglende GK-respons <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 18</a></li>
+    <li>Symptomlindring: amitriptylin 10–50 mg, duloksetin 30–60 mg, pregabalin/gabapentin</li>
+    <li>Topikalt: lidokain-plaster, kapsaisin-krem (OBS: initialt forverring)</li>
+  </ul>
+</section>
+
+<!-- OPPFØLGING -->
+<section id="oppfolging">
+  <h2>📅 Oppfølging</h2>
+  <table class="ref-table">
+    <thead><tr><th>Tidsintervall</th><th>Undersøkelse</th><th>Formål</th><th>Kilde</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Hver 3–6 mnd (under behandling)</td>
+        <td>Spirometri (FVC, FEV₁, DLCO), rtg/CT thorax, klinisk vurdering</td>
+        <td>Behandlingsrespons, bivirkninger av GK</td>
+        <td><a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></td>
+      </tr>
+      <tr>
+        <td>Hver 3 mnd (MTX/azatioprin)</td>
+        <td>Blodstatus, kreatinin, leverenzymer</td>
+        <td>Toksisitetsovervåking</td>
+        <td><a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></td>
+      </tr>
+      <tr>
+        <td>Hvert år (stabil remisjon)</td>
+        <td>Klinisk vurdering ± spirometri ± CT</td>
+        <td>Recidivdeteksjon</td>
+        <td><a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026</a></td>
+      </tr>
+      <tr>
+        <td>Ved behandlingsstart</td>
+        <td>DEXA-skanning, vitamin D, kalsium</td>
+        <td>Osteoporoseprofylakse (ved forventet GK &gt; 3 mnd)</td>
+        <td><a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></td>
+      </tr>
+      <tr>
+        <td>Vurder ved alle</td>
+        <td>Øyelegeoppfølging 1 × /år</td>
+        <td>Stille uveit, GK-katarakt, klorokinstappes</td>
+        <td><a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a> <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026</a></td>
+      </tr>
+      <tr>
+        <td>Hjertekontroll</td>
+        <td>EKG, TTE – intervall etter klinisk risiko</td>
+        <td>Kardial affeksjon, SAPH</td>
+        <td><a class="kref" href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">ERS 2021</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="alert success" style="margin-top:0.75rem">
+    <span>✓</span>
+    <div><strong>Osteoporoseprofylakse</strong> — kalsium + D-vitamin og bisfosfonat ved GK-behandling &gt; 3 måneder. <strong>Merk:</strong> sarkoidose gir økt kalsiumsensitivitet via granulomers 1α-hydroksylase-aktivitet — kalsiumtilskudd kun med aktiv monitorering av S-Ca²⁺ og U-Ca. <a class="kref" href="https://www.slmf.se" target="_blank">Svensk 2026 kap. 11</a></div>
+  </div>
+
+  <div class="diskrepans-boks" style="margin-top:0.75rem">
+    <span class="label">⚠ Diskrepans — CT ved oppfølging</span>
+    <p>ERS 2021 anbefaler CT ved baseline og ved klinisk forverring, men ikke rutine-CT hvert år. Svensk 2026 (kap. 10) anbefaler CT ved behandlingsstart og ved manglende respons etter 6 måneder, og er mer restriktiv med gjentagende CT ved stabil sykdom (strålebelastning). Norsk praksis varierer mellom sentre — ved stabil remisjon etter avsluttet behandling er klinisk vurdering + spirometri oftest tilstrekkelig.</p>
+  </div>
+</section>
+
+<!-- KILDELISTE -->
+<section id="kilder">
+  <h2>📚 Kilder</h2>
+  <ul class="kilde-liste">
+    <li>
+      <span class="ktittel">ATS 2020</span> — American Thoracic Society Clinical Practice Guideline: Diagnosis and Detection of Sarcoidosis<br>
+      <span class="ref">Crouser ED et al. Am J Respir Crit Care Med. 2020;201(8):e26–e51</span><br>
+      <a href="https://doi.org/10.1164/rccm.202002-0251ST" target="_blank">doi:10.1164/rccm.202002-0251ST ↗</a>
+      <span style="color:var(--muted); font-size:0.78rem; margin-left:0.5rem">— primært diagnostikk; ingen behandlingsanbefalinger</span>
+    </li>
+    <li>
+      <span class="ktittel">ERS 2021</span> — European Respiratory Society Clinical Practice Guideline: Diagnosis and treatment of sarcoidosis<br>
+      <span class="ref">Valeyre D, Prasse A, Nunes H et al. Eur Respir J. 2021;58(6):2004079</span><br>
+      <a href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">doi:10.1183/13993003.00610-2021 ↗</a>
+      <span style="color:var(--muted); font-size:0.78rem; margin-left:0.5rem">— hoved­kilde for behandlingsanbefalinger</span>
+    </li>
+    <li>
+      <span class="ktittel">Svensk vårdprogram 2026</span> — Nationellt vårdprogram för sarkoidos<br>
+      <span class="ref">Svenska sällskapet för lung- och allergisjukdomar. September 2026.</span><br>
+      <a href="https://www.slmf.se" target="_blank">slmf.se ↗</a>
+      <span style="color:var(--muted); font-size:0.78rem; margin-left:0.5rem">— diskrepanser vs. ERS 2021 er merket i teksten</span>
+    </li>
+    <li>
+      <span class="ktittel">NFL veileder</span> — Norsk forening for lungemedisin, Veileder i lungemedisin — sarkoidose<br>
+      <span class="ref">Sist oppdatert 2023.</span><br>
+      <a href="https://legeforeningen.no/fagmed/norsk-forening-for-lungemedisin/veileder/" target="_blank">legeforeningen.no ↗</a>
+    </li>
+    <li>
+      <span class="ktittel">Baughman 2006</span> — Infliksimab therapy in patients with chronic sarcoidosis and pulmonary involvement (RCT)<br>
+      <span class="ref">Baughman RP et al. Chest. 2006;130(4):1181–1190</span><br>
+      <a href="https://doi.org/10.1378/chest.130.4.1181" target="_blank">doi:10.1378/chest.130.4.1181 ↗</a>
+    </li>
+    <li>
+      <span class="ktittel">Rossman 2006</span> — A double-blinded, randomized placebo-controlled trial of infliximab in subjects with active pulmonary sarcoidosis<br>
+      <span class="ref">Rossman MD et al. Sarcoidosis Vasc Diffuse Lung Dis. 2006;23(3):201–208</span>
+    </li>
+  </ul>
+</section>
+
+</div><!-- /innhold -->
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="toc">
+    <section>
+      <h2>📋 Denne siden</h2>
+      <ul>
+        <li><a href="#behandling">Behandling — oversikt</a></li>
+        <li><a href="#per-organ">Per organ</a></li>
+        <li><a href="#doseoversikt">Doseoversikt</a></li>
+        <li><a href="#saf-sfn">SAF og SFN</a></li>
+        <li><a href="#oppfolging">Oppfølging</a></li>
+        <li><a href="#kilder">Kilder</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>⚠ Diskrepanser</h2>
+      <ul style="list-style:none; padding:0; font-size:0.82rem; color:var(--muted)">
+        <li style="padding:0.3rem 0; border-bottom:1px solid var(--surface2)"><a href="#behandling" style="color:var(--warn); text-decoration:none">↓ Behandlingsvarighet</a> — ERS vs. Svensk 2026</li>
+        <li style="padding:0.3rem 0; border-bottom:1px solid var(--surface2)"><a href="#per-organ" style="color:var(--warn); text-decoration:none">↓ Pulmonal startdose</a> — 20–40 vs. 20–30 mg</li>
+        <li style="padding:0.3rem 0; border-bottom:1px solid var(--surface2)"><a href="#per-organ" style="color:var(--warn); text-decoration:none">↓ Kardial startdose</a> — 40–60 vs. 30–40 mg</li>
+        <li style="padding:0.3rem 0; border-bottom:1px solid var(--surface2)"><a href="#per-organ" style="color:var(--warn); text-decoration:none">↓ Biologisk nevrosark.</a> — infliksimab vs. likestilt</li>
+        <li style="padding:0.3rem 0; border-bottom:1px solid var(--surface2)"><a href="#doseoversikt" style="color:var(--warn); text-decoration:none">↓ MTX-dose</a> — 15 vs. inntil 20 mg/uke</li>
+        <li style="padding:0.3rem 0; border-bottom:1px solid var(--surface2)"><a href="#doseoversikt" style="color:var(--warn); text-decoration:none">↓ Infliksimab vs. adalimumab</a></li>
+        <li style="padding:0.3rem 0; border-bottom:1px solid var(--surface2)"><a href="#saf-sfn" style="color:var(--warn); text-decoration:none">↓ SAF — GK-bruk</a></li>
+        <li style="padding:0.3rem 0"><a href="#oppfolging" style="color:var(--warn); text-decoration:none">↓ CT-intervall ved remisjon</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🔗 Andre sider</h2>
+      <ul class="kilde-liste">
+        <li><a href="bakgrunn.html">← Bakgrunn og symptomer</a></li>
+        <li><a href="diagnostikk.html">← Diagnostikk</a></li>
+        <li><a href="./">← Sarkoidose oversikt</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>⚡ Nøkkelpunkter</h2>
       <div class="alert warn">
         <span>⚠</span>
-        <div><strong>Behandling er ikke alltid nødvendig.</strong> Over halvparten av stadium I–II remitterer spontant. Behandling indiseres ved truende organskade, symptomgivende hyperkalsemi, progressiv sykdom, eller vesentlig redusert livskvalitet.</div>
+        <div>Behandle kun ved truende organskade eller symptomgivende sykdom</div>
+      </div>
+      <div class="alert success">
+        <span>✓</span>
+        <div>GK er hjørnesteinen. MTX steroidsparende. Infliksimab ved terapisvikt</div>
       </div>
       <div class="alert info">
-        <span>ℹ</span>
-        <div><strong>Behandlingsindikasjon:</strong> Progressiv lungefunksjonssvikt · Kardial sarkoidose · Nevrosarkoidose · Øyeaffeksjon uten respons på lokalt · Hyperkalsemi · Hyperkalsiuri med nefrokalsinoserisiko · Leversvikt · Hud (lupus pernio) · Invalidiserende symptomer</div>
+        <span>🦴</span>
+        <div>Osteoporoseprofylakse ved GK &gt; 3 mnd — forsiktig med Ca²⁺ pga. hyperkalsemi-risiko</div>
       </div>
-
-      <h3>Generelle prinsipper</h3>
-      <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li>Start behandling ved symptomgivende eller progressiv sykdom — ikke ved stabile, asymptomatiske funn</li>
-        <li>Glukokortikoider (GK) er hjørnesteinen — laveste effektive dose, gradvis nedtrapping</li>
-        <li>Steroidsparende midler ved langtidsbehandling, steroidavhengighet eller intoleranse</li>
-        <li>Biologisk behandling (infliksimab) ved terapisvikt eller refraktær sykdom</li>
-        <li>Behandlingsvarighet minimum 12–24 måneder ved pulmonal sarkoidose</li>
-      </ul>
-    </section>
-
-    <!-- PER ORGAN -->
-    <section id="per-organ">
-      <h2>🫁 Behandling per organ</h2>
-
-      <div class="beh-organ">
-        <h4>🫁 Pulmonal sarkoidose</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>Prednisolon 20–40 mg/dag</strong> initialt, nedtrapping over 6–12 måneder til vedlikeholdsdose 5–10 mg/dag. Totalt minimum 12–24 måneder ved parenkymaffeksjon.</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>Metotreksат (MTX) 10–15 mg/uke</strong> som steroidsparende middel etter 3–6 mnd. Reduserer GK-dose og frekvens av recidiv.</div></div>
-          <div class="beh-steg"><div class="num">3</div><div><strong>Infliksimab</strong> ved refraktær sykdom (se nedenfor).</div></div>
-        </div>
-      </div>
-
-      <div class="beh-organ">
-        <h4>🫀 Kardial sarkoidose</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>Prednisolon 40–60 mg/dag</strong> initialt ved aktiv inflammasjon (CMR/PET positiv). Gradvis nedtrapping over 12–24 måneder.</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>ICD-vurdering</strong> ved LVEF &lt; 35 %, AV-blokk II–III, eller vedvarende VT uavhengig av inflammasjonsaktivitet.</div></div>
-          <div class="beh-steg"><div class="num">3</div><div><strong>MTX eller azatioprin</strong> som steroidsparende alternativ — begrenset evidens ved kardial affeksjon, men brukes analogt med pulmonal.</div></div>
-        </div>
-      </div>
-
-      <div class="beh-organ">
-        <h4>🧠 Nevrosarkoidose</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>Prednisolon 1 mg/kg/dag</strong> (opp til 60 mg) ved aktiv nevrosarkoidose. Høyere initiale doser enn ved pulmonal affeksjon.</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>MTX eller azatioprin</strong> tidlig som steroidsparende (recidivhyppighet høy ved nevrosarkoidose).</div></div>
-          <div class="beh-steg"><div class="num">3</div><div><strong>Infliksimab</strong> ved terapisvikt — god evidens ved refraktær nevrosarkoidose.</div></div>
-        </div>
-      </div>
-
-      <div class="beh-organ">
-        <h4>👁 Øyeaffeksjon</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>Lokale kortikosteroider (øyedråper/injeksjon)</strong> ved anterior uveit.</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>Systemisk prednisolon</strong> ved posterior uveit, panuveitt, optikusnevritt, eller manglende lokal respons.</div></div>
-          <div class="beh-steg"><div class="num">3</div><div><strong>MTX eller infliksimab</strong> ved kronisk/residiverende øyesarkoidose.</div></div>
-        </div>
-      </div>
-
-      <div class="beh-organ">
-        <h4>🦴 Hud- og systemisk affeksjon (lupus pernio, hyperkalsemi)</h4>
-        <div class="steg">
-          <div class="beh-steg"><div class="num">1</div><div><strong>Prednisolon 10–20 mg/dag</strong> ved lupus pernio og systemisk sarkoidose med hyperkalsemi. Lavere startdoser enn ved pulmonal/nevro.</div></div>
-          <div class="beh-steg"><div class="num">2</div><div><strong>Hydroksyklorokin 200–400 mg/dag</strong> — steroidsparende alternativ ved hudsarkoidose og hyperkalsemi. Reduserer 1,25-(OH)₂D₃-produksjon.</div></div>
-          <div class="beh-steg"><div class="num">3</div><div><strong>Infliksimab</strong> ved refraktær hudsarkoidose (spesielt lupus pernio).</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- DOSEOVERSIKT -->
-    <section id="doseoversikt">
-      <h2>📋 Doseoversikt — steroidsparende og biologisk</h2>
-
-      <h3>Metotreksат (MTX)</h3>
-      <div class="dose-kort">
-        <strong>10–15 mg/uke</strong> <span>oralt eller subkutant. Folinsyre 5 mg dagen etter. Monitorering: blodstatus og leverenzymer hver 3. mnd. Kontraindikasjoner: nyresvikt (eGFR &lt; 30), graviditet, aktiv infeksjon, alkoholoverbruk.</span>
-      </div>
-
-      <h3>Azatioprin</h3>
-      <div class="dose-kort">
-        <strong>2–3 mg/kg/dag</strong> <span>oralt. Test for TPMT-mangel før oppstart (risiko for alvorlig myelosuppresjon). Monitorering: blodstatus hver 3. mnd. Alternativ til MTX ved intoleranse eller kontraindikasjon.</span>
-      </div>
-
-      <h3>Hydroksyklorokin</h3>
-      <div class="dose-kort">
-        <strong>200–400 mg/dag</strong> <span>(maks 5 mg/kg/dag). Øyelege-screening ved langvarig bruk (klorokinstappes). Spesielt aktuelt ved hudsarkoidose og hyperkalsemi.</span>
-      </div>
-
-      <h3>Infliksimab (biologisk)</h3>
-      <div class="dose-kort">
-        <strong>5 mg/kg iv</strong> <span>uke 0, 2, 6 — deretter hver 8. uke. Screening for latent TB (IGRA, Mantoux) og hepatitt B/C obligatorisk før oppstart. Kontraindisert ved aktiv infeksjon, hjertesvikt (NYHA III–IV), demyeliniserende sykdom. Infliksimab overlegent adalimumab ved sarkoidose (ERS 2021).</span>
-      </div>
-    </section>
-
-    <!-- SAF OG SFN -->
-    <section id="saf-sfn">
-      <h2>🧠 SAF og SFN</h2>
-
-      <h3>Sarkoidoseassosiert fatigue (SAF)</h3>
       <div class="alert info">
         <span>😴</span>
-        <div>SAF rammer opptil 70 % av pasienter. Respons på glukokortikoider er variabel — noen bedres, andre forverres. Fatigue er ikke alene indikasjon for GK-oppstart.</div>
-      </div>
-      <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li>Utelukk sekundære årsaker: anemi, hypotyreose, søvnapné, bivirkninger av behandling, depresjon</li>
-        <li>Treningsbehandling (moderat aerob aktivitet) har god evidens ved SAF — anbefales ved stabil sykdom</li>
-        <li>Kognitiv atferdsterapi (KAT) — effektiv ved sarkoidoserelatert kronisk fatigue</li>
-        <li>Metotreksаt og adalimumab: begrenset positiv effekt på SAF i noen studier</li>
-        <li>Deksametason (lavdose) kan forsøkes ved invalidiserende fatigue — ikke standard</li>
-      </ul>
-
-      <h3>Liten-fiber-nevropati (SFN)</h3>
-      <div class="alert info">
-        <span>⚡</span>
-        <div>SFN gir brensende/stikkende smerte, nummenhet, autonom dysfunksjon. Diagnostiseres med hudbiopsi (intraepidermal nervefiber-tetthet) — ikke ved vanlig EMG.</div>
-      </div>
-      <ul style="margin:0.4rem 0 0.75rem 1.2rem; line-height:1.7">
-        <li>Immunmodulerende behandling (prednisolon, IvIG) gir effekt hos ~40 % av SFN-pasienter med aktiv sarkoidose</li>
-        <li>IvIG (intravenøs immunglobulin) — anbefalt ved invalidiserende SFN, spesielt ved manglende GK-respons</li>
-        <li>Symptomlindring: amitriptylin 10–50 mg, duloksetin 30–60 mg, pregabalin/gabapentin</li>
-        <li>Topikalt: lidokain-plaster, kapsaisin-krem (OBS: initialt forverring)</li>
-      </ul>
-    </section>
-
-    <!-- OPPFØLGING -->
-    <section id="oppfolging">
-      <h2>📅 Oppfølging</h2>
-      <table class="ref-table">
-        <thead><tr><th>Tidsintervall</th><th>Undersøkelse</th><th>Formål</th></tr></thead>
-        <tbody>
-          <tr><td>Hver 3–6 mnd (under behandling)</td><td>Spirometri (FVC, FEV₁, DLCO), rtg/CT thorax, klinisk vurdering</td><td>Behandlingsrespons, bivirkninger av GK</td></tr>
-          <tr><td>Hver 3 mnd (MTX/azatioprin)</td><td>Blodstatus, kreatinin, leverenzymer</td><td>Toksisitetsovervåking</td></tr>
-          <tr><td>Hvert år (stabil remisjon)</td><td>Klinisk vurdering ± spirometri ± CT</td><td>Recidivdeteksjon</td></tr>
-          <tr><td>Ved behandlingsstart</td><td>DEXA-skanning, vitamin D, kalsium</td><td>Osteoporoseprofylakse (ved forventet GK &gt; 3 mnd)</td></tr>
-          <tr><td>Vurder ved alle</td><td>Øyelegeoppfølging 1 × /år</td><td>Stille uveit, GK-katarakt, klorokinstappes</td></tr>
-          <tr><td>Hjertekontroll</td><td>EKG, TTE – intervall etter klinisk risiko</td><td>Kardial affeksjon, SAPH</td></tr>
-        </tbody>
-      </table>
-      <div class="alert success" style="margin-top:0.75rem">
-        <span>✓</span>
-        <div><strong>Osteoporoseprofylakse</strong> — kalsium + D-vitamin og bisfosfonat ved GK-behandling &gt; 3 måneder. Husk: sarkoidose gir økt kalsiumsensitivitet — kalsiumtilskudd med forsiktighet og monitorering av S-Ca²⁺.</div>
+        <div>SAF: trening og KAT. SFN: IvIG og symptomlindring</div>
       </div>
     </section>
-
-    <!-- KILDELISTE -->
-    <section id="kilder">
-      <h2>📚 Kilder</h2>
-      <ul class="kilde-liste">
-        <li>
-          <strong>ATS 2020</strong> — American Thoracic Society Clinical Practice Guideline<br>
-          Diagnosis and Detection of Sarcoidosis<br>
-          <span class="ref">Crouser ED et al. Am J Respir Crit Care Med. 2020;201(8):e26–e51</span><br>
-          <a href="https://doi.org/10.1164/rccm.202002-0251ST" target="_blank">doi:10.1164/rccm.202002-0251ST →</a>
-        </li>
-        <li>
-          <strong>ERS 2021</strong> — European Respiratory Society Clinical Practice Guideline<br>
-          Diagnosis of exacerbations and treatment of sarcoidosis<br>
-          <span class="ref">Valeyre D et al. Eur Respir J. 2021</span><br>
-          <a href="https://doi.org/10.1183/13993003.00610-2021" target="_blank">doi:10.1183/13993003.00610-2021 →</a>
-        </li>
-        <li>
-          <strong>Svensk vårdprogram 2026</strong><br>
-          Nationellt vårdprogram för sarkoidos<br>
-          <span class="ref">Svenska sällskapet för lung- och allergisjukdomar. September 2026.</span><br>
-          <a href="https://www.slmf.se" target="_blank">slmf.se →</a>
-        </li>
-        <li>
-          <strong>NFL (Norsk forening for lungemedisin)</strong><br>
-          Veileder i lungemedisin — sarkoidose<br>
-          <span class="ref">Sist oppdatert 2023.</span><br>
-          <a href="https://legeforeningen.no/fagmed/norsk-forening-for-lungemedisin/veileder/" target="_blank">legeforeningen.no →</a>
-        </li>
-        <li>
-          <strong>DETECTION-SAR I (RCT 2026)</strong><br>
-          EBUS-TBMC vs. kombinasjon TBNA+EBB+TBLB ved sarkoidose<br>
-          <span class="ref">Multicenter RCT. Publisert 2026 — bekrefter TBMC som primærvalg der kompetansen finnes.</span>
-        </li>
-        <li>
-          <strong>Deng 2026 (nettverksmetaanalyse)</strong><br>
-          EBUS-teknikker ved sarkoidose — komparativ effekt<br>
-          <span class="ref">Deng et al. 15 studier, 1316 pasienter. 2026.</span>
-        </li>
-        <li>
-          <strong>Beattie (Ann Am Thorac Soc)</strong><br>
-          EBUS-TBMC sikkerhetsprofil og yield ved mediastinal lymfadenopati<br>
-          <span class="ref">Beattie J et al. Ann Am Thorac Soc. 2025.</span><br>
-          <a href="https://doi.org/10.1513/AnnalsATS.202411-1163RL" target="_blank">doi:10.1513/AnnalsATS.202411-1163RL →</a>
-        </li>
-        <li>
-          <strong>ERS/ESGE/ESTS 2026</strong><br>
-          European guideline on EBUS — søkeslutt april 2025 (pre-DETECTION-SAR I)<br>
-          <span class="ref">Anbefaler ikke EBUS-TBMC som rutine; oppdatering ventes.</span>
-        </li>
-      </ul>
-    </section>
-
-  </div><!-- /innhold -->
-
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="toc">
-      <section>
-        <h2>📋 Denne siden</h2>
-        <ul>
-          <li><a href="#behandling">Behandling — oversikt</a></li>
-          <li><a href="#per-organ">Behandling per organ</a></li>
-          <li><a href="#doseoversikt">Doseoversikt</a></li>
-          <li><a href="#saf-sfn">SAF og SFN</a></li>
-          <li><a href="#oppfolging">Oppfølging</a></li>
-          <li><a href="#kilder">Kilder</a></li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>🔗 Andre sider</h2>
-        <ul class="kilde-liste">
-          <li><a href="bakgrunn.html">← Bakgrunn og symptomer</a></li>
-          <li><a href="diagnostikk.html">← Diagnostikk</a></li>
-          <li><a href="./">← Sarkoidose oversikt</a></li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>⚡ Nøkkelpunkter</h2>
-        <div class="alert warn">
-          <span>⚠</span>
-          <div>Behandle kun ved truende organskade eller symptomgivende sykdom</div>
-        </div>
-        <div class="alert success">
-          <span>✓</span>
-          <div>GK er hjørnesteinen. MTX som steroidsparende. Infliksimab ved terapisvikt</div>
-        </div>
-        <div class="alert info">
-          <span>🦴</span>
-          <div>Osteoporoseprofylakse ved GK &gt; 3 mnd — forsiktig med Ca²⁺ pga. hyperkalsemi-risiko</div>
-        </div>
-        <div class="alert info">
-          <span>😴</span>
-          <div>SAF: treningsbehandling og KAT er effektivt. SFN: IvIG og symptomlindring</div>
-        </div>
-      </section>
-    </div>
-  </aside>
+  </div>
+</aside>
 </main>
 
 </body>
