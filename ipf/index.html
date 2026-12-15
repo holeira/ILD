@@ -99,6 +99,15 @@
   footer { background: var(--blå); color: rgba(255,255,255,0.75); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
   footer a { color: rgba(255,255,255,0.9); }
 
+  /* ALGORITME */
+  .algsub { color: #64748b; font-size: 0.88rem; margin: -0.3rem 0 0.6rem; }
+  .algkilder { font-size: 0.82rem; color: #64748b; margin-bottom: 0.8rem; }
+  .algkilder summary { cursor: pointer; }
+  table.alg td.lm { white-space: normal; width: 17%; }
+  table.alg td:nth-child(2) { font-weight: 600; width: 22%; }
+  table.alg td:nth-child(3) { width: 24%; }
+  table.alg tr.grp td { background: var(--lyseblå) !important; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--mellomblå); }
+
   /* KILDELENKER */
   .kref { font-size: 0.75rem; vertical-align: super; color: var(--mellomblå); font-weight: 600; white-space: nowrap; }
 
@@ -141,6 +150,7 @@
 <nav>
   <a href="#oversikt">Oversikt</a>
   <a href="#diagnostikk">Diagnostikk</a>
+  <a href="#algoritme">Algoritme</a>
   <a href="#behandling">Behandling IPF</a>
   <a href="#nerandomilast">Nerandomilast</a>
   <a href="#ppf">PPF</a>
@@ -210,6 +220,36 @@
       <li><strong>Kryobiopsi:</strong> Forslaget støtter praksis ved flere norske universitetssykehus. Det forutsetter erfaring med prosedyren og erfarne patologer i MDT. Kryobiopsier er mindre enn kirurgiske biopsier, så graden av histologisk UIP-sikkerhet må veies sammen med klinikk og radiologi. Kirurgisk biopsi er fortsatt primærmetode ved flere norske sentre med ILD-kompetanse.</li>
       <li><strong>AEF/SRIF:</strong> Airspace enlargement with fibrosis (røykerelatert interstitiell fibrose) nevnes for første gang som eget mønster som må skilles fra bikake ved UIP. Den er ikke IPF og skal ikke behandles som IPF. Skillet mot kombinert fibrose og emfysem (CPFE), som i mange tilfeller behandles som samtidig emfysem og IPF, kan være krevende.</li>
     </ul>
+  </div>
+</section>
+
+<section id="algoritme">
+  <h2>Behandlingsalgoritme: IPF og PPF</h2>
+  <p class="algsub">Foretrukket legemiddel etter Sykehusinnkjøps anbefaling, avtaleperiode 01.07.2026–31.08.2027</p>
+  <details class="algkilder"><summary>Sist oppdatert 15. desember 2026 og kilder</summary><p>Kilder: Sykehusinnkjøp HF, anbefaling for IPF og PPF/PF-ILD, revisjon 1 av 03.08.2026<span class="kref">[10]</span>. ATS/ERS/JRS/ALAT 2022<span class="kref">[1]</span>. NFL Kvalitetsutvalgets vurdering<span class="kref">[9]</span>. EMA og Nye metoder for nerandomilast<span class="kref">[2,3]</span>. Rangering, status og avtale endrer seg og skal kontrolleres mot Sykehusinnkjøp og Nye metoder.</p></details>
+  <p><strong>Rangeringen for 1. linje skal følges.</strong> Hvis det rimeligste legemidlet ikke kan brukes av medisinske grunner, skal grunnen dokumenteres i journalen.<span class="kref">[10]</span> Diagnose og indikasjon avklares først i MDT. Behandling med nerandomilast skal startes av lege med erfaring i IPF/PPF.<span class="kref">[2]</span> Doser og titrering: se preparatomtalen.</p>
+  <div class="tbl-wrap">
+    <table class="alg">
+      <thead><tr><th>Situasjon</th><th>1. valg</th><th>Alternativer og senere</th><th>Merknad</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="4">IPF</td></tr>
+        <tr><td class="lm">Diagnose uavklart etter klinikk og radiologi</td><td>MDT-vurdering. Sannsynlig UIP gir IPF-diagnose uten histologi ved forenlig klinikk</td><td>Kryobiopsi som akseptabelt alternativ til kirurgisk biopsi ved sentre med erfaring</td><td>Betinget anbefaling, svært lav evidens.<span class="kref">[1,9]</span> Se <a href="#diagnostikk">diagnostikk</a></td></tr>
+        <tr><td class="lm">IPF bekreftet: antifibrotisk behandling</td><td><strong>Pirfenidon</strong>: Accord, deretter Medical Valley, deretter Teva</td><td>Nintedanib: Accord, Sandoz, Zentiva, Viatris (4.–7. valg). Pirfenidon Sandoz (8. valg). Ofev (9. valg)</td><td>Pirfenidon Newbury er ikke anbefalt (ingen avtale, makspris). H-resept, og apoteket bytter til generika med lavest avtalepris.<span class="kref">[10]</span> Bivirkninger: <a href="#behandling">se tabell</a></td></tr>
+        <tr><td class="lm">IPF: nerandomilast</td><td>Ikke innført i Norge</td><td>–</td><td>EU-godkjent 15.07.2026. Meldt inn til Nye metoder, ID2025_076. Står ikke i Sykehusinnkjøps rangering.<span class="kref">[2,3,6,10]</span> Se <a href="#nerandomilast">nerandomilast</a></td></tr>
+        <tr><td class="lm">Tiltak som ikke anbefales</td><td>Antacida og antirefluks-kirurgi for å bedre respiratoriske utfall</td><td>–</td><td>Betinget mot, svært lav evidens.<span class="kref">[1]</span></td></tr>
+        <tr><td class="lm">Akutt forverring</td><td>Kortikosteroider kan brukes</td><td>Mekanisk ventilasjon anbefales ikke for de fleste med respirasjonssvikt</td><td>Ikke gradert anbefaling. Vurder tidlig palliativ tilnærming og transplantasjonsvurdering.<span class="kref">[1]</span></td></tr>
+        <tr class="grp"><td colspan="4">PPF / PF-ILD (fibroserende ILD som ikke er IPF)</td></tr>
+        <tr><td class="lm">Progresjon til tross for standardbehandling av underliggende sykdom</td><td><strong>Nintedanib</strong>: Accord, deretter Sandoz, Zentiva, Viatris</td><td>Ofev (5. valg). Pirfenidon står ikke i anbefalingen og er off-label</td><td>Bare nintedanib er anbefalt.<span class="kref">[10]</span> Indikasjon og refusjon i Norge følger PF-ILD (INBUILD), ikke PPF-definisjonen.<span class="kref">[9]</span> Se <a href="#ppf">PPF</a></td></tr>
+        <tr><td class="lm">Standardbehandling før antifibrotika</td><td>Behandling av underliggende sykdom, fjerning av eksponering eller observasjon, avhengig av diagnose</td><td>Immunsuppresjon: se <a href="../ctd-ild/">CTD-ILD</a> og <a href="../hp/">HP</a></td><td>Retningslinjen har ingen spesifikk anbefaling om immunsuppresjon ved PPF. Sekvensering er et forskningsbehov.<span class="kref">[1]</span></td></tr>
+        <tr><td class="lm">PPF: nerandomilast</td><td>Ikke innført i Norge</td><td>–</td><td>EU-indisert ved PPF. Meldt inn til Nye metoder, ID2025_077.<span class="kref">[2,3]</span></td></tr>
+        <tr class="grp"><td colspan="4">Alle pasienter med progressiv fibrose</td></tr>
+        <tr><td class="lm">Lungetransplantasjon</td><td>Tidlig henvisning til Lungeavdelingen, OUS Rikshospitalet</td><td>–</td><td>Progresjon veier tyngre enn diagnose. Se <a href="#transplantasjon">kriterier</a>.<span class="kref">[5]</span></td></tr>
+        <tr><td class="lm">Støttebehandling</td><td>Lungerehabilitering</td><td>Morfin ved dyspné, oksygen ved hypoksemi, tidlig palliativ dialog ved avansert sykdom</td><td><span class="kref">[8]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="obs">
+    <strong>Merk:</strong> Dette er en sammenstilling av kildene over og ikke en nasjonal retningslinje. Rangeringen er et innkjøpsvedtak og sier ikke noe om klinisk effekt mellom legemidlene. Nye metoder-status skal kontrolleres før bruk.
   </div>
 </section>
 
