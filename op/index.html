@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Organiserende pneumoni (OP) — Lungemedisinsk avdeling, St. Olavs hospital</title>
+<style>
+  :root {
+    --blå: #1a3a5c;
+    --mellomblå: #2563a8;
+    --lyseblå: #dbeafe;
+    --grønn: #166534;
+    --lysgrønn: #dcfce7;
+    --rød: #991b1b;
+    --lysrød: #fee2e2;
+    --gul: #92400e;
+    --lysgul: #fef3c7;
+    --grå: #374151;
+    --lysgrå: #f3f4f6;
+    --kant: #e5e7eb;
+    --lilla: #5b21b6;
+    --lyslilla: #ede9fe;
+    --teal: #0f766e;
+    --lysteal: #ccfbf1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--grå); background: #f8fafc; line-height: 1.6; }
+
+  /* HEADER */
+  header { background: var(--blå); color: white; padding: 2rem 1.5rem 1.5rem; }
+  .breadcrumb { font-size: 0.82rem; opacity: 0.75; margin-bottom: 0.5rem; }
+  .breadcrumb a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  header h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.4rem; }
+  header .sub { font-size: 0.95rem; opacity: 0.85; }
+  .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; font-size: 0.78rem; padding: 0.2rem 0.75rem; }
+
+  /* NAV */
+  nav { background: var(--mellomblå); display: flex; flex-wrap: wrap; }
+  nav a { color: white; text-decoration: none; padding: 0.6rem 0.9rem; font-size: 0.83rem; opacity: 0.85; transition: background 0.15s; }
+  nav a:hover { background: rgba(255,255,255,0.15); opacity: 1; }
+
+  /* KI-VARSEL */
+  .ki-varsel { color: #b42318; background: #fef3f2; border-left: 4px solid #d92d20; border-radius: 4px; padding: 6px 10px; margin: 6px 0 10px; font-size: 14px; font-weight: 600; }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  section { margin-bottom: 2.5rem; }
+  h2 { font-size: 1.2rem; color: var(--blå); font-weight: 700; border-bottom: 2px solid var(--mellomblå); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+  h3 { font-size: 0.98rem; font-weight: 700; color: var(--blå); margin: 1.1rem 0 0.4rem; }
+  p { margin-bottom: 0.6rem; font-size: 0.93rem; }
+  ul { padding-left: 1.4rem; margin-bottom: 0.6rem; font-size: 0.93rem; }
+  li { margin-bottom: 0.25rem; }
+  a { color: var(--mellomblå); }
+
+  /* BOKSTYPER */
+  .advarsel { background: var(--lysrød); border-left: 4px solid #dc2626; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .info { background: var(--lyseblå); border-left: 4px solid var(--mellomblå); border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .ok { background: var(--lysgrønn); border-left: 4px solid #16a34a; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .obs { background: var(--lysgul); border-left: 4px solid #d97706; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+
+  /* KORTGRID */
+  .kortgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .kort { background: white; border: 1px solid var(--kant); border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-size: 0.91rem; }
+  .kort-tittel { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--kant); padding-bottom: 0.35rem; }
+  .kt-blå .kort-tittel { color: var(--mellomblå); }
+  .kt-grønn .kort-tittel { color: var(--grønn); }
+  .kt-lilla .kort-tittel { color: var(--lilla); }
+  .kt-teal .kort-tittel { color: var(--teal); }
+  .kt-rød .kort-tittel { color: var(--rød); }
+
+  /* FANER */
+  .fanerekke { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0; border-bottom: 2px solid var(--kant); }
+  .fane { background: var(--lysgrå); border: 1px solid var(--kant); border-bottom: none; border-radius: 6px 6px 0 0; padding: 0.5rem 1rem; cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--grå); transition: all 0.15s; }
+  .fane.aktiv { background: var(--mellomblå); color: white; border-color: var(--mellomblå); }
+  .faneinnhold { display: none; background: white; border: 1px solid var(--kant); border-top: none; border-radius: 0 0 8px 8px; padding: 1.2rem; margin-bottom: 1rem; }
+  .faneinnhold.aktiv { display: block; }
+
+  /* TABELL */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 1rem; }
+  table { border-collapse: collapse; width: 100%; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.07); font-size: 0.87rem; }
+  th { background: var(--blå); color: white; text-align: left; padding: 0.6rem 0.85rem; }
+  td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--kant); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  .lm { font-weight: 600; color: var(--blå); white-space: nowrap; }
+
+  /* ALGORITME */
+  .algo { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 1rem; }
+  .trinn { display: flex; align-items: stretch; }
+  .tnum { background: var(--mellomblå); color: white; font-weight: 700; min-width: 2.4rem; display: flex; align-items: center; justify-content: center; border-radius: 6px 0 0 6px; font-size: 0.95rem; }
+  .tboks { background: white; border: 1px solid var(--kant); border-left: none; padding: 0.85rem 1rem; flex: 1; border-radius: 0 6px 6px 0; font-size: 0.91rem; }
+  .tboks h3 { margin-top: 0; color: var(--mellomblå); font-size: 0.95rem; }
+  .pil { text-align: center; color: #94a3b8; font-size: 1.1rem; line-height: 1.2; }
+
+  /* FOOTER */
+  footer { background: var(--blå); color: rgba(255,255,255,0.75); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+  footer a { color: rgba(255,255,255,0.9); }
+
+  /* KILDELENKER */
+  .kref { font-size: 0.75rem; vertical-align: super; color: var(--mellomblå); font-weight: 600; white-space: nowrap; }
+
+  @media (max-width:600px) {
+    header h1 { font-size: 1.25rem; }
+    nav a { padding: 0.5rem 0.6rem; font-size: 0.78rem; }
+    .kortgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="gn" aria-label="Fagressurser"><style>
+.gn{background:#0f2535;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1}
+.gn ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1180px;display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.gn li{margin:0;display:flex;align-items:stretch}
+.gn a{display:flex;align-items:center;padding:9px 13px;color:#9bb8cc;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gn a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.gn a[aria-current="page"]{color:#fff;font-weight:700;border-bottom-color:#7fb6dd;background:rgba(255,255,255,.04)}
+.gn a[aria-current="section"]{color:#dce9f2;font-weight:600;border-bottom-color:#4a90c4}
+.gn .sep{display:flex;align-items:center;padding:0 2px;color:#2a4a60;font-size:18px;user-select:none}
+.gn .sub{font-size:13px;padding:9px 11px}
+.gn a[aria-current="page"].sub{color:#fff;background:#1a3a5c;border-bottom-color:#7fb6dd;border-radius:4px 4px 0 0}
+@media print{.gn{display:none}}
+</style><ul><li><a href="https://holeira.github.io/Fagressurser/" >Fagressurser</a></li><li><a href="https://holeira.github.io/Lungekreft/" >Lungekreft</a></li><li><a href="https://holeira.github.io/Lungeinfeksjoner/" >Lungeinfeksjoner</a></li><li><a href="https://holeira.github.io/ILD/" aria-current="section">ILD</a></li><li class="sep" aria-hidden="true">›</li><li><a href="https://holeira.github.io/ILD/ctd-ild/" class="sub" >CTD-ILD / IIM-ILD / RP-ILD</a></li><li><a href="https://holeira.github.io/ILD/hp/" class="sub" >Hypersensitivitetspneumonitt</a></li><li><a href="https://holeira.github.io/ILD/op/" class="sub" aria-current="page">Organiserende pneumoni</a></li></ul></nav>
+
+<header>
+  <div class="breadcrumb"><a href="../">← ILD-portalen</a></div>
+  <h1>Organiserende pneumoni (OP)</h1>
+  <p class="ki-varsel" role="note">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p>
+  <div class="sub">Kryptogen (COP) og sekundær OP — utredning, behandling og oppfølging. Klinisk referanse for norske lungeleger</div>
+  <div class="badges">
+    <span class="badge">NEJM 2022 (King &amp; Lee)</span>
+    <span class="badge">Chest 2022</span>
+    <span class="badge">ERS/ATS 2025</span>
+    <span class="badge">Ingen formell retningslinje</span>
+    <span class="badge">Oppdatert des 2026</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#oversikt">Oversikt</a>
+  <a href="#arsaker">Årsaker</a>
+  <a href="#klinikk">Klinikk og bildediagnostikk</a>
+  <a href="#utredning">Utredning</a>
+  <a href="#behandling">Behandling</a>
+  <a href="#residiv">Residiv og oppfølging</a>
+  <a href="#differensial">Differensialdiagnoser</a>
+  <a href="#kilder">Kilder</a>
+</nav>
+
+<div class="container">
+
+<section id="oversikt">
+  <h2>Oversikt</h2>
+  <div class="info">
+    <strong>OP er et histologisk mønster</strong> — polypøse plugger av løst bindevev (fibroblaster, myofibroblaster) i distale luftrom, hovedsakelig alveoler og alveolegangene, med bevart lungearkitektur. Klinisk-radiologisk-patologisk diagnose er <strong>kryptogen organiserende pneumoni (COP)</strong> når ingen årsak eller klinisk kontekst kan identifiseres; ellers <strong>sekundær OP</strong>. Betegnelsen BOOP er forlatt.<span class="kref">[1,2,3]</span>
+  </div>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">Epidemiologi og forløp</div>
+      <ul>
+        <li>Sjelden: årlig insidens 1,1 per 100 000 i en islandsk landsdekkende studie. Eksakt forekomst er ukjent<span class="kref">[1]</span></li>
+        <li>Ofte subakutt, over uker til måneder. Mange husker nøyaktig når det startet<span class="kref">[1,6]</span></li>
+        <li>Diagnostisk forsinkelse på 6–10 uker er vanlig — ofte behandlet som pneumoni først<span class="kref">[2]</span></li>
+        <li>Klassifisert som alveolærfyllingslidelse i 2025-klassifikasjonen, som også inkluderer sekundære årsaker<span class="kref">[4]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-grønn">
+      <div class="kort-tittel">Prognose</div>
+      <ul>
+        <li>Prognosen er vanligvis utmerket: 5-årsoverlevelse &gt; 90 %, dødelighet &lt; 10 % (oftest uten sammenheng med COP). Spontan bedring hos &lt; 10 %<span class="kref">[1]</span></li>
+        <li>Residiv: &lt; 25 % i NEJM-oversikten, 13–58 % i Chest 2022 og ca. 50 % i Frontiers-oversikten. Tallene varierer mellom kohorter. Residiv er ikke assosiert med økt morbiditet eller mortalitet<span class="kref">[1,2,3]</span></li>
+        <li>Dårligere respons: NSIP-overlapp, CTD, biologika-utløst OP, myeloproliferativ sykdom, transplanterte<span class="kref">[3]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-rød">
+      <div class="kort-tittel">Evidensnivå</div>
+      <ul>
+        <li>Behandlingen er empirisk: ingen prospektive randomiserte studier av kortikosteroider eller makrolider ved COP<span class="kref">[1]</span></li>
+        <li>Systematisk oversikt: lav datakvalitet for steroidbehandling, stor heterogenitet i dose og varighet<span class="kref">[5]</span></li>
+        <li>Anbefalinger under er ekspertbasert</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="arsaker">
+  <h2>Årsaker — utelukk sekundær OP</h2>
+  <p>Sekundær OP er sannsynligvis hyppigere enn COP. Kartlegg systematisk før diagnosen COP stilles, og fortsett å lete under oppfølging: OP kan være førstemanifestasjon av autoimmun sykdom.<span class="kref">[2,7]</span></p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Kategori</th><th>Eksempler</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">Infeksjon</td><td>Bakterier, virus (inkl. SARS-CoV-2), sopp, parasitter, mykobakterier. Post-infeksiøs OP vanlig</td></tr>
+        <tr><td class="lm">Legemidler</td><td>Amiodaron, nitrofurantoin, minocyklin, daptomycin, metotreksat, bleomycin, interferoner, antiepileptika. <strong>Biologika og målrettet behandling:</strong> rituksimab, TNF-hemmere, tocilizumab, mTOR-hemmere, anti-EGFR/anti-ALK og <strong>immunsjekkpunkthemmere</strong> (PD-1/PD-L1, ipilimumab)<span class="kref">[3]</span></td></tr>
+        <tr><td class="lm">Bindevevssykdom</td><td>Revmatoid artritt, SLE, Sjögren, dermatomyositt/polymyositt (inkl. antisyntetase). NSIP+OP-overlapp ved myositt<span class="kref">[2]</span></td></tr>
+        <tr><td class="lm">Stråling</td><td>Særlig brystbestråling (ca. 1–3 % utvikler OP). Kan ramme også utenfor strålefeltet og ha migrerende infiltrater<span class="kref">[3]</span></td></tr>
+        <tr><td class="lm">Transplantasjon</td><td>Benmarg, lunge, lever</td></tr>
+        <tr><td class="lm">Inhalerte toksiner / aspirasjon</td><td>Industrigasser, kokain, forfalskede e-sigarettprodukter, gjentatt aspirasjon</td></tr>
+        <tr><td class="lm">Annet</td><td>IBD, myeloproliferativ sykdom, vaskulitt. Reaktivt OP-mønster rundt tumor, abscess og infarkt er ikke COP</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="obs">
+    <strong>Onkologisk kontekst:</strong> OP ved pågående kreftbehandling (spesielt immunsjekkpunkthemmere, målrettede midler og thoraksbestråling) er en vanlig differensialdiagnose til progresjon og infeksjon. Behandlingsvalg og seponering/gjenopptak av kreftbehandling avgjøres i samråd med onkolog.
+  </div>
+</section>
+
+<section id="klinikk">
+  <h2>Klinikk og bildediagnostikk</h2>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">Presentasjon</div>
+      <ul>
+        <li>Hoste, dyspné, feber, vekttap, uvelhet — ofte som «pneumoni som ikke går over» etter antibiotika</li>
+        <li>Inspiratoriske knitrelyder hos ca. 60 %. Normal klinisk undersøkelse hos &lt; 5 %. Tørrhoste 71 %, dyspné 62 %, feber 44 %. Hemoptyse &lt; 5 %<span class="kref">[1]</span></li>
+        <li>Leukocytose hos ca. 50 %. CRP og SR vanligvis forhøyet<span class="kref">[2]</span></li>
+        <li>Restriktiv ventilasjonsforstyrrelse og redusert DLCO. Lungevolumer er normale hos opptil 25 %. Hypoksemi i hvile og ved anstrengelse er vanlig<span class="kref">[1]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">HRCT — typiske funn</div>
+      <ul>
+        <li><strong>Konsolidering</strong> (ca. 75 %): bilateral, peribronkovaskulær og/eller subpleural, ofte basalt, med luftbronkogram<span class="kref">[2]</span></li>
+        <li>Mattglass, alene eller som «crazy paving»</li>
+        <li>Noduli (mikronoduli til ca. 1 cm) eller større masser</li>
+        <li><strong>Migrerende infiltrater</strong> over tid (50–75 %)<span class="kref">[3]</span></li>
+        <li><strong>Reversed halo / atoll-tegn:</strong> sees i &lt; 5 %, men er relativt spesifikt ifølge NEJM. Chest 2022 og ERR 2021 omtaler det (og perilobulær fortykkelse) som uspesifikt eller bare suggererende<span class="kref">[1,2,6]</span></li>
+        <li>Honningkaking inngår ikke i COP</li>
+      </ul>
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">Lungefunksjon og lab</div>
+      <ul>
+        <li>Spirometri og DLCO ved baseline og til oppfølging</li>
+        <li>Mikrobiologi (se utredning) før steroidstart</li>
+        <li>Autoimmun serologi: ANA, ENA, RF/anti-CCP, myositt-panel (inkl. antisyntetase), ANCA ved mistanke</li>
+        <li>Legemiddel- og eksponeringsanamnese, strålehistorikk</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="utredning">
+  <h2>Utredning — algoritme</h2>
+  <div class="algo">
+    <div class="trinn"><div class="tnum">1</div><div class="tboks"><h3>Mistenk OP</h3>Persisterende eller migrerende infiltrater, manglende respons på antibiotika, subakutt forløp. HRCT med tynne snitt. Foreslå tidlig MDT (radiolog, lungelege, ev. patolog og revmatolog).</div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">2</div><div class="tboks"><h3>Utelukk sekundær årsak og infeksjon</h3>Systematisk anamnese (legemidler, stråling, eksponering, aspirasjon, CTD-symptomer). Sputum/luftveisprøver, ev. TB-diagnostikk. SARS-CoV-2-test (COVID-19 må utelukkes), HP-IgG ved eksponeringsmistanke, autoimmun serologi.<span class="kref">[6]</span></div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">3</div><div class="tboks"><h3>Bronkoskopi med BAL</h3>Typisk blandet cellebilde: lymfocytter (ofte 20–40 %), økt nøytrofile og eosinofile (ca. 7–10 %). Lymfocytose med lav CD4/CD8 hos ca. 40 %, men uspesifikt. Eosinofile &gt; 25 % tyder på kronisk eosinofil pneumoni/overlapp. BAL skal utelukke infeksjon, blødning og malignitet.<span class="kref">[3]</span></div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">4</div><div class="tboks"><h3>Biopsi — vurder nødvendighet</h3>
+      <ul>
+        <li><strong>Biopsi kan ofte unngås</strong> når klinikk og HRCT er typiske og MDT er enig i høy konfidens. Revurder og vurder biopsi hvis forløpet ikke passer med COP<span class="kref">[1]</span></li>
+        <li><strong>Transbronkial lungebiopsi / kryobiopsi:</strong> kan vise OP, men små prøver og kan ikke utelukke underliggende årsak. Vurder DAD, tumor, abscess. Én serie (n = 32) viste sensitivitet 64 %, spesifisitet 86 %, PPV 94 % og NPV 40 %. Kryobiopsi kan vurderes ved erfarne sentre. CT-veiledet nålebiopsi er rapportert å nærme seg kirurgisk biopsi i treffsikkerhet<span class="kref">[6]</span></li>
+        <li><strong>Kirurgisk biopsi:</strong> ved atypisk bilde, manglende respons eller ved mistanke om alternativ diagnose. OP kan overses selv i kirurgiske prøver — korreler alltid med HRCT</li>
+        <li><strong>Fokal OP (solitær nodulus, &lt; 15 % av COP):</strong> mimikk av lungekreft. Reseksjon er ofte både diagnostisk og kurativ<span class="kref">[1,2]</span></li>
+        <li>Histologi alene diagnostiserer ikke COP: OP-mønsteret ses også ved infeksjon, CTD, legemidler m.m.<span class="kref">[6]</span></li>
+        <li>Synet på biopsi spriker: NEJM sier COP ofte kan håndteres uten, mens Raghu &amp; Meyer oppgir at mange eksperter anser adekvat vev som sentralt, men at kirurgisk biopsi sjelden trengs ved typisk klinikk og serielt bildeforløp<span class="kref">[1,6]</span></li>
+      </ul>
+    </div></div>
+    <div class="pil">↓</div>
+    <div class="trinn"><div class="tnum">5</div><div class="tboks"><h3>MDT-diagnose og konfidensnivå</h3>COP, sekundær OP (med årsak), eller annen diagnose. Dokumenter konfidensnivå i tråd med ERS/ATS 2025.<span class="kref">[4]</span></div></div>
+  </div>
+</section>
+
+<section id="behandling">
+  <h2>Behandling</h2>
+  <div class="advarsel">
+    <strong>Fjern utløsende årsak først:</strong> seponer mistenkt legemiddel, avslutt eksponering og behandle påvist infeksjon. Mild og/eller utløst OP kan gå i spontan regresjon.
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Situasjon</th><th>Foreslått tilnærming</th><th>Kommentar</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">Standard COP / sekundær OP med symptomer</td><td>NEJM-regime: prednison/prednisolon 0,5–1 mg/kg/døgn (idealvekt), maks 60 mg, som én morgendose i 2–4 uker. Deretter ned til 0,25 mg/kg for å fullføre 4–6 måneder, så gradvis til null over ytterligere 6–12 måneder<span class="kref">[1]</span>. Enkelte oversikter angir opptil 1,5 mg/kg<span class="kref">[2]</span></td><td>Klinisk bedring typisk innen 24–72 timer, radiologisk oppklaring innen ca. 3 måneder<span class="kref">[1]</span>. Rask nedtrapping øker risiko for residiv</td></tr>
+        <tr><td class="lm">Alvorlig sykdom / respirasjonssvikt</td><td>Metylprednisolon i.v. 500–1000 mg i 3–5 døgn, deretter prednisolon ca. 1 mg/kg. Gå over til peroral behandling når tilstanden bedres, typisk etter noen dager<span class="kref">[1,3]</span></td><td>Fulminant forløp: utelukk infeksjon, CTD, legemidler, DAD og akutt forverring av annen ILD først<span class="kref">[1]</span>. Tverrfaglig vurdering</td></tr>
+        <tr><td class="lm">Mild sykdom, respiratorisk suffisiens</td><td>Klaritromycin 500 mg × 2 i ca. 3 måneder som alternativ til steroid, eller som «bro» ved nedtrapping<span class="kref">[3]</span></td><td>Kasuistikker og små retrospektive serier. NEJM: mindre effektivt enn glukokortikoid, gis 3–6 måneder eller lenger med tett oppfølging ved seponering<span class="kref">[1]</span>. Kontroller QT og interaksjoner. ERR 2021: rollen er uavklart, kanskje som tillegg ved aggressiv eller residiverende sykdom<span class="kref">[6]</span></td></tr>
+        <tr><td class="lm">Alternativ nedtrapping (Lazor)</td><td>Prednison 0,75 mg/kg × 4 uker, 0,5 mg/kg × 4 uker, 20 mg × 4 uker, 10 mg × 6 uker, 5 mg × 6 uker<span class="kref">[6]</span></td><td>Halverte kumulativ dose uten forskjell i utfall i en liten retrospektiv sammenligning (14 pasienter). Ikke prospektivt validert</td></tr>
+        <tr><td class="lm">Residiv</td><td>Gjenoppta eller øk prednisolon. Dose ≤ 20 mg/døgn ga lavere kumulativ dose og færre bivirkninger med tilsvarende effekt i én studie<span class="kref">[1,3]</span></td><td>De fleste residiv kommer når dosen er ≤ 15 mg/døgn, oftest første år<span class="kref">[1]</span></td></tr>
+        <tr><td class="lm">Manglende respons / hyppige residiv / steroidbivirkninger</td><td>Mykofenolat brukes i økende grad som steroidsparer. Azatioprin og syklofosfamid anbefales ikke, unntatt i svært sjeldne tilfeller der andre tiltak har sviktet. Rituksimab, ciklosporin og IVIG er brukt som kasuistikker ved steroidresistent sykdom<span class="kref">[1]</span></td><td>Revurder diagnosen (CTD, NSIP-overlapp, cicatricial OP, malignitet) før eskalering. Chest 2022 oppgir dårlig respons/svikt hos ca. 20 %<span class="kref">[2]</span></td></tr>
+        <tr><td class="lm">Fokal OP</td><td>Kirurgisk reseksjon er ofte tilstrekkelig<span class="kref">[2]</span></td><td>Systemisk behandling sjelden nødvendig</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Støttebehandling ved langvarig steroid</h3>
+  <ul>
+    <li><strong>Pneumocystis-profylakse</strong> anbefales ved prednison &gt; 20 mg/døgn<span class="kref">[1]</span></li>
+    <li>Beinvern (kalsium/vitamin D, vurder bisfosfonat), mageprotektiv behandling ved indikasjon, glukosekontroll, blodtrykk</li>
+    <li>Oksygenbehandling ved hypoksemi. Vaksinasjon (influensa, pneumokokk, COVID-19) før immunsuppresjon der det lar seg gjøre</li>
+  </ul>
+  <div class="obs">
+    <strong>Dose og varighet er ikke etablert.</strong> Doseringene over er fra oversiktsartikler og kohortstudier, ikke fra retningslinjer. Tilpass etter alvorlighet, komorbiditet og lokal praksis, og vurder nedtrappingstakt ut fra klinikk, CRP og bildefunn.<span class="kref">[3,5]</span>
+  </div>
+</section>
+
+<section id="residiv">
+  <h2>Residiv og oppfølging</h2>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">Kontrollopplegg (forslag)</div>
+      <ul>
+        <li>Klinisk kontroll, spirometri og DLCO, CRP underveis i nedtrapping</li>
+        <li>Kontroll-CT ved behov, og ved mistanke om residiv eller diagnostisk usikkerhet</li>
+        <li>Tett oppfølging første år, og i månedene etter seponering<span class="kref">[3]</span></li>
+      </ul>
+    </div>
+    <div class="kort kt-rød">
+      <div class="kort-tittel">Risikofaktorer for residiv</div>
+      <ul>
+        <li>Rask nedtrapping eller kort kur</li>
+        <li>Forsinket diagnose eller oppstart (&gt; 2 måneder etter symptomdebut), DLCO &lt; 50 %, traksjonsbronkiektasi, PaO₂ &lt; 70 mmHg, kolestase, alvorlig/multifokal sykdom og intraalveolært fibrin eller arrdannelse i biopsi<span class="kref">[1]</span></li>
+        <li>Feber, forhøyet CRP og lavere DLCO ved diagnose i en annen kohort<span class="kref">[7]</span></li>
+        <li>Bakenforliggende CTD og overlapp med NSIP</li>
+      </ul>
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">Husk</div>
+      <ul>
+        <li>Revurder «kryptogen» diagnose ved residiv eller ny systemisk symptomatologi. Enkelte COP viser seg senere å være autoimmun sykdom<span class="kref">[7]</span></li>
+        <li>Residiv er sjelden livstruende, men gir kumulativ steroidbelastning</li>
+        <li>Residiv ved prednison ≥ 20 mg/døgn eller &gt; 18 måneder etter debut: revurder diagnosen (CTD, HP, legemiddelreaksjon)<span class="kref">[6]</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="differensial">
+  <h2>Differensialdiagnoser</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Diagnose</th><th>Skiller fra OP</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">Bakteriell pneumoni</td><td>Akutt forløp, respons på antibiotika, ikke migrerende</td></tr>
+        <tr><td class="lm">Invasivt adenokarsinom (lepidisk) / lymfom</td><td>Persisterende konsolidering uten respons på steroid. Biopsi ved tvil</td></tr>
+        <tr><td class="lm">Kronisk eosinofil pneumoni</td><td>Perifer eosinofili, BAL-eosinofile &gt; 25 %, ofte astma</td></tr>
+        <tr><td class="lm">Akutt fibrinøs og organiserende pneumoni (AFOP)</td><td>Pneumoniliknende start, høye infeksjonsmarkører, kan ligne DAD. Dårligere prognose (idiopatisk ca. 20 %, sekundær ca. 49 % sykdomsrelatert mortalitet)<span class="kref">[3]</span></td></tr>
+        <tr><td class="lm">Diffus alveolær skade (DAD)</td><td>Diffust fremfor flekkvis, hyalinmembraner, alvorlig respirasjonssvikt</td></tr>
+        <tr><td class="lm">NSIP</td><td>Mer interstitiell inflammasjon, mattglass og retikulasjon fremfor konsolidering. Overlapp vanlig ved CTD. OP/NSIP-overlapp gir økt risiko for progresjon (21 av 38 i én serie)<span class="kref">[6]</span></td></tr>
+        <tr><td class="lm">Hypersensitivitetspneumonitt</td><td>Eksponering, mosaikkperfusjon, luftfangst, lymfocytose i BAL — se <a href="../hp/">HP-siden</a></td></tr>
+        <tr><td class="lm">Cicatricial OP</td><td>Tette, hyaliniserte fibrotiske plugger, ev. dendriform ossifikasjon. Kan forutsi fibrotisk NSIP og gi tregere respons<span class="kref">[1]</span></td></tr>
+        <tr><td class="lm">Vaskulitt (f.eks. GPA), EVALI, COVID-19</td><td>Systemfunn og serologi, anamnese, mikrobiologi</td></tr>
+        <tr><td class="lm">Granulomatøs OP</td><td>Granulomer i biopsi — vurder infeksjon, HP, sarkoidose</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kilder">
+  <h2>Kilder</h2>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">[1] og [6] Oversikter (fulltekst lest)</div>
+      [1] King TE Jr, Lee JS. Cryptogenic organizing pneumonia. <em>N Engl J Med</em> 2022;386:1058–69.<br>
+      <a href="https://doi.org/10.1056/NEJMra2116777" target="_blank" rel="noopener">→ doi</a><br><br>
+      [6] Raghu G, Meyer KC. Cryptogenic organising pneumonia: current understanding of an enigmatic lung disease. <em>Eur Respir Rev</em> 2021;30:210094.<br>
+      <a href="https://doi.org/10.1183/16000617.0094-2021" target="_blank" rel="noopener">→ doi</a>
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">[3] Radzikowska &amp; Fijołek</div>
+      Update on cryptogenic organizing pneumonia. <em>Front Med</em> 2023;10:1146782.<br>
+      <a href="https://doi.org/10.3389/fmed.2023.1146782" target="_blank" rel="noopener">→ doi</a>
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">[2] Chest 2022</div>
+      Algorithmic approach to the diagnosis of organizing pneumonia: a correlation of clinical, radiologic, and pathologic features. <em>Chest</em> 2022;162:156–78.<br>
+      <a href="https://doi.org/10.1016/j.chest.2021.12.659" target="_blank" rel="noopener">→ doi</a>
+    </div>
+    <div class="kort kt-grønn" id="kilde-ers2025">
+      <div class="kort-tittel">[4] ERS/ATS 2025</div>
+      Ryerson CJ et al. Update of the international multidisciplinary classification of the interstitial pneumonias. <em>Eur Respir J</em> 2025;66(6):2500158.<br>
+      <a href="https://doi.org/10.1183/13993003.00158-2025" target="_blank" rel="noopener">→ doi</a> &nbsp;|&nbsp; <a href="../klassifikasjon/">→ Kommentarside</a>
+    </div>
+    <div class="kort kt-rød">
+      <div class="kort-tittel">[5] Systematisk oversikt</div>
+      Systemic corticosteroid treatment for organizing pneumonia: a systematic review. <em>Open Respir Arch</em> 2022;4:100211.<br>
+      <a href="https://doi.org/10.1016/j.opresp.2022.100211" target="_blank" rel="noopener">→ doi</a>
+    </div>
+    <div class="kort kt-blå">
+      <div class="kort-tittel">[7] Residiv ved COP</div>
+      Kohortstudie om residiv ved COP: feber, CRP og DLCO assosiert med residiv; flere utviklet senere autoimmun sykdom.<br>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6547176" target="_blank" rel="noopener">→ PMC6547176</a>
+    </div>
+  </div>
+  <div class="obs" style="margin-top:1rem">
+    <strong>Merk:</strong> Det finnes ikke en internasjonal ATS/ERS-retningslinje for COP. Innholdet bygger på oversiktsartikler, systematiske oversikter og kohortstudier. Dose- og varighetsangivelser er ekspertbaserte, og siden skal kontrolleres mot primærkildene. Klinisk skjønn og MDT er avgjørende.
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Utarbeidet ved Lungemedisinsk avdeling, St. Olavs hospital, Trondheim &nbsp;|&nbsp;
+  Basert på King &amp; Lee NEJM 2022 · ERR 2021 · Chest 2022 · ERS/ATS 2025 &nbsp;|&nbsp; Desember 2026<br>
+  <a href="https://doi.org/10.1056/NEJMra2116777">NEJM 2022</a> &nbsp;|&nbsp;
+  <a href="https://doi.org/10.1016/j.chest.2021.12.659">Chest 2022</a> &nbsp;|&nbsp;
+  <a href="https://doi.org/10.1183/13993003.00158-2025">ERS/ATS 2025</a> &nbsp;|&nbsp;
+  <a href="../">← ILD-portalen</a>
+</footer>
+</body>
+</html>
