@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>HRCT ved fibroserende ILD — Lungemedisinsk avdeling, St. Olavs hospital</title>
+<style>
+  :root {
+    --blå: #1a3a5c;
+    --mellomblå: #2563a8;
+    --lyseblå: #dbeafe;
+    --grønn: #166534;
+    --lysgrønn: #dcfce7;
+    --rød: #991b1b;
+    --lysrød: #fee2e2;
+    --gul: #92400e;
+    --lysgul: #fef3c7;
+    --grå: #374151;
+    --lysgrå: #f3f4f6;
+    --kant: #e5e7eb;
+    --lilla: #5b21b6;
+    --lyslilla: #ede9fe;
+    --teal: #0f766e;
+    --lysteal: #ccfbf1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--grå); background: #f8fafc; line-height: 1.6; }
+
+  /* HEADER */
+  header { background: var(--blå); color: white; padding: 2rem 1.5rem 1.5rem; }
+  .breadcrumb { font-size: 0.82rem; opacity: 0.75; margin-bottom: 0.5rem; }
+  .breadcrumb a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  header h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.4rem; }
+  header .sub { font-size: 0.95rem; opacity: 0.85; }
+  .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; font-size: 0.78rem; padding: 0.2rem 0.75rem; }
+
+  /* NAV */
+  nav.sek { background: var(--mellomblå); display: flex; flex-wrap: wrap; }
+  nav.sek a { color: white; text-decoration: none; padding: 0.6rem 0.9rem; font-size: 0.83rem; opacity: 0.85; transition: background 0.15s; }
+  nav.sek a:hover { background: rgba(255,255,255,0.15); opacity: 1; }
+
+  /* KI-VARSEL */
+  .ki-varsel { color: #b42318; background: #fef3f2; border-left: 4px solid #d92d20; border-radius: 4px; padding: 6px 10px; margin: 6px 0 10px; font-size: 14px; font-weight: 600; }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  section { margin-bottom: 2.5rem; scroll-margin-top: 3rem; }
+  h2 { font-size: 1.2rem; color: var(--blå); font-weight: 700; border-bottom: 2px solid var(--mellomblå); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+  h3 { font-size: 0.98rem; font-weight: 700; color: var(--blå); margin: 1.1rem 0 0.4rem; }
+  p { margin-bottom: 0.6rem; font-size: 0.93rem; }
+  ul { padding-left: 1.4rem; margin-bottom: 0.6rem; font-size: 0.93rem; }
+  li { margin-bottom: 0.25rem; }
+  a { color: var(--mellomblå); }
+
+  /* BOKSTYPER */
+  .advarsel { background: var(--lysrød); border-left: 4px solid #dc2626; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .info { background: var(--lyseblå); border-left: 4px solid var(--mellomblå); border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .ok { background: var(--lysgrønn); border-left: 4px solid #16a34a; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+  .obs { background: var(--lysgul); border-left: 4px solid #d97706; border-radius: 6px; padding: 0.9rem 1rem; margin: 0.75rem 0; font-size: 0.91rem; }
+
+  /* KORTGRID */
+  .kortgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .kort { background: white; border: 1px solid var(--kant); border-radius: 8px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); font-size: 0.91rem; }
+  .kort-tittel { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--kant); padding-bottom: 0.35rem; }
+  .kt-blå .kort-tittel { color: var(--mellomblå); }
+  .kt-grønn .kort-tittel { color: var(--grønn); }
+  .kt-lilla .kort-tittel { color: var(--lilla); }
+  .kt-teal .kort-tittel { color: var(--teal); }
+  .kt-rød .kort-tittel { color: var(--rød); }
+
+  /* TABELL */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 1rem; }
+  table { border-collapse: collapse; width: 100%; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.07); font-size: 0.87rem; }
+  th { background: var(--blå); color: white; text-align: left; padding: 0.6rem 0.85rem; }
+  td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--kant); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  .lm { font-weight: 600; color: var(--blå); white-space: nowrap; }
+  .tag { display: inline-block; font-size: 0.74rem; font-weight: 600; border-radius: 999px; padding: 0.05rem 0.55rem; white-space: nowrap; }
+  .tag.g { background: var(--lysgrønn); color: var(--grønn); }
+  .tag.b { background: var(--lyseblå); color: var(--mellomblå); }
+  .tag.y { background: var(--lysgul); color: var(--gul); }
+  .tag.r { background: var(--lysrød); color: var(--rød); }
+
+  /* FOOTER */
+  footer { background: var(--blå); color: rgba(255,255,255,0.75); text-align: center; padding: 1.5rem; font-size: 0.82rem; }
+  footer a { color: rgba(255,255,255,0.9); }
+
+  @media (max-width:600px) {
+    header h1 { font-size: 1.25rem; }
+    nav.sek a { padding: 0.5rem 0.6rem; font-size: 0.78rem; }
+    .kortgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<nav class="gn" aria-label="Fagressurser"><style>
+.gn{background:#0f2535;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1}
+.gn ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1180px;display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.gn li{margin:0;display:flex;align-items:stretch}
+.gn a{display:flex;align-items:center;padding:9px 13px;color:#9bb8cc;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.gn a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.gn a[aria-current="page"]{color:#fff;font-weight:700;border-bottom-color:#7fb6dd;background:rgba(255,255,255,.04)}
+.gn a[aria-current="section"]{color:#dce9f2;font-weight:600;border-bottom-color:#4a90c4}
+.gn .sep{display:flex;align-items:center;padding:0 2px;color:#2a4a60;font-size:18px;user-select:none}
+.gn .sub{font-size:13px;padding:9px 11px}
+.gn a[aria-current="page"].sub{color:#fff;background:#1a3a5c;border-bottom-color:#7fb6dd;border-radius:4px 4px 0 0}
+@media print{.gn{display:none}}
+</style><ul><li><a href="https://holeira.github.io/Fagressurser/" >Fagressurser</a></li><li><a href="https://holeira.github.io/Lungekreft/" >Lungekreft</a></li><li><a href="https://holeira.github.io/Lungeinfeksjoner/" >Lungeinfeksjoner</a></li><li><a href="https://holeira.github.io/ILD/" aria-current="section">ILD</a></li><li class="sep" aria-hidden="true">›</li><li><a href="https://holeira.github.io/ILD/hrct/" class="sub" aria-current="page">HRCT</a></li></ul></nav>
+
+<header>
+  <div class="breadcrumb"><a href="../">← ILD-portalen</a></div>
+  <h1>HRCT ved fibroserende ILD</h1>
+  <p class="ki-varsel" role="note">⚠ Laget med hjelp av KI. Vurder kvaliteten og påliteligheten til innholdet før du bruker det. Kontroller ved å sjekke kildene.</p>
+  <div class="sub">Protokoll, fibrosetegn, mønstre, radiologisk progresjon og ILA — kompakt oppslag for lungeleger</div>
+  <div class="badges">
+    <span class="badge">ATS/ERS/JRS/ALAT 2022</span>
+    <span class="badge">ATS/JRS/ALAT HP 2020</span>
+    <span class="badge">Fleischner ILA 2020</span>
+    <span class="badge">Lederer et al. 2024</span>
+    <span class="badge">Oppdatert des 2026</span>
+  </div>
+</header>
+
+<nav class="sek">
+  <a href="#protokoll">Protokoll</a>
+  <a href="#fibrosetegn">Fibrosetegn</a>
+  <a href="#monstre">Mønstre</a>
+  <a href="#uip-ctd">UIP: IPF vs CTD</a>
+  <a href="#ppf">Radiologisk PPF</a>
+  <a href="#ila">ILA</a>
+  <a href="#nye">Nye modaliteter</a>
+  <a href="#kilder">Kilder</a>
+</nav>
+
+<div class="container">
+
+<div class="info"><strong>Omfang:</strong> Dette er en tolkningsstøtte for MDT, ikke en bildeatlas. Siden har ingen bilder. Figurer finnes i <a href="#kilder">Lederer et al. 2024</a> (åpen tilgang). HRCT-mønsteret har bare mening sammen med klinikk, eksponeringer og serologi — se de sykdomsspesifikke sidene (<a href="../hp/">HP</a>, <a href="../ctd-ild/">CTD-ILD</a>, <a href="../klassifikasjon/">klassifikasjon</a>).</div>
+
+<!-- PROTOKOLL -->
+<section id="protokoll">
+  <h2>Protokoll</h2>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">Grunnprotokoll</div>
+      Ikke-kontrastforsterket, volumetrisk HRCT i dyp inspirasjon, snittykkelse <strong>≤ 1,5 mm</strong>.
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">Ekspirasjon</div>
+      Tilleggsserie i ekspirasjon viser <strong>air trapping</strong> og dermed indirekte småveissykdom. Særlig relevant ved mistenkt HP.
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">Prone</div>
+      Skiller minimal fibrose fra <strong>avhengig atelektase</strong>. Nyttig når bakre basale retikulære eller tette områder er tvetydige.
+    </div>
+  </div>
+  <div class="obs"><strong>Praktisk:</strong> Radiograf som personlig instruerer pasienten i type og varighet av pustestopp gir bedre inspirasjonsbilder enn innspilt instruksjon alene. Dårlig inspirasjon kan gi falsk retikulasjon og falskt volumtap.</div>
+</section>
+
+<!-- FIBROSETEGN -->
+<section id="fibrosetegn">
+  <h2>Fibrosetegn og vanlige feilkilder</h2>
+  <p>HRCT skiller overveiende fibrotisk fra ikke-fibrotisk ILD ved tre nøkkeltegn: honeycombing, traksjonsbronkiektasi og volumtap.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tegn</th><th>Definisjon / kjennetegn</th><th>Feilkilder</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="lm">Honeycombing</td>
+          <td>Klaser av tykkveggede cyster, vanligvis jevn størrelse 3–10 mm (opptil 25 mm). Ett lag med 2–3 sammenhengende subpleurale cyster kan også regnes som honeycombing. Subpleural basal honeycombing er typisk for UIP. Ved f-HP er fordelingen variabel.</td>
+          <td>Emfysem (sentrilobulært/paraseptalt) kan likne. Emfysemcyster er svært tynnveggede, uten volumtap og uten traksjonsbronkiektasi. Kraftig traksjonsbronkiektasi kan også likne honeycombing; multiplanare rekonstruksjoner og minIP skiller dem.</td>
+        </tr>
+        <tr>
+          <td class="lm">Traksjonsbronkiektasi</td>
+          <td>Irreversibel bronkial/bronkiolær dilatasjon forårsaket av omkringliggende retraherende fibrose. Varikøs («perlesnor») dilatasjon, mest i periferien, sammen med retikulasjon og/eller GGO. Alvorlighet og utbredelse er prognostisk viktig.</td>
+          <td>Forveksles med honeycombing. Kan fremstå fremtredende ved utbredt GGO. Ved organiserende pneumoni (OP) og andre akutte/subakutte tilstander kan dilatasjonen være <strong>reversibel</strong> — kall det «dilaterte bronkier», ikke bronkiektasi.</td>
+        </tr>
+        <tr>
+          <td class="lm">Volumtap</td>
+          <td>Støttetegn, ikke spesifikt for ett mønster. Ofte tydeligst i nedre soner ved UIP/NSIP. Vurderes via skråfissurenes posisjon: ved fibrose forskyves de bakover.</td>
+          <td>Dårlig pustestopp eller kroppsposisjon kan gi falsk volumtap. Bruk prone- og ekspirasjonsserie ved tvil.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Støttetegn</h3>
+  <ul>
+    <li><strong>Retikulasjon:</strong> tette lineære tegninger. Ikke spesifikt for fibrose; manglende inflasjon kan gi falsk retikulasjon. Moderat–utbredt retikulasjon hos pasienter over 75 år er forbundet med høy sannsynlighet for UIP, også uten honeycombing.</li>
+    <li><strong>GGO <em>innenfor</em> retikulasjon og traksjonsbronkiektasi</strong> representerer oftest fin fibrose. <strong>GGO adskilt fra fibrotiske områder</strong> er oftere inflammatorisk. <strong>Nye bilaterale GGO</strong> hos pasient med fibroserende ILD: tenk akutt forverring.</li>
+    <li>GGO har lav spesifisitet (UIP, NSIP, f-HP, viral pneumonitt, ødem, tidlig ILD, gravitasjonsavhengig).</li>
+  </ul>
+</section>
+
+<!-- MØNSTRE -->
+<section id="monstre">
+  <h2>Mønstre</h2>
+  <h3>UIP-kategorier (ATS/ERS/JRS/ALAT 2022)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Kategori</th><th>Konfidens for histologisk UIP</th><th>Fordeling</th><th>CT-funn</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="lm">UIP</td>
+          <td><span class="tag g">&gt; 90 %</span></td>
+          <td>Subpleural og basal, ofte heterogen, kan være asymmetrisk</td>
+          <td>Honeycombing ± traksjonsbronkiektasi/bronkiolektasi; retikulært mønster med lett GGO</td>
+        </tr>
+        <tr>
+          <td class="lm">Sannsynlig UIP</td>
+          <td><span class="tag b">70–89 %</span></td>
+          <td>Subpleural og basal, ofte heterogen</td>
+          <td>Retikulasjon med traksjonsbronkiektasi/bronkiolektasi, <strong>uten honeycombing</strong>; lett GGO; ingen subpleural sparing</td>
+        </tr>
+        <tr>
+          <td class="lm">Indeterminat for UIP</td>
+          <td><span class="tag y">51–69 %</span></td>
+          <td>Diffus, uten subpleural dominans</td>
+          <td>Fibrosefunn som ikke antyder spesifikk etiologi</td>
+        </tr>
+        <tr>
+          <td class="lm">Alternativ diagnose</td>
+          <td><span class="tag r">≤ 50 %</span></td>
+          <td>Se tabell under</td>
+          <td>Funn som peker mot annen sykdom</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ok"><strong>Klinisk konsekvens:</strong> Ved UIP <em>og</em> sannsynlig UIP, i passende klinisk kontekst (alder, ekskludert annen årsak) og etter MDT, kan IPF diagnostiseres uten biopsi. Histologi er ved sannsynlig UIP vanligvis unødvendig med mindre det er mistanke om alternativ diagnose. UIP-mønster er <strong>ikke patognomonisk for IPF</strong> — det forekommer også ved RA-ILD, f-HP og andre. IPF er en eksklusjonsdiagnose.</div>
+
+  <h3>Funn som peker mot alternativ diagnose</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Funn</th><th>Tenk på</th></tr></thead>
+      <tbody>
+        <tr><td class="lm">Peribronkovaskulær dominans med subpleural sparing</td><td>NSIP</td></tr>
+        <tr><td class="lm">Perilymfatisk fordeling / noduli</td><td>Sarkoidose</td></tr>
+        <tr><td class="lm">Øvre eller midtre lungesone dominerer</td><td>Fibrotisk HP, CTD-ILD, sarkoidose</td></tr>
+        <tr><td class="lm">Subpleural sparing</td><td>NSIP eller røykerelatert interstitiell pneumoni</td></tr>
+        <tr><td class="lm">Cyster</td><td>LAM, PLCH, LIP, DIP</td></tr>
+        <tr><td class="lm">Mosaikkattenuasjon eller «three-density»</td><td>HP</td></tr>
+        <tr><td class="lm">Dominerende GGO</td><td>HP, røykerelatert sykdom, medikamenttoksisitet, akutt forverring av fibrose</td></tr>
+        <tr><td class="lm">Rikelig sentrilobulære mikronoduli</td><td>HP eller røykerelatert sykdom</td></tr>
+        <tr><td class="lm">Konsolidering</td><td>Organiserende pneumoni m.m.</td></tr>
+        <tr><td class="lm">Pleuraplakk</td><td>Asbestose</td></tr>
+        <tr><td class="lm">Dilatert øsofagus</td><td>CTD</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info"><strong>Alder:</strong> Ifølge retningslinjens algoritmefotnoter er IPF «sannsynlig» ved moderat–alvorlig traksjonsbronkiektasi hos mann over 50 eller kvinne over 60 år, eller ved over 30 % retikulasjon og alder over 70 år. Sjekk eksakt ordlyd i originalen før bruk i lokal prosedyre.</div>
+
+  <h3>Andre fibrotiske mønstre</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Mønster</th><th>Typiske funn</th><th>Fordeling</th><th>Merk</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="lm">Fibrotisk NSIP</td>
+          <td>Bilaterale, symmetriske GGO; retikulasjon; traksjonsbronkiektasi; volumtap. Honeycombing sjelden.</td>
+          <td>Basal/perifer, symmetrisk, apikobasal gradient</td>
+          <td>Umiddelbar subpleural sparing er relativt spesifikt, men finnes bare hos ca. 21–30 %. Øvre-lobe- eller ensidig dominans taler mot NSIP. Sees ved CTD-ILD, f-HP og medikamentindusert ILD. Lavere diagnostisk treffsikkerhet enn UIP.</td>
+        </tr>
+        <tr>
+          <td class="lm">Fibrotisk HP</td>
+          <td>Fibrosemønster <em>pluss</em> tegn på småveissykdom (sentrilobulære noduli, mosaikkattenuasjon/air trapping). «Three-density pattern»: normal lunge, GGO og lucent lunge side om side på lobulært nivå — høyspesifikt.</td>
+          <td>Tilfeldig aksialt og kraniokaudalt, midtsone-dominant, eller relativt spart i nedre soner</td>
+          <td>Traksjonsbronkiektasi og honeycombing forekommer, men dominerer ikke. Honeycombing kan sees mer i øvre soner. Emfysem er ikke uvanlig. ATS-retningslinjen (2020) og CHEST-retningslinjen stiller ulike krav til BAL-lymfocytose for sikker diagnose. Se <a href="../hp/">HP-siden</a>.</td>
+        </tr>
+        <tr>
+          <td class="lm">PPFE</td>
+          <td>Multifokale subpleurale konsolideringer i apeks med traksjonsbronkiektasi og volumtap i øvre lober (hilus trekkes oppover).</td>
+          <td>Apikalt</td>
+          <td>Sjelden alene; oftere sammen med IPF, f-HP eller CTD-ILD. Tilstedeværelse og progresjon er assosiert med dødelighet uavhengig av andre progresjonsmål — følg opp.</td>
+        </tr>
+        <tr>
+          <td class="lm">CPFE</td>
+          <td>Emfysem (sentrilobulært, paraseptalt eller panacinært) sammen med fibrose, ofte UIP.</td>
+          <td>Varierende; emfysem sammen med fibrose, ofte UIP-mønster</td>
+          <td>Hovedsakelig røykende menn. Uttalt dyspné og kraftig redusert DLCO ved bevarte volumer og luftveisflow. Emfysem vanskeliggjør vurdering av honeycombing. Ved ≥ 10 % emfysem hos IPF-pasienter kan DLCO-endring gjenspeile progresjon bedre enn FVC-fall.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- UIP: IPF vs CTD -->
+<section id="uip-ctd">
+  <h2>UIP-mønster ved CTD-ILD vs IPF</h2>
+  <p>Ingen CT-karakteristikk skiller sikkert CTD-assosiert UIP fra IPF. Tre tegn ses likevel hyppigere ved CTD-ILD enn ved idiopatisk ILD:</p>
+  <div class="kortgrid">
+    <div class="kort kt-blå">
+      <div class="kort-tittel">1. Anterior upper lobe sign</div>
+      Fibrosetegn i fremre øvre lober samtidig med tilsvarende funn bakre nedre lober.
+    </div>
+    <div class="kort kt-teal">
+      <div class="kort-tittel">2. Straight edge sign</div>
+      Fibrose begrenset til lungebasis med skarp kraniokaudal avgrensning og minimal utbredelse langs lateralkantene på koronare bilder.
+    </div>
+    <div class="kort kt-lilla">
+      <div class="kort-tittel">3. Exuberant honeycombing</div>
+      Honeycombing utgjør mer enn 70 % av de fibrotiske områdene.
+    </div>
+  </div>
+  <ul>
+    <li>CTD-ILD har oftere GGO og ekstraparenkymale funn (pleura-/perikardvæske, dilatert øsofagus).</li>
+    <li><strong>RA-ILD:</strong> UIP er hyppigste mønster (ca. 60 %), deretter NSIP. UIP-mønsteret likner IPF og prognosen er rapportert lik.</li>
+    <li><strong>SSc-ILD:</strong> NSIP vanligst, med GGO og tydelig traksjonsbronkiektasi. UIP og OP er sjeldnere. Utbredelse av fibrose på HRCT har prognostisk verdi. Staging (UK Raynaud's and Scleroderma Association): tydelig under/over 20 % av lungevolumet gir «mild»/«utbredt»; ved indeterminat utbredelse brukes FVC 70 % som grense.</li>
+  </ul>
+  <div class="info">Se <a href="../ctd-ild/">CTD-ILD-siden</a> for utredning og behandling.</div>
+</section>
+
+<!-- RADIOLOGISK PPF -->
+<section id="ppf">
+  <h2>Radiologisk progresjon ved PPF</h2>
+  <div class="info"><strong>PPF</strong> er en klinisk fenotype, ikke en diagnose. Definisjon (ATS/ERS/JRS/ALAT 2022): hos pasient med annen ILD enn IPF og radiologisk fibrose, <strong>minst 2 av 3 kriterier siste år</strong>, uten annen forklaring:<br>
+  1) forverring av respirasjonssymptomer<br>
+  2) fysiologisk progresjon: <strong>absolutt FVC-fall ≥ 5 % predikert</strong> <em>eller</em> <strong>absolutt DLCO-fall (Hb-korrigert) ≥ 10 % predikert</strong> innen 1 år<br>
+  3) radiologisk progresjon (under)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Radiologisk progresjon — minst ett av:</th></tr></thead>
+      <tbody>
+        <tr><td>Økt utbredelse eller alvorlighet av traksjonsbronkiektasi og bronkiolektasi</td></tr>
+        <tr><td>Nye GGO med traksjonsbronkiektasi</td></tr>
+        <tr><td>Ny fin retikulasjon</td></tr>
+        <tr><td>Økt utbredelse eller grovhet av retikulære forandringer</td></tr>
+        <tr><td>Ny eller økt honeycombing</td></tr>
+        <tr><td>Økt lobært volumtap</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>Vurderes vanligvis visuelt av thoraxradiolog. Retningslinjen anbefaler å vurdere kvantitativ analyse (f.eks. maskinlæring) for mer objektive, reproduserbare mål.</li>
+    <li>Sammenlign alltid <strong>samme protokoll og inspirasjonsnivå</strong> mellom undersøkelsene. Isolert økning av GGO uten fibrosetegn kan være akutt forverring, infeksjon eller ødem.</li>
+  </ul>
+</section>
+
+<!-- ILA -->
+<section id="ila">
+  <h2>Interstitial lung abnormalities (ILA)</h2>
+  <ul>
+    <li><strong>Definisjon (Fleischner 2020):</strong> tilfeldig oppdagede, ikke-avhengige CT-funn som kan passe med ILD hos pasient uten klinisk mistanke, som berører mer enn <strong>5 % av en lungesone</strong> (sonene avgrenses ved nedre aortabue og høyre nedre lungevene). Funn: GGO, retikulasjon, arkitekturforstyrrelse, traksjonsbronkiektasi, honeycombing, ikke-emfysematøse cyster.</li>
+    <li><strong>Forekomst</strong> hos personer over 60 år: 4–9 % hos røykere, 2–7 % hos ikke-røykere. Vanlig tilfeldig funn ved lavdose-CT-screening.</li>
+    <li><strong>Ikke ILA:</strong> klinisk signifikant ILD (symptomer, undersøkelsesfunn, utbredt sykdom i ≥ 3 soner) og funn ved aktiv screening i høyrisikogrupper (f.eks. CTD). ILA er et rent radiologisk begrep; skille mot (sub)klinisk ILD krever klinisk vurdering.</li>
+    <li><strong>Risiko for progresjon:</strong> fibrotiske ILA (traksjonsbronkiektasi/honeycombing), basal og perifer dominans, UIP/sannsynlig UIP. Fibrotiske ILA kan være forstadium til IPF eller annen progressiv fibrotisk ILD.</li>
+    <li><strong>Oppfølging (Fleischner, gjengitt av Lederer et al.):</strong> ved aktiv overvåking gjentas CT etter 12–24 måneder, eller tidligere ved klinisk/fysiologisk progresjon. En studie foreslår 3-årsintervall for pasienter med initialt oppdaget ILA; ved utbredt fibrotisk ILA eller honeycombing kan tidligere kontroll være aktuelt.</li>
+    <li>ILA er også risikofaktor for akutt forverring og for radiologisk progresjon etter lungekreftkirurgi.</li>
+  </ul>
+  <div class="obs"><strong>Merk:</strong> En nyere ATS-uttalelse om evaluering og håndtering av ILA (Podolanczuk et al., 2025) finnes og er ikke gjennomgått her. Kontroller den før lokal praksis fastsettes.</div>
+</section>
+
+<!-- NYE MODALITETER -->
+<section id="nye">
+  <h2>Nye modaliteter (forskning — ikke rutine)</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Modalitet</th><th>Hva er vist</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="lm">Photon-counting CT (PCCT)</td>
+          <td>Ultrahøy oppløsning (snitt ned til 0,25 mm), mindre støy, lavere stråledose. Bedre fremstilling av distale bronkier, retikulasjon og bronkiektasi; GGO og honeycombing ikke forskjellig fra HRCT i en RA-ILD-studie.</td>
+          <td><span class="tag b">Lovende</span></td>
+        </tr>
+        <tr>
+          <td class="lm">FDG-PET/CT</td>
+          <td>Økt opptak ved IPF assosiert med alvorlighetsgrad, progresjonsfri overlevelse og dødelighet. Evne til å forutsi behandlingsrespons er tvilsom.</td>
+          <td><span class="tag y">Forskning</span></td>
+        </tr>
+        <tr>
+          <td class="lm">FAPI-PET</td>
+          <td>Opptak korrelerer med progresjon ved SSc-ILD, uavhengig av CT-utbredelse og lungefunksjon. Endringer i opptak under nintedanib.</td>
+          <td><span class="tag y">Pilotstudier</span></td>
+        </tr>
+        <tr>
+          <td class="lm">MR thorax (inkl. MRE)</td>
+          <td>Lavere romlig oppløsning enn CT. T2/kontrast kan vise inflammatorisk aktivitet. Ingen evidens for bruk ved IPF utenom cystiske lungesykdommer.</td>
+          <td><span class="tag r">Ikke etablert</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- POST-COVID -->
+<section id="postcovid">
+  <h2>Post-COVID: terminologi</h2>
+  <p>ESR/ESTI anbefaler «<strong>fibrotic-like changes</strong>» for retikulasjon og dilaterte bronkier som går gjennom konsolideringer og GGO, inntil irreversibilitet er bekreftet. Rester etter COVID-19 viser vanligvis fortsatt regresjon gjennom første år uten progresjon, og regresjonen kan være langsom. Post-COVID lungefibrose forekommer, men sjeldnere enn tidlige studier antydet.</p>
+</section>
+
+<!-- KILDER -->
+<section id="kilder">
+  <h2>Kilder</h2>
+  <ul>
+    <li><a href="https://doi.org/10.1164/rccm.202202-0399ST" target="_blank" rel="noopener">Raghu G et al. Idiopathic pulmonary fibrosis (an update) and progressive pulmonary fibrosis in adults. ATS/ERS/JRS/ALAT. Am J Respir Crit Care Med 2022;205:e18–e47</a> — UIP-kategorier, alternativ-diagnose-funn, PPF-definisjon.</li>
+    <li><a href="https://doi.org/10.1164/rccm.202005-2032ST" target="_blank" rel="noopener">Raghu G et al. Diagnosis of hypersensitivity pneumonitis in adults. ATS/JRS/ALAT. Am J Respir Crit Care Med 2020;202:e36–e69</a></li>
+    <li><a href="https://doi.org/10.1016/S2213-2600(20)30168-5" target="_blank" rel="noopener">Hatabu H et al. Interstitial lung abnormalities detected incidentally on CT: a Position Paper from the Fleischner Society. Lancet Respir Med 2020;8:726–737</a></li>
+    <li><a href="https://doi.org/10.1183/20734735.0006-2024" target="_blank" rel="noopener">Lederer C, Storman M, Tarnoki AD, Tarnoki DL, Margaritopoulos GA, Prosch H. Imaging in the diagnosis and management of fibrosing interstitial lung diseases. Breathe 2024;20:240006</a> — oversiktsartikkel (CC BY-NC) som støtter flere avsnitt; PET- og MR-avsnittet har feilnummererte litteraturhenvisninger i originalen.</li>
+    <li>Hansell DM et al. Fleischner Society: glossary of terms for thoracic imaging. Radiology 2008;246:697–722.</li>
+  </ul>
+</section>
+
+</div>
+
+<footer>
+  Utarbeidet ved Lungemedisinsk avdeling, St. Olavs hospital, Trondheim &nbsp;|&nbsp;
+  Basert på ATS/ERS/JRS/ALAT 2022 · ATS/JRS/ALAT HP 2020 · Fleischner ILA 2020 · Lederer 2024 &nbsp;|&nbsp; Desember 2026<br>
+  <a href="https://doi.org/10.1164/rccm.202202-0399ST">IPF/PPF 2022</a> &nbsp;|&nbsp;
+  <a href="https://doi.org/10.1164/rccm.202005-2032ST">HP 2020</a> &nbsp;|&nbsp;
+  <a href="https://doi.org/10.1016/S2213-2600(20)30168-5">Fleischner ILA</a> &nbsp;|&nbsp;
+  <a href="../">← ILD-portalen</a>
+</footer>
+</body>
+</html>
